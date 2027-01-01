@@ -1,0 +1,198 @@
+{
+  "article": "https://doi.org/10.1073/pnas.2006853117",
+  "correction": "https://doi.org/10.1073/pnas.2320514120",
+  "quoteLocation": "Correction to p. 18986, left column, first full paragraph",
+  "repository": "https://github.com/NINAnor/covid19-air-pollution",
+  "revision": "35f5069042e5bc4c93df9091b4828f556d8f48ab",
+  "repositoryLicense": "CC0-1.0",
+  "sourceSha256": {
+    "SCR/Station_analysis.R": "0ab8f8434fdda1c80493517e7651b52276bf200896706381dfc59affe9a2c225",
+    "DATA/Output/lm_models_result_daily.csv": "697f9162c75000c11bfcfac965490eb7090abf37b80a529d83b30d3962f416ca",
+    "DATA/COVID/lockdown_dates.csv": "d2676937598a8402056047b0ea59247fedfab385ac0500839cebf0a072e6d9d9",
+    "DATA/Health/pop_count_18_country.csv": "b1afb4112db260e0110ed115529d5870118bce307d5e5000904fdbb4c6a1784c",
+    "LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+  },
+  "caseFieldSha256": {
+    "paper": "8ae761c57740e8ad540250656778f63217e5e0131372a93ed9d777f7f9c57d18",
+    "code": "c95b783dd9f8d96330ede0174c6e3e5ffde0ca7e721e777cd3ba15faa1625275",
+    "csv": "da5008e2ce0f85c3077ffb7d7e530eebacf58c75afbfdc1367a17838cb4b5e6f"
+  },
+  "rangesInclusive": [
+    [
+      337,
+      348
+    ],
+    [
+      453,
+      462
+    ]
+  ],
+  "inputStage": "Unrounded archived daily predictions and observations, grouped by country after saved lockdown dates.",
+  "rowOrder": [
+    {
+      "country": "AUS",
+      "calendarDate": "2020-03-21",
+      "days": 53
+    },
+    {
+      "country": "AUT",
+      "calendarDate": "2020-03-10",
+      "days": 60
+    },
+    {
+      "country": "BEL",
+      "calendarDate": "2020-03-14",
+      "days": 6
+    },
+    {
+      "country": "BIH",
+      "calendarDate": "2020-03-17",
+      "days": 56
+    },
+    {
+      "country": "CAN",
+      "calendarDate": "2020-03-17",
+      "days": 57
+    },
+    {
+      "country": "CHE",
+      "calendarDate": "2020-03-16",
+      "days": 58
+    },
+    {
+      "country": "CHL",
+      "calendarDate": "2020-03-21",
+      "days": 52
+    },
+    {
+      "country": "CHN",
+      "calendarDate": "2020-01-23",
+      "days": 110
+    },
+    {
+      "country": "CZE",
+      "calendarDate": "2020-03-14",
+      "days": 61
+    },
+    {
+      "country": "DEU",
+      "calendarDate": "2020-03-16",
+      "days": 57
+    },
+    {
+      "country": "DNK",
+      "calendarDate": "2020-03-08",
+      "days": 65
+    },
+    {
+      "country": "ESP",
+      "calendarDate": "2020-03-10",
+      "days": 55
+    },
+    {
+      "country": "FIN",
+      "calendarDate": "2020-03-14",
+      "days": 60
+    },
+    {
+      "country": "FRA",
+      "calendarDate": "2020-03-15",
+      "days": 60
+    },
+    {
+      "country": "GBR",
+      "calendarDate": "2020-03-20",
+      "days": 55
+    },
+    {
+      "country": "HKG",
+      "calendarDate": "2020-02-18",
+      "days": 83
+    },
+    {
+      "country": "HRV",
+      "calendarDate": "2020-03-19",
+      "days": 50
+    },
+    {
+      "country": "HUN",
+      "calendarDate": "2020-03-12",
+      "days": 61
+    },
+    {
+      "country": "IND",
+      "calendarDate": "2020-02-28",
+      "days": 75
+    },
+    {
+      "country": "IRL",
+      "calendarDate": "2020-03-21",
+      "days": 50
+    },
+    {
+      "country": "ITA",
+      "calendarDate": "2020-02-21",
+      "days": 83
+    },
+    {
+      "country": "LUX",
+      "calendarDate": "2020-03-14",
+      "days": 58
+    },
+    {
+      "country": "MEX",
+      "calendarDate": "2020-03-26",
+      "days": 40
+    },
+    {
+      "country": "NLD",
+      "calendarDate": "2020-03-11",
+      "days": 57
+    },
+    {
+      "country": "NOR",
+      "calendarDate": "2020-03-12",
+      "days": 62
+    },
+    {
+      "country": "PER",
+      "calendarDate": "2020-03-14",
+      "days": 60
+    },
+    {
+      "country": "POL",
+      "calendarDate": "2020-03-18",
+      "days": 53
+    },
+    {
+      "country": "PRT",
+      "calendarDate": "2020-03-16",
+      "days": 59
+    },
+    {
+      "country": "SRB",
+      "calendarDate": "2020-03-16",
+      "days": 55
+    },
+    {
+      "country": "SVK",
+      "calendarDate": "2020-03-13",
+      "days": 61
+    },
+    {
+      "country": "SWE",
+      "calendarDate": "2020-04-01",
+      "days": 8
+    },
+    {
+      "country": "THA",
+      "calendarDate": "2020-03-20",
+      "days": 53
+    },
+    {
+      "country": "USA",
+      "calendarDate": "2020-03-15",
+      "days": 59
+    }
+  ]
+}
