@@ -14,13 +14,15 @@ $sources = [ordered]@{
     "artifacts/$archive" = $archive
 }
 foreach ($item in 'server.mjs','engine.mjs','gemini.mjs','paper.mjs',
+                  'blind.mjs','source.mjs','study.json','check-scope.mjs','verify-study.mjs',
+                  'replication/common.mjs','replication/summary.json','replication/score.py',
                   'dist/index.html','dist/app.js','dist/app.css','dist/adaptive.svg') {
     $sources["web/$item"] = "web/$item"
 }
 $legal = 'web/dist/app.js.LEGAL.txt'
 if (Test-Path -LiteralPath (Join-Path $root $legal)) { $sources[$legal] = $legal }
 
-foreach ($relative in @('web','web/dist','artifacts','.build') + $sources.Keys) {
+foreach ($relative in @('web','web/dist','web/replication','artifacts','.build') + $sources.Keys) {
     $path = Join-Path $root $relative
     if ($relative -eq '.build' -and !(Test-Path -LiteralPath $path)) { continue }
     $item = Get-Item -LiteralPath $path -Force
@@ -38,6 +40,7 @@ if ((Get-FileHash -LiteralPath (Join-Path $root "artifacts/$archive")).Hash -ne 
 $stage = Join-Path $root ('.build/cloud-' + [guid]::NewGuid().ToString('N').Substring(0,12))
 if (Test-Path -LiteralPath $stage) { throw 'Choose a fresh build directory.' }
 [void][IO.Directory]::CreateDirectory((Join-Path $stage 'web/dist'))
+[void][IO.Directory]::CreateDirectory((Join-Path $stage 'web/replication'))
 foreach ($pair in $sources.GetEnumerator()) {
     $source = Join-Path $root $pair.Key
     $target = Join-Path $stage $pair.Value

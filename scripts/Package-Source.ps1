@@ -33,8 +33,10 @@ function Register-SourceFolder([IO.DirectoryInfo] $Folder, [string] $Pattern) {
         if ($f.Name -match $Pattern) { Register-SourceFile $f }
     }
 }
-foreach ($p in '.gitignore','.gitattributes','.editorconfig','README.md','NuGet.Config','THIRD-PARTY-NOTICES.md',
+foreach ($p in '.gitignore','.gitattributes','.editorconfig','AGENTS.md','README.md','NuGet.Config','THIRD-PARTY-NOTICES.md',
     'ui/build.mjs','ui/notices.mjs','ui/build-web.mjs','ui/package.json','ui/package-lock.json','ui/tsconfig.json',
+    'web/study.json','web/recording.json','web/check-scope.d.mts','web/replication/static.d.mts',
+    'web/replication/receipt.json','web/replication/summary.json','web/replication/score.py',
     'docs/cli.md','docs/installation.md','docs/providers.md','docs/sandbox.md') {
     Register-SourceFile (Get-Item -LiteralPath (Join-Path $project $p) -Force)
 }
@@ -66,6 +68,9 @@ foreach ($p in 'src/Are/Program.cs','src/Are/packages.linux-x64.lock.json','src/
     'src/Are/Sandbox/PythonWasi.cs','src/Are/Sandbox/RuntimeNote.txt','src/Are/Models/Gemini.cs','examples/django/files/evaluation/data/rq3_manual_validation.csv',
     'examples/debt/verify_workbook.py','examples/debt/files/check_range.py','examples/debt/files/countries.csv',
     'web/server.mjs','web/paper.mjs','web/gemini.mjs','web/engine.mjs','web/Dockerfile','ui/web/start.tsx',
+    'web/blind.mjs','web/capture-review.mjs','web/source.mjs','web/check-scope.mjs','web/verify-study.mjs',
+    'web/replication/common.mjs','web/replication/static.mjs','web/replication/record.mjs','web/replication/refit.mjs',
+    'ui/web/Audit.tsx','ui/web/audit-client.ts','ui/web/audit.css','ui/web/shared.tsx',
     'ui/src/Guide.tsx','ui/src/Assistant.tsx','ui/public/capture.js','discovery/GUIDE.md','tests/Install.ps1') {
     if (!$inputs.ContainsKey($p)) { throw "A required file is missing from the source archive. Check $p." }
 }

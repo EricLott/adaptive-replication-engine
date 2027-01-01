@@ -3,6 +3,10 @@ import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createLab } from "./server.mjs";
+import { study, extractArticle, loadSource } from "./source.mjs";
+import { reviewProtocol } from "./blind.mjs";
+import { createHash } from "node:crypto";
+import recording from "./recording.json" with { type: "json" };
 import { readPaper, paperHash, paperUrl, tableHash } from "./paper.mjs";
 const cli = process.env.ARE_CLI || fileURLToPath(new URL("../README.md", import.meta.url));
 const fake = "isolated-server-example-only";
@@ -21,6 +25,79 @@ async function lab(t, opts = {}) {
     });
   return { get, post };
 }
+test("the blind route receives only pinned sources and cannot run a calculation", async (t) => {
+  const {hash}=study;
+  const source={paper:"Classification accuracy in this sample. The other claim is different.",
+    code:"fit(data)",columns:["a","b"],rows:100};
+  let reads=0, runs=0;
+  const {get,post}=await lab(t,{
+    key:fake, hosted:true, maxReads:2, sourceLoader:async()=>source,
+    reviewer:async args=>{
+      assert.deepEqual(Object.keys(args).sort(),["key","signal","source"]);
+      assert.equal(args.key,fake);
+      assert.deepEqual(args.source,source);
+      return { supported:true,codeQuote:"fit(data)",claim:++reads===1 ? "The other claim is different." : "Classification accuracy in this sample." };
+    },
+    verify:async args=>{
+      assert.deepEqual(Object.keys(args).sort(),["cli","signal"]);
+      runs++;
+      return {accepted:true};
+    },
+  });
+  assert.deepEqual(await (await get("/api/audit/protocol")).json(),reviewProtocol());
+  assert.deepEqual(await (await get("/api/audit")).json(),{hash,gemini:true,local:false});
+  for(const extra of [{prompt:"hint"},{key:fake},{source:"input"},{hash:"other"},{proposal:{}}])
+    assert.equal((await post("/api/audit/read",{hash,...extra})).status,400);
+  for(const extra of [{approved:false},{hash:"other"},{score:1},{path:"file"},{key:fake},{proposal:{}}])
+    assert.equal((await post("/api/audit/run",{hash,approved:true,...extra})).status,400);
+  assert.equal((await post("/api/audit/run",{hash,approved:true},{origin:"https://other.example"})).status,403);
+  assert.equal((await (await post("/api/audit/read",{hash})).json()).checkAvailable,false);
+  assert.equal((await (await post("/api/audit/read",{hash})).json()).checkAvailable,true);
+  assert.equal((await post("/api/audit/read",{hash})).status,429);
+  assert.equal(reads,2);
+  assert.equal(runs,0);
+  assert.equal((await post("/api/audit/run",{hash,approved:true})).status,200);
+  assert.equal(runs,1);
+});
+
+test("an abstention or unavailable source cannot become a recorded positive finding", async t=>{
+  const {hash}=study;
+  const service=await lab(t,{sourceLoader:async()=>({paper:"text",code:"R"}),
+    reviewer:async()=>({supported:false,issue:"Uncertain"})});
+  assert.equal((await service.post("/api/audit/read",{hash})).status,503);
+  const body=await (await service.post("/api/audit/read",{hash,key:fake})).json();
+  assert.equal(body.supported,false);
+  assert.equal(body.checkAvailable,false);
+  assert.equal(body.recordedAt,undefined);
+  let called=false;
+  const unavailable=await lab(t,{key:fake,sourceLoader:async()=>{throw Error("private");},
+    reviewer:async()=>{called=true;}});
+  const res=await unavailable.post("/api/audit/read",{hash});
+  assert.equal(res.status,503);
+  assert.ok(!(await res.text()).includes("private"));
+  assert.equal(called,false);
+});
+
+test("article extraction retains results tables and rejects a changed archive",async()=>{
+  const sample="<article-title>Article</article-title><abstract>Summary</abstract><body><p>First &amp; second</p><table><tr><td>one</td><td>two</td></tr></table></body>";
+  assert.match(extractArticle(sample),/First & second\none \| two/);
+  await assert.rejects(loadSource({fetchImpl:async()=>new Response(sample)}),/mismatch/);
+  assert.equal(recording.sourceHash,study.hash);
+  assert.equal(recording.codeHash,study.codeHash);
+  assert.equal(recording.promptHash,createHash("sha256").update(JSON.stringify(reviewProtocol())).digest("hex"));
+});
+
+test("source edition and archived quote identities match without a new model request",{
+  skip:!process.env.ARE_TEST_PUBLIC_SOURCE,
+}, async()=>{
+  const source=await loadSource();
+  assert.ok(source.paper.includes(recording.claim));
+  assert.ok(source.code.includes(recording.codeQuote));
+  const input=[{type:"text",text:"Article\n"+source.paper},{type:"text",text:"Analysis program\n"+source.code},
+    {type:"text",text:"Dataset structure\n"+JSON.stringify({columns:source.columns,rows:source.rows})}];
+  assert.equal(createHash("sha256").update(JSON.stringify(input)).digest("hex"),recording.inputHash);
+});
+
 test("the published PDF must match the selected edition byte for byte", async () => {
   let calls = 0;
   await assert.rejects(
