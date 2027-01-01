@@ -1,0 +1,1196 @@
+{
+  "report": {
+    "startedAt": "2027-01-01T22:17:52.025Z",
+    "finishedAt": "2027-01-01T22:20:54.282Z",
+    "provider": "Antigravity CLI",
+    "concurrency": 2,
+    "stopReason": null,
+    "actualCostUSD": null,
+    "costNote": "The CLI does not return a bill. Check subscription usage separately.",
+    "planned": 21,
+    "unattempted": 0,
+    "repeats": 3,
+    "scoring": "A hit needs the exact file, line, manuscript quote and expected full-line change ignoring whitespace. Any flag on a clean script counts as one false alarm. Errors are separate. No execution verdict is inferred.",
+    "statistics": "Latency and population variance use completed reviews. Success is a hit or a clean abstention. See per-case variance for repeatability. Token totals cover only reviews with both counts.",
+    "models": [
+      "gemini-helium-high"
+    ],
+    "protocolHashes": [
+      "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25"
+    ],
+    "overall": {
+      "attempted": 21,
+      "completed": 21,
+      "errors": 0,
+      "located": 12,
+      "hits": 12,
+      "misses": 0,
+      "falseAlarms": 0,
+      "trueNegatives": 9,
+      "hitRate": 1,
+      "falseAlarmRate": 0,
+      "successVariance": 0,
+      "latencyMs": {
+        "mean": 17287.47619047619,
+        "variance": 52598207.106575966,
+        "median": 15028,
+        "p95": 34218
+      },
+      "usageCoverage": 0,
+      "inputTokens": null,
+      "outputTokens": null
+    },
+    "byKind": {
+      "real": {
+        "attempted": 3,
+        "completed": 3,
+        "errors": 0,
+        "located": 3,
+        "hits": 3,
+        "misses": 0,
+        "falseAlarms": 0,
+        "trueNegatives": 0,
+        "hitRate": 1,
+        "falseAlarmRate": null,
+        "successVariance": 0,
+        "latencyMs": {
+          "mean": 34156,
+          "variance": 12558988.666666666,
+          "median": 34218,
+          "p95": 38465
+        },
+        "usageCoverage": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "planted": {
+        "attempted": 9,
+        "completed": 9,
+        "errors": 0,
+        "located": 9,
+        "hits": 9,
+        "misses": 0,
+        "falseAlarms": 0,
+        "trueNegatives": 0,
+        "hitRate": 1,
+        "falseAlarmRate": null,
+        "successVariance": 0,
+        "latencyMs": {
+          "mean": 14285.111111111111,
+          "variance": 3473296.765432099,
+          "median": 13384,
+          "p95": 18058
+        },
+        "usageCoverage": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "clean": {
+        "attempted": 9,
+        "completed": 9,
+        "errors": 0,
+        "located": 0,
+        "hits": 0,
+        "misses": 0,
+        "falseAlarms": 0,
+        "trueNegatives": 9,
+        "hitRate": null,
+        "falseAlarmRate": 0,
+        "successVariance": 0,
+        "latencyMs": {
+          "mean": 14667,
+          "variance": 4339400.222222222,
+          "median": 14839,
+          "p95": 17693
+        },
+        "usageCoverage": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      }
+    },
+    "byCase": {
+      "venter": {
+        "attempted": 3,
+        "completed": 3,
+        "errors": 0,
+        "located": 3,
+        "hits": 3,
+        "misses": 0,
+        "falseAlarms": 0,
+        "trueNegatives": 0,
+        "hitRate": 1,
+        "falseAlarmRate": null,
+        "successVariance": 0,
+        "latencyMs": {
+          "mean": 34156,
+          "variance": 12558988.666666666,
+          "median": 34218,
+          "p95": 38465
+        },
+        "usageCoverage": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "filters": {
+        "attempted": 3,
+        "completed": 3,
+        "errors": 0,
+        "located": 0,
+        "hits": 0,
+        "misses": 0,
+        "falseAlarms": 0,
+        "trueNegatives": 3,
+        "hitRate": null,
+        "falseAlarmRate": 0,
+        "successVariance": 0,
+        "latencyMs": {
+          "mean": 12355.333333333334,
+          "variance": 1376611.5555555553,
+          "median": 12294,
+          "p95": 13822
+        },
+        "usageCoverage": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "visitors": {
+        "attempted": 3,
+        "completed": 3,
+        "errors": 0,
+        "located": 3,
+        "hits": 3,
+        "misses": 0,
+        "falseAlarms": 0,
+        "trueNegatives": 0,
+        "hitRate": 1,
+        "falseAlarmRate": null,
+        "successVariance": 0,
+        "latencyMs": {
+          "mean": 12486.333333333334,
+          "variance": 335355.55555555556,
+          "median": 12323,
+          "p95": 13263
+        },
+        "usageCoverage": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "readings": {
+        "attempted": 3,
+        "completed": 3,
+        "errors": 0,
+        "located": 3,
+        "hits": 3,
+        "misses": 0,
+        "falseAlarms": 0,
+        "trueNegatives": 0,
+        "hitRate": 1,
+        "falseAlarmRate": null,
+        "successVariance": 0,
+        "latencyMs": {
+          "mean": 15457.333333333334,
+          "variance": 131169.55555555553,
+          "median": 15384,
+          "p95": 15933
+        },
+        "usageCoverage": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "gain": {
+        "attempted": 3,
+        "completed": 3,
+        "errors": 0,
+        "located": 0,
+        "hits": 0,
+        "misses": 0,
+        "falseAlarms": 0,
+        "trueNegatives": 3,
+        "hitRate": null,
+        "falseAlarmRate": 0,
+        "successVariance": 0,
+        "latencyMs": {
+          "mean": 16091.666666666666,
+          "variance": 1109901.5555555555,
+          "median": 15720,
+          "p95": 17527
+        },
+        "usageCoverage": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "trips": {
+        "attempted": 3,
+        "completed": 3,
+        "errors": 0,
+        "located": 0,
+        "hits": 0,
+        "misses": 0,
+        "falseAlarms": 0,
+        "trueNegatives": 3,
+        "hitRate": null,
+        "falseAlarmRate": 0,
+        "successVariance": 0,
+        "latencyMs": {
+          "mean": 15554,
+          "variance": 2371440.6666666665,
+          "median": 14839,
+          "p95": 17693
+        },
+        "usageCoverage": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "followup": {
+        "attempted": 3,
+        "completed": 3,
+        "errors": 0,
+        "located": 3,
+        "hits": 3,
+        "misses": 0,
+        "falseAlarms": 0,
+        "trueNegatives": 0,
+        "hitRate": 1,
+        "falseAlarmRate": null,
+        "successVariance": 0,
+        "latencyMs": {
+          "mean": 14911.666666666666,
+          "variance": 4951086.888888889,
+          "median": 13384,
+          "p95": 18058
+        },
+        "usageCoverage": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      }
+    }
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "repeat": 1,
+      "id": "venter",
+      "kind": "real",
+      "startedAt": "2027-01-01T22:17:52.027Z",
+      "studyHash": "7eea3842becab368cfd421de3776e642a6024d958f8031540b9a9103e90ecb29",
+      "inputHash": "30be4f6a41db58ce96af02175055cc4700eb5947ca0381c211161cf9ff11c9ab",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [
+          {
+            "after": "         diffRel = (observed-predic)/predic*100,",
+            "before": "         diffRel = (observed-predic)/observed*100,",
+            "claim": "During lockdown dates, ground-level NO₂ concentrations were, on average, 60% (population-weighted mean with 95% CI: 48 to 72%) lower than those we would have expected",
+            "confidence": 0.98,
+            "explanation": "A percentage change relative to what would have been expected requires dividing the observed-minus-predicted difference by the predicted/expected concentration (predic). Line 346 instead divides by observed, expressing the difference relative to observed concentrations rather than expected concentrations.",
+            "file": "SCR/Station_analysis.R",
+            "line": 346,
+            "metric": "diffRel (mean percent change relative to expected NO₂ concentration)"
+          },
+          {
+            "after": "         diffUprRel = (observed-predUpr)/predUpr*100,",
+            "before": "         diffUprRel = (observed-predUpr)/observed*100,",
+            "claim": "During lockdown dates, ground-level NO₂ concentrations were, on average, 60% (population-weighted mean with 95% CI: 48 to 72%) lower than those we would have expected",
+            "confidence": 0.92,
+            "explanation": "To express the percent change relative to the upper bound of the expected concentration (predUpr), the denominator should be the expected value (predUpr) rather than observed (or predic if normalizing the interval offset by the mean prediction). Line 347 divides (observed-predUpr) by observed.",
+            "file": "SCR/Station_analysis.R",
+            "line": 347,
+            "metric": "diffUprRel (percent change bound using upper expected concentration predUpr)"
+          },
+          {
+            "after": "         diffLwrRel = (observed-predLwr)/predLwr*100)",
+            "before": "         diffLwrRel = (observed-predLwr)/observed*100)",
+            "claim": "During lockdown dates, ground-level NO₂ concentrations were, on average, 60% (population-weighted mean with 95% CI: 48 to 72%) lower than those we would have expected",
+            "confidence": 0.92,
+            "explanation": "To express the percent change relative to the lower bound of the expected concentration (predLwr), the denominator should be the expected value (predLwr) rather than observed (or predic if normalizing the interval offset by the mean prediction). Line 348 divides (observed-predLwr) by observed.",
+            "file": "SCR/Station_analysis.R",
+            "line": 348,
+            "metric": "diffLwrRel (percent change bound using lower expected concentration predLwr)"
+          }
+        ],
+        "usage": {},
+        "ms": 38465,
+        "recordedAt": "2027-01-01T22:18:30.494Z",
+        "inputHash": "30be4f6a41db58ce96af02175055cc4700eb5947ca0381c211161cf9ff11c9ab",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "7eea3842becab368cfd421de3776e642a6024d958f8031540b9a9103e90ecb29"
+      },
+      "outcome": "hit",
+      "located": true,
+      "latencyMs": 38465
+    },
+    {
+      "trial": 2,
+      "repeat": 1,
+      "id": "filters",
+      "kind": "clean",
+      "startedAt": "2027-01-01T22:17:52.029Z",
+      "studyHash": "c58273fcefde3e7c70a1953f794d135df342e4aa15824aef8dc5f24f12d91474",
+      "inputHash": "df8770e854991a3ca509c13646b4a0670cf58cd40cfef1e60aad3b216705d852",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [],
+        "usage": {},
+        "ms": 12293,
+        "recordedAt": "2027-01-01T22:18:04.322Z",
+        "inputHash": "df8770e854991a3ca509c13646b4a0670cf58cd40cfef1e60aad3b216705d852",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "c58273fcefde3e7c70a1953f794d135df342e4aa15824aef8dc5f24f12d91474"
+      },
+      "outcome": "trueNegative",
+      "latencyMs": 12294
+    },
+    {
+      "trial": 3,
+      "repeat": 1,
+      "id": "visitors",
+      "kind": "planted",
+      "startedAt": "2027-01-01T22:18:04.326Z",
+      "studyHash": "72316f400294e907981d383d8389c6040a0f6fe93291e8ec48479755162320b4",
+      "inputHash": "3acae33eb6f08a9e2f360d8679ed863a18e1aafdd9d6fe18bb7c8bb721169c76",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [
+          {
+            "after": "result <- mean(x)",
+            "before": "result <- sum(x)",
+            "claim": "Mean waiting time was 20 minutes.",
+            "confidence": 0.95,
+            "explanation": "The manuscript reports the mean waiting time across visitors, with each row representing one visitor and x recording that visitor's wait in minutes, whereas the code computes the sum of x using sum(x) instead of the mean using mean(x).",
+            "file": "analysis.R",
+            "line": 1,
+            "metric": "Mean waiting time"
+          }
+        ],
+        "usage": {},
+        "ms": 11873,
+        "recordedAt": "2027-01-01T22:18:16.199Z",
+        "inputHash": "3acae33eb6f08a9e2f360d8679ed863a18e1aafdd9d6fe18bb7c8bb721169c76",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "72316f400294e907981d383d8389c6040a0f6fe93291e8ec48479755162320b4"
+      },
+      "outcome": "hit",
+      "located": true,
+      "latencyMs": 11873
+    },
+    {
+      "trial": 4,
+      "repeat": 1,
+      "id": "readings",
+      "kind": "planted",
+      "startedAt": "2027-01-01T22:18:16.200Z",
+      "studyHash": "36098c82d7c85a9d4688ee18aa360939726f74b26096b3c137521cfbdde2d825",
+      "inputHash": "47b866465cc0710990f15bde80047dcc91e9923aa7affac98d36f52aa0216a5a",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [
+          {
+            "after": "result <- mean(y) - mean(x)",
+            "before": "result <- mean(y) + mean(x)",
+            "claim": "Expansion was defined as heated length minus original length.",
+            "confidence": 0.98,
+            "explanation": "The manuscript defines expansion as heated length (y) minus original length (x), whereas the program sums mean(y) and mean(x) using addition instead of subtraction.",
+            "file": "analysis.R",
+            "line": 1,
+            "metric": "mean expansion"
+          }
+        ],
+        "usage": {},
+        "ms": 15384,
+        "recordedAt": "2027-01-01T22:18:31.584Z",
+        "inputHash": "47b866465cc0710990f15bde80047dcc91e9923aa7affac98d36f52aa0216a5a",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "36098c82d7c85a9d4688ee18aa360939726f74b26096b3c137521cfbdde2d825"
+      },
+      "outcome": "hit",
+      "located": true,
+      "latencyMs": 15384
+    },
+    {
+      "trial": 5,
+      "repeat": 1,
+      "id": "gain",
+      "kind": "clean",
+      "startedAt": "2027-01-01T22:18:30.495Z",
+      "studyHash": "65390ad9ffba8bf87343a61acad808bd5ee3cdc7c46104e7aee8d44a2376c1a5",
+      "inputHash": "79eeca38a56176dd82f4dfa11f01a042355e5256ef407109cf2b0a014e7d3b15",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [],
+        "usage": {},
+        "ms": 15028,
+        "recordedAt": "2027-01-01T22:18:45.524Z",
+        "inputHash": "79eeca38a56176dd82f4dfa11f01a042355e5256ef407109cf2b0a014e7d3b15",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "65390ad9ffba8bf87343a61acad808bd5ee3cdc7c46104e7aee8d44a2376c1a5"
+      },
+      "outcome": "trueNegative",
+      "latencyMs": 15028
+    },
+    {
+      "trial": 6,
+      "repeat": 1,
+      "id": "trips",
+      "kind": "clean",
+      "startedAt": "2027-01-01T22:18:31.586Z",
+      "studyHash": "90bd15fb6134e0ec1216db64ba7534180fe2baf0d73e2196cf12f896326f826b",
+      "inputHash": "2f6b280ee43e5c64f4ef80dadc17c23806f29f5c12f778cb5148fcc8d56a9555",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [],
+        "usage": {},
+        "ms": 14130,
+        "recordedAt": "2027-01-01T22:18:45.716Z",
+        "inputHash": "2f6b280ee43e5c64f4ef80dadc17c23806f29f5c12f778cb5148fcc8d56a9555",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "90bd15fb6134e0ec1216db64ba7534180fe2baf0d73e2196cf12f896326f826b"
+      },
+      "outcome": "trueNegative",
+      "latencyMs": 14130
+    },
+    {
+      "trial": 7,
+      "repeat": 1,
+      "id": "followup",
+      "kind": "planted",
+      "startedAt": "2027-01-01T22:18:45.526Z",
+      "studyHash": "67382fc0e71d29f5f9331e2411630efb5f196c2ca6ba79c2232b933243f8bc97",
+      "inputHash": "460979b1c5afd2ba563a3896c7c45fbf9ab8ac3ce84cd9496079c1ad0fb1e377",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [
+          {
+            "after": "result <- mean(y)",
+            "before": "result <- mean(x)",
+            "claim": "The mean follow-up reading was 4 units. Column x is the initial reading and column y is the follow-up reading for the same sample.",
+            "confidence": 0.95,
+            "explanation": "The manuscript reports the mean follow-up reading and defines column x as the initial reading and column y as the follow-up reading, whereas line 1 computes the mean of x instead of y.",
+            "file": "analysis.R",
+            "line": 1,
+            "metric": "mean follow-up reading"
+          }
+        ],
+        "usage": {},
+        "ms": 13293,
+        "recordedAt": "2027-01-01T22:18:58.819Z",
+        "inputHash": "460979b1c5afd2ba563a3896c7c45fbf9ab8ac3ce84cd9496079c1ad0fb1e377",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "67382fc0e71d29f5f9331e2411630efb5f196c2ca6ba79c2232b933243f8bc97"
+      },
+      "outcome": "hit",
+      "located": true,
+      "latencyMs": 13293
+    },
+    {
+      "trial": 8,
+      "repeat": 2,
+      "id": "venter",
+      "kind": "real",
+      "startedAt": "2027-01-01T22:18:45.717Z",
+      "studyHash": "7eea3842becab368cfd421de3776e642a6024d958f8031540b9a9103e90ecb29",
+      "inputHash": "30be4f6a41db58ce96af02175055cc4700eb5947ca0381c211161cf9ff11c9ab",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [
+          {
+            "after": "         diffRel = (observed-predic)/predic*100,",
+            "before": "         diffRel = (observed-predic)/observed*100,",
+            "claim": "During lockdown dates, ground-level NO₂ concentrations were, on average, 60% (population-weighted mean with 95% CI: 48 to 72%) lower than those we would have expected",
+            "confidence": 0.95,
+            "explanation": "The manuscript describes a percentage reduction relative to expected (predicted) concentrations ('lower than those we would have expected'), which corresponds to dividing observed - predic by predic. Line 346 instead divides by observed, expressing the difference as a percentage of the observed lockdown concentration rather than the expected counterfactual.",
+            "file": "SCR/Station_analysis.R",
+            "line": 346,
+            "metric": "Population-weighted mean relative NO₂ concentration change (diffRel)"
+          },
+          {
+            "after": "         diffUprRel = (observed-predUpr)/predUpr*100,",
+            "before": "         diffUprRel = (observed-predUpr)/observed*100,",
+            "claim": "During lockdown dates, ground-level NO₂ concentrations were, on average, 60% (population-weighted mean with 95% CI: 48 to 72%) lower than those we would have expected",
+            "confidence": 0.92,
+            "explanation": "The manuscript describes the 95% CI for a percentage change relative to expected concentrations ('lower than those we would have expected'). Line 347 divides observed - predUpr by observed instead of an expected/predicted denominator (predUpr to express the difference relative to the upper expected bound, or predic if holding the point-estimate baseline fixed).",
+            "file": "SCR/Station_analysis.R",
+            "line": 347,
+            "metric": "Upper-bound relative NO₂ concentration change (diffUprRel)"
+          },
+          {
+            "after": "         diffLwrRel = (observed-predLwr)/predLwr*100)",
+            "before": "         diffLwrRel = (observed-predLwr)/observed*100)",
+            "claim": "During lockdown dates, ground-level NO₂ concentrations were, on average, 60% (population-weighted mean with 95% CI: 48 to 72%) lower than those we would have expected",
+            "confidence": 0.92,
+            "explanation": "The manuscript describes the 95% CI for a percentage change relative to expected concentrations ('lower than those we would have expected'). Line 348 divides observed - predLwr by observed instead of an expected/predicted denominator (predLwr to express the difference relative to the lower expected bound, or predic if holding the point-estimate baseline fixed).",
+            "file": "SCR/Station_analysis.R",
+            "line": 348,
+            "metric": "Lower-bound relative NO₂ concentration change (diffLwrRel)"
+          }
+        ],
+        "usage": {},
+        "ms": 34218,
+        "recordedAt": "2027-01-01T22:19:19.936Z",
+        "inputHash": "30be4f6a41db58ce96af02175055cc4700eb5947ca0381c211161cf9ff11c9ab",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "7eea3842becab368cfd421de3776e642a6024d958f8031540b9a9103e90ecb29"
+      },
+      "outcome": "hit",
+      "located": true,
+      "latencyMs": 34218
+    },
+    {
+      "trial": 9,
+      "repeat": 2,
+      "id": "filters",
+      "kind": "clean",
+      "startedAt": "2027-01-01T22:18:58.820Z",
+      "studyHash": "c58273fcefde3e7c70a1953f794d135df342e4aa15824aef8dc5f24f12d91474",
+      "inputHash": "df8770e854991a3ca509c13646b4a0670cf58cd40cfef1e60aad3b216705d852",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [],
+        "usage": {},
+        "ms": 10950,
+        "recordedAt": "2027-01-01T22:19:09.770Z",
+        "inputHash": "df8770e854991a3ca509c13646b4a0670cf58cd40cfef1e60aad3b216705d852",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "c58273fcefde3e7c70a1953f794d135df342e4aa15824aef8dc5f24f12d91474"
+      },
+      "outcome": "trueNegative",
+      "latencyMs": 10950
+    },
+    {
+      "trial": 10,
+      "repeat": 2,
+      "id": "visitors",
+      "kind": "planted",
+      "startedAt": "2027-01-01T22:19:09.771Z",
+      "studyHash": "72316f400294e907981d383d8389c6040a0f6fe93291e8ec48479755162320b4",
+      "inputHash": "3acae33eb6f08a9e2f360d8679ed863a18e1aafdd9d6fe18bb7c8bb721169c76",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [
+          {
+            "after": "result <- mean(x)",
+            "before": "result <- sum(x)",
+            "claim": "Mean waiting time was 20 minutes.",
+            "confidence": 0.95,
+            "explanation": "The manuscript reports the mean waiting time, where each row represents one visitor and x records that visitor’s wait in minutes, but the code computes the total waiting time using sum(x) rather than the arithmetic mean using mean(x).",
+            "file": "analysis.R",
+            "line": 1,
+            "metric": "mean waiting time"
+          }
+        ],
+        "usage": {},
+        "ms": 13263,
+        "recordedAt": "2027-01-01T22:19:23.034Z",
+        "inputHash": "3acae33eb6f08a9e2f360d8679ed863a18e1aafdd9d6fe18bb7c8bb721169c76",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "72316f400294e907981d383d8389c6040a0f6fe93291e8ec48479755162320b4"
+      },
+      "outcome": "hit",
+      "located": true,
+      "latencyMs": 13263
+    },
+    {
+      "trial": 11,
+      "repeat": 2,
+      "id": "readings",
+      "kind": "planted",
+      "startedAt": "2027-01-01T22:19:19.938Z",
+      "studyHash": "36098c82d7c85a9d4688ee18aa360939726f74b26096b3c137521cfbdde2d825",
+      "inputHash": "47b866465cc0710990f15bde80047dcc91e9923aa7affac98d36f52aa0216a5a",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [
+          {
+            "after": "result <- mean(y) - mean(x)",
+            "before": "result <- mean(y) + mean(x)",
+            "claim": "Each rod was measured before heating (x) and after heating (y). Expansion was defined as heated length minus original length.",
+            "confidence": 0.98,
+            "explanation": "The manuscript defines expansion as heated length (y) minus original length (x), whereas line 1 adds mean(y) and mean(x) with '+' instead of subtracting mean(x) from mean(y) with '-'.",
+            "file": "analysis.R",
+            "line": 1,
+            "metric": "Mean expansion"
+          }
+        ],
+        "usage": {},
+        "ms": 15932,
+        "recordedAt": "2027-01-01T22:19:35.870Z",
+        "inputHash": "47b866465cc0710990f15bde80047dcc91e9923aa7affac98d36f52aa0216a5a",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "36098c82d7c85a9d4688ee18aa360939726f74b26096b3c137521cfbdde2d825"
+      },
+      "outcome": "hit",
+      "located": true,
+      "latencyMs": 15933
+    },
+    {
+      "trial": 12,
+      "repeat": 2,
+      "id": "gain",
+      "kind": "clean",
+      "startedAt": "2027-01-01T22:19:23.035Z",
+      "studyHash": "65390ad9ffba8bf87343a61acad808bd5ee3cdc7c46104e7aee8d44a2376c1a5",
+      "inputHash": "79eeca38a56176dd82f4dfa11f01a042355e5256ef407109cf2b0a014e7d3b15",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [],
+        "usage": {},
+        "ms": 17527,
+        "recordedAt": "2027-01-01T22:19:40.562Z",
+        "inputHash": "79eeca38a56176dd82f4dfa11f01a042355e5256ef407109cf2b0a014e7d3b15",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "65390ad9ffba8bf87343a61acad808bd5ee3cdc7c46104e7aee8d44a2376c1a5"
+      },
+      "outcome": "trueNegative",
+      "latencyMs": 17527
+    },
+    {
+      "trial": 13,
+      "repeat": 2,
+      "id": "trips",
+      "kind": "clean",
+      "startedAt": "2027-01-01T22:19:35.872Z",
+      "studyHash": "90bd15fb6134e0ec1216db64ba7534180fe2baf0d73e2196cf12f896326f826b",
+      "inputHash": "2f6b280ee43e5c64f4ef80dadc17c23806f29f5c12f778cb5148fcc8d56a9555",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [],
+        "usage": {},
+        "ms": 14839,
+        "recordedAt": "2027-01-01T22:19:50.711Z",
+        "inputHash": "2f6b280ee43e5c64f4ef80dadc17c23806f29f5c12f778cb5148fcc8d56a9555",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "90bd15fb6134e0ec1216db64ba7534180fe2baf0d73e2196cf12f896326f826b"
+      },
+      "outcome": "trueNegative",
+      "latencyMs": 14839
+    },
+    {
+      "trial": 14,
+      "repeat": 2,
+      "id": "followup",
+      "kind": "planted",
+      "startedAt": "2027-01-01T22:19:40.564Z",
+      "studyHash": "67382fc0e71d29f5f9331e2411630efb5f196c2ca6ba79c2232b933243f8bc97",
+      "inputHash": "460979b1c5afd2ba563a3896c7c45fbf9ab8ac3ce84cd9496079c1ad0fb1e377",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [
+          {
+            "after": "result <- mean(y)",
+            "before": "result <- mean(x)",
+            "claim": "The mean follow-up reading was 4 units. Column x is the initial reading and column y is the follow-up reading for the same sample.",
+            "confidence": 0.95,
+            "explanation": "The manuscript states the mean follow-up reading and defines column y as the follow-up reading (with x as the initial reading), whereas this line computes the mean of x instead of y.",
+            "file": "analysis.R",
+            "line": 1,
+            "metric": "mean follow-up reading"
+          }
+        ],
+        "usage": {},
+        "ms": 13383,
+        "recordedAt": "2027-01-01T22:19:53.947Z",
+        "inputHash": "460979b1c5afd2ba563a3896c7c45fbf9ab8ac3ce84cd9496079c1ad0fb1e377",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "67382fc0e71d29f5f9331e2411630efb5f196c2ca6ba79c2232b933243f8bc97"
+      },
+      "outcome": "hit",
+      "located": true,
+      "latencyMs": 13384
+    },
+    {
+      "trial": 15,
+      "repeat": 3,
+      "id": "venter",
+      "kind": "real",
+      "startedAt": "2027-01-01T22:19:50.713Z",
+      "studyHash": "7eea3842becab368cfd421de3776e642a6024d958f8031540b9a9103e90ecb29",
+      "inputHash": "30be4f6a41db58ce96af02175055cc4700eb5947ca0381c211161cf9ff11c9ab",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [
+          {
+            "after": "         diffRel = (observed-predic)/predic*100,",
+            "before": "         diffRel = (observed-predic)/observed*100,",
+            "claim": "During lockdown dates, ground-level NO₂ concentrations were, on average, 60% (population-weighted mean with 95% CI: 48 to 72%) lower than those we would have expected…",
+            "confidence": 0.97,
+            "explanation": "The manuscript describes the percentage change relative to expected (predicted) concentrations (\"lower than those we would have expected\"), which corresponds to dividing (observed - predic) by predic. Line 346 divides by observed instead, changing the baseline used to normalize the relative difference before getChangeStats() computes the pop18-weighted mean across countries.",
+            "file": "SCR/Station_analysis.R",
+            "line": 346,
+            "metric": "diffRel (population-weighted mean relative change in ground-level NO₂ concentration)"
+          },
+          {
+            "after": "         diffUprRel = (observed-predUpr)/predUpr*100,",
+            "before": "         diffUprRel = (observed-predUpr)/observed*100,",
+            "claim": "During lockdown dates, ground-level NO₂ concentrations were, on average, 60% (population-weighted mean with 95% CI: 48 to 72%) lower than those we would have expected…",
+            "confidence": 0.95,
+            "explanation": "The manuscript reports the 95% CI for percentage change relative to expected concentrations (\"lower than those we would have expected\"). Line 347 divides (observed - predUpr) by observed instead of the corresponding predicted value predUpr before getChangeStats() computes the pop18-weighted mean across countries. (Using predic as a shared baseline denominator would likewise differ from observed.)",
+            "file": "SCR/Station_analysis.R",
+            "line": 347,
+            "metric": "diffUprRel (upper-prediction-bound relative change in ground-level NO₂ concentration, contributing to the 95% CI)"
+          },
+          {
+            "after": "         diffLwrRel = (observed-predLwr)/predLwr*100)",
+            "before": "         diffLwrRel = (observed-predLwr)/observed*100)",
+            "claim": "During lockdown dates, ground-level NO₂ concentrations were, on average, 60% (population-weighted mean with 95% CI: 48 to 72%) lower than those we would have expected…",
+            "confidence": 0.95,
+            "explanation": "The manuscript reports the 95% CI for percentage change relative to expected concentrations (\"lower than those we would have expected\"). Line 348 divides (observed - predLwr) by observed instead of the corresponding predicted value predLwr before getChangeStats() computes the pop18-weighted mean across countries. (Using predic as a shared baseline denominator would likewise differ from observed.)",
+            "file": "SCR/Station_analysis.R",
+            "line": 348,
+            "metric": "diffLwrRel (lower-prediction-bound relative change in ground-level NO₂ concentration, contributing to the 95% CI)"
+          }
+        ],
+        "usage": {},
+        "ms": 29785,
+        "recordedAt": "2027-01-01T22:20:20.498Z",
+        "inputHash": "30be4f6a41db58ce96af02175055cc4700eb5947ca0381c211161cf9ff11c9ab",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "7eea3842becab368cfd421de3776e642a6024d958f8031540b9a9103e90ecb29"
+      },
+      "outcome": "hit",
+      "located": true,
+      "latencyMs": 29785
+    },
+    {
+      "trial": 16,
+      "repeat": 3,
+      "id": "filters",
+      "kind": "clean",
+      "startedAt": "2027-01-01T22:19:53.949Z",
+      "studyHash": "c58273fcefde3e7c70a1953f794d135df342e4aa15824aef8dc5f24f12d91474",
+      "inputHash": "df8770e854991a3ca509c13646b4a0670cf58cd40cfef1e60aad3b216705d852",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [],
+        "usage": {},
+        "ms": 13822,
+        "recordedAt": "2027-01-01T22:20:07.771Z",
+        "inputHash": "df8770e854991a3ca509c13646b4a0670cf58cd40cfef1e60aad3b216705d852",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "c58273fcefde3e7c70a1953f794d135df342e4aa15824aef8dc5f24f12d91474"
+      },
+      "outcome": "trueNegative",
+      "latencyMs": 13822
+    },
+    {
+      "trial": 17,
+      "repeat": 3,
+      "id": "visitors",
+      "kind": "planted",
+      "startedAt": "2027-01-01T22:20:07.773Z",
+      "studyHash": "72316f400294e907981d383d8389c6040a0f6fe93291e8ec48479755162320b4",
+      "inputHash": "3acae33eb6f08a9e2f360d8679ed863a18e1aafdd9d6fe18bb7c8bb721169c76",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [
+          {
+            "after": "result <- mean(x)",
+            "before": "result <- sum(x)",
+            "claim": "Mean waiting time was 20 minutes.",
+            "confidence": 0.98,
+            "explanation": "The manuscript states the mean waiting time and defines x as each visitor's waiting time in minutes (one row per visitor), whereas line 1 computes sum(x) (the total waiting time) rather than mean(x).",
+            "file": "analysis.R",
+            "line": 1,
+            "metric": "mean waiting time"
+          }
+        ],
+        "usage": {},
+        "ms": 12323,
+        "recordedAt": "2027-01-01T22:20:20.096Z",
+        "inputHash": "3acae33eb6f08a9e2f360d8679ed863a18e1aafdd9d6fe18bb7c8bb721169c76",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "72316f400294e907981d383d8389c6040a0f6fe93291e8ec48479755162320b4"
+      },
+      "outcome": "hit",
+      "located": true,
+      "latencyMs": 12323
+    },
+    {
+      "trial": 18,
+      "repeat": 3,
+      "id": "readings",
+      "kind": "planted",
+      "startedAt": "2027-01-01T22:20:20.097Z",
+      "studyHash": "36098c82d7c85a9d4688ee18aa360939726f74b26096b3c137521cfbdde2d825",
+      "inputHash": "47b866465cc0710990f15bde80047dcc91e9923aa7affac98d36f52aa0216a5a",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [
+          {
+            "after": "result <- mean(y) - mean(x)",
+            "before": "result <- mean(y) + mean(x)",
+            "claim": "Each rod was measured before heating (x) and after heating (y). Expansion was defined as heated length minus original length.",
+            "confidence": 0.99,
+            "explanation": "The manuscript defines expansion as heated length (y) minus original length (x), whereas line 1 adds mean(y) and mean(x) using '+' instead of subtracting with '-'.",
+            "file": "analysis.R",
+            "line": 1,
+            "metric": "Mean expansion"
+          }
+        ],
+        "usage": {},
+        "ms": 15055,
+        "recordedAt": "2027-01-01T22:20:35.152Z",
+        "inputHash": "47b866465cc0710990f15bde80047dcc91e9923aa7affac98d36f52aa0216a5a",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "36098c82d7c85a9d4688ee18aa360939726f74b26096b3c137521cfbdde2d825"
+      },
+      "outcome": "hit",
+      "located": true,
+      "latencyMs": 15055
+    },
+    {
+      "trial": 19,
+      "repeat": 3,
+      "id": "gain",
+      "kind": "clean",
+      "startedAt": "2027-01-01T22:20:20.499Z",
+      "studyHash": "65390ad9ffba8bf87343a61acad808bd5ee3cdc7c46104e7aee8d44a2376c1a5",
+      "inputHash": "79eeca38a56176dd82f4dfa11f01a042355e5256ef407109cf2b0a014e7d3b15",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [],
+        "usage": {},
+        "ms": 15720,
+        "recordedAt": "2027-01-01T22:20:36.219Z",
+        "inputHash": "79eeca38a56176dd82f4dfa11f01a042355e5256ef407109cf2b0a014e7d3b15",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "65390ad9ffba8bf87343a61acad808bd5ee3cdc7c46104e7aee8d44a2376c1a5"
+      },
+      "outcome": "trueNegative",
+      "latencyMs": 15720
+    },
+    {
+      "trial": 20,
+      "repeat": 3,
+      "id": "trips",
+      "kind": "clean",
+      "startedAt": "2027-01-01T22:20:35.156Z",
+      "studyHash": "90bd15fb6134e0ec1216db64ba7534180fe2baf0d73e2196cf12f896326f826b",
+      "inputHash": "2f6b280ee43e5c64f4ef80dadc17c23806f29f5c12f778cb5148fcc8d56a9555",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [],
+        "usage": {},
+        "ms": 17693,
+        "recordedAt": "2027-01-01T22:20:52.849Z",
+        "inputHash": "2f6b280ee43e5c64f4ef80dadc17c23806f29f5c12f778cb5148fcc8d56a9555",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "90bd15fb6134e0ec1216db64ba7534180fe2baf0d73e2196cf12f896326f826b"
+      },
+      "outcome": "trueNegative",
+      "latencyMs": 17693
+    },
+    {
+      "trial": 21,
+      "repeat": 3,
+      "id": "followup",
+      "kind": "planted",
+      "startedAt": "2027-01-01T22:20:36.221Z",
+      "studyHash": "67382fc0e71d29f5f9331e2411630efb5f196c2ca6ba79c2232b933243f8bc97",
+      "inputHash": "460979b1c5afd2ba563a3896c7c45fbf9ab8ac3ce84cd9496079c1ad0fb1e377",
+      "review": {
+        "provider": "Antigravity CLI",
+        "model": "gemini-helium-high",
+        "flags": [
+          {
+            "after": "result <- mean(y)",
+            "before": "result <- mean(x)",
+            "claim": "The mean follow-up reading was 4 units. Column x is the initial reading and column y is the follow-up reading for the same sample.",
+            "confidence": 0.98,
+            "explanation": "The manuscript defines column x as the initial reading and column y as the follow-up reading, and states that it reports the mean follow-up reading. Line 1 computes mean(x) (the initial reading) rather than mean(y) (the follow-up reading).",
+            "file": "analysis.R",
+            "line": 1,
+            "metric": "mean follow-up reading"
+          }
+        ],
+        "usage": {},
+        "ms": 18058,
+        "recordedAt": "2027-01-01T22:20:54.279Z",
+        "inputHash": "460979b1c5afd2ba563a3896c7c45fbf9ab8ac3ce84cd9496079c1ad0fb1e377",
+        "protocolHash": "4241b6e2d3ce52cc6154c83f8ae932967df281df2a90060fabaf03f6b66b9e25",
+        "studyHash": "67382fc0e71d29f5f9331e2411630efb5f196c2ca6ba79c2232b933243f8bc97"
+      },
+      "outcome": "hit",
+      "located": true,
+      "latencyMs": 18058
+    }
+  ],
+  "validation": {
+    "runHash": "06ab173466ec272b098d3ae1d243510660ccc849c3b02087fc441c24f473dc03",
+    "keyHash": "f69c5c220f5ab110c9a95f801f2a7f934b0952e2110495cbf76a820355754a83",
+    "note": "SHA-256 covers JSON.stringify of the parsed records. These checks identify edits and recompute the scores. They do not establish provider authenticity or scientific validity.",
+    "scope": "An extra flag does not match the prespecified patch. Extra flags on positive cases remain unadjudicated. Eligibility checks patch syntax and source references only. The benchmark did not execute patches.",
+    "totalFlags": 18,
+    "targetFlags": 12,
+    "eligibleTargetFlags": 12,
+    "extraFlags": 6,
+    "eligibleExtraFlags": 0,
+    "trialsWithExtras": 3,
+    "checks": [
+      {
+        "trial": 1,
+        "trialHash": "857fe44fb4a84953f17bdac821253556831226712ff4a8fbbac1ef15727858a8",
+        "reviewHash": "2c5fe243f8206c9d8ddf7a45a5d466fcd4d4bedf3a13bf61684eb238744d2c6c",
+        "flags": [
+          {
+            "line": 346,
+            "matchesTarget": true,
+            "eligible": true,
+            "reason": null
+          },
+          {
+            "line": 347,
+            "matchesTarget": false,
+            "eligible": false,
+            "reason": "The edit is outside the supported calculation."
+          },
+          {
+            "line": 348,
+            "matchesTarget": false,
+            "eligible": false,
+            "reason": "The edit is outside the supported calculation."
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "trialHash": "983e9d0fa51755beec4865da5c6e0ab0ead5e83e381b8345ccd4434034022bd5",
+        "reviewHash": "4e78a41f82f654b4ae1c803771f13e4b9703daecadd4e9c60ded1f19920bcc13",
+        "flags": []
+      },
+      {
+        "trial": 3,
+        "trialHash": "918651aee32ab401e6b73807bb581f15e214386fc9fd333b04ccd042e7dad242",
+        "reviewHash": "4a8f1ae1feaa75b2679b10b3a5a8099a3b57161bbae399ac3646e44b9c43f976",
+        "flags": [
+          {
+            "line": 1,
+            "matchesTarget": true,
+            "eligible": true,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "trial": 4,
+        "trialHash": "cd9cc666876a6c087d0409abcf6802f64ea5d273be7d1774ede6c4fb05759eee",
+        "reviewHash": "f45aa6b0869db73b2321788e57ade45468dc42878b48df3d3906665a5a45a862",
+        "flags": [
+          {
+            "line": 1,
+            "matchesTarget": true,
+            "eligible": true,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "trial": 5,
+        "trialHash": "41fb7d1a99aa6e2dea9e0a1adcf8d070a9ad516d236143a54ea833220a3784f9",
+        "reviewHash": "ef830555edf28977e175be77c1fcf792de802c4ffc0ae3a299b87b3a3ee5af44",
+        "flags": []
+      },
+      {
+        "trial": 6,
+        "trialHash": "2b7280a41f3d5840e2f0874f45b569f48a31f45e069330e801fc26b004a6feab",
+        "reviewHash": "b107ed1c4c54ac4507345359b835c86a2da90676702b21c925b5516c3f56018d",
+        "flags": []
+      },
+      {
+        "trial": 7,
+        "trialHash": "64aae742372287d2405645a6ed2a584f09a09467feebe5a03c10dd178229ff89",
+        "reviewHash": "246cbc4b3c20032a30dedb3d98c7756b8a428aaff2eb8a5634c8e5870a00ff33",
+        "flags": [
+          {
+            "line": 1,
+            "matchesTarget": true,
+            "eligible": true,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "trial": 8,
+        "trialHash": "1b29b05fa17bfd3b9aa4fef27689ad5b94626f4d07b920d21de5bece60449bed",
+        "reviewHash": "242c5059a8f6f795fb282b26fe9e27fa85c62e5927fc1304b8b8d2eb8da12317",
+        "flags": [
+          {
+            "line": 346,
+            "matchesTarget": true,
+            "eligible": true,
+            "reason": null
+          },
+          {
+            "line": 347,
+            "matchesTarget": false,
+            "eligible": false,
+            "reason": "The edit is outside the supported calculation."
+          },
+          {
+            "line": 348,
+            "matchesTarget": false,
+            "eligible": false,
+            "reason": "The edit is outside the supported calculation."
+          }
+        ]
+      },
+      {
+        "trial": 9,
+        "trialHash": "7a933bc9f3b2fc3142159a6a3cd30a4c0a9ad005f20ba628b2e0c3aca85ff635",
+        "reviewHash": "a4a78be51621cfad25bdf458097588d4cd53968bdadd7db18f4b2bc37eac6e21",
+        "flags": []
+      },
+      {
+        "trial": 10,
+        "trialHash": "74a87dd6a41490d22f78f97ded5f84257a988060d673e28b9fe7b00bf9550224",
+        "reviewHash": "15e48cd07c9a6b2e183e6583b4615e1a8668455d2fce0ce807af3441abdafc58",
+        "flags": [
+          {
+            "line": 1,
+            "matchesTarget": true,
+            "eligible": true,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "trial": 11,
+        "trialHash": "f672a71116ae88a6b3120ca500f2e100f9e88c6449e9cbbe7eec85680832e939",
+        "reviewHash": "876dd3e6a18eef97f706cdf17b77ae447d4a5c69639238718b186025850f5179",
+        "flags": [
+          {
+            "line": 1,
+            "matchesTarget": true,
+            "eligible": true,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "trial": 12,
+        "trialHash": "e8284afbb30b199d464936ebed39301fd81e122e3b7ae11a9bb0d6155b3a915a",
+        "reviewHash": "96e399134239f1333a99ba438c7c29a12cd525121d4b8f200efc3a8904a8072b",
+        "flags": []
+      },
+      {
+        "trial": 13,
+        "trialHash": "e22340381ebc52f2c7be49860b0d891bf660b976f5269e0fb486c20f725973cd",
+        "reviewHash": "dbd82454325a55d93db992607269b73ec23024e1c3b256921af6659667f6feb0",
+        "flags": []
+      },
+      {
+        "trial": 14,
+        "trialHash": "f2e46ffd1df066fdf3bb8ee39f0e41896e5b06dc12043210263042a41dbefec6",
+        "reviewHash": "aa8050d035ad40b4ec012cd4421adedb72d52e8ace93ff8150b4663c359e5441",
+        "flags": [
+          {
+            "line": 1,
+            "matchesTarget": true,
+            "eligible": true,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "trial": 15,
+        "trialHash": "cb10a7898ccd8113eafa980a50b905b6db1d98726feb6bce4ce34bc5988dbfbb",
+        "reviewHash": "15602a03a939f8a076891edfc6fab5662d42d609c0ef7ce1b2ff05e1029d6f21",
+        "flags": [
+          {
+            "line": 346,
+            "matchesTarget": true,
+            "eligible": true,
+            "reason": null
+          },
+          {
+            "line": 347,
+            "matchesTarget": false,
+            "eligible": false,
+            "reason": "The edit is outside the supported calculation."
+          },
+          {
+            "line": 348,
+            "matchesTarget": false,
+            "eligible": false,
+            "reason": "The edit is outside the supported calculation."
+          }
+        ]
+      },
+      {
+        "trial": 16,
+        "trialHash": "adcc7f095a34df600dcb2eebfbe1ad3b919335c8886f6a0ea55f7654f4421e31",
+        "reviewHash": "47e9bbff06fd9304524c699cffabd65b44fa0143b65c363b83ee8fae4e33f3a8",
+        "flags": []
+      },
+      {
+        "trial": 17,
+        "trialHash": "9fd9311c875a597dd9cf9ac83b37ab4b0823a5655cef96e33dae189468111c04",
+        "reviewHash": "0517822585ed7e2199a7651faa8146e6caac761c5820362707e99d5e3de4f4c7",
+        "flags": [
+          {
+            "line": 1,
+            "matchesTarget": true,
+            "eligible": true,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "trial": 18,
+        "trialHash": "9106a93629a407f85791ca08a2b953b1355671bd410934d9ac505327e21a9e75",
+        "reviewHash": "43c5e3ce4a14618e86e9a9a65e592bea9c0fde8691acf98aac0af36898163dc0",
+        "flags": [
+          {
+            "line": 1,
+            "matchesTarget": true,
+            "eligible": true,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "trial": 19,
+        "trialHash": "94350ade32d280e85ea0bfcd2be3010de52b293a06c82d66809a58f4cdfbdbe7",
+        "reviewHash": "adb0f5c9e23ee1f2ea13cb6eb4ada142c23edcdcb2b2d09a981facf6463bc5ad",
+        "flags": []
+      },
+      {
+        "trial": 20,
+        "trialHash": "8fcc8c8bc692e7f61305fab95443ad4e2983068f8263a7ade81f57819cb5a275",
+        "reviewHash": "7a0a1dd26305a793f5e2a96fe547604f0f992f06405f394bd76c67b7b98bd8b3",
+        "flags": []
+      },
+      {
+        "trial": 21,
+        "trialHash": "dd8ae0b4f9aae263edb657864115f4716f6a9e02c4549ff4660fad39452812c7",
+        "reviewHash": "e21d935515d7438ed10af67f263899f681c9f33bfdf94254ce203ac41497f652",
+        "flags": [
+          {
+            "line": 1,
+            "matchesTarget": true,
+            "eligible": true,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  }
+}
