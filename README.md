@@ -1,5 +1,7 @@
 # Adaptive Replication Engine
 
+[Open the public replication lab](https://ericlott.github.io/adaptive-replication-engine/) · [Run a fresh Gemini review](web/README.md) · [Reproduce the calculation](web/replication/README.md)
+
 Adaptive checks whether a Python analysis returns the numbers reported in a paper. It saves each attempt, shows proposed setup changes and compares results with rules you choose. It can test how one change to a data table affects the result.
 
 **0.1.1 is a working prototype for small public studies.** A numerical match establishes a result for one calculation and one set of inputs. Judging the study and the data remains a human task.
@@ -10,9 +12,9 @@ The optional discovery tools find public papers, check supported statistics with
 
 ## Run the browser lab
 
-Open the [browser guide](web/README.md) to start a local review of *Growth in a Time of Debt*. Gemini reads the published six-page PDF and a 20-row workbook extract. It proposes either restoring the full range or isolating the first omitted numeric country. A reviewer approves the final row. The browser service runs the real CLI twice and returns both sets of evidence.
+The [public lab](https://ericlott.github.io/adaptive-replication-engine/) presents a blind Gemini review of a published paper and its analysis program. Inspect the original reading, reject it or approve a numerical check. The page recalculates the result from public-data aggregates and compares it with a saved CLI receipt. This static edition makes no live model request.
 
-The browser requires a Gemini key for live reading. Manual review works without one. The release tests used simulated Gemini responses and real Windows and Linux CLI workers. See [hosting instructions](web/hosting.md) for a separate, restricted build context.
+The [server edition](web/README.md) accepts a fresh Gemini API reading and runs the approved calculation twice in an isolated CLI study. Its second example checks the range of a spreadsheet used in *Growth in a Time of Debt*. See [hosting instructions](web/hosting.md) for the Linux build and [collaboration instructions](AGENTS.md) before contributing.
 
 ## Try it on Windows
 

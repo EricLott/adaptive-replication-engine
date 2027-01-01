@@ -2,7 +2,7 @@ import { build } from "esbuild";
 import { mkdir, copyFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
-const dist = "../web/dist";
+const dist = process.argv.includes("--pages") ? "../.build/pages-dist" : "../web/dist";
 await mkdir(dist, { recursive: true });
 await build({
   absWorkingDir: process.cwd(),

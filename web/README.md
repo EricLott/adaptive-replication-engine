@@ -1,8 +1,15 @@
 # Adaptive browser lab
 
-Open [the local browser lab](http://127.0.0.1:4327) while the service is running. Use **Read with Gemini** for a live proposal or **Review manually** for an offline calculation. A manual run uses the same real CLI and does not count as a Gemini call.
+[Open the public demo](https://ericlott.github.io/adaptive-replication-engine/). Choose **View recorded Gemini review**, inspect the two citations and select **Run independent check**. Use **Inspect evidence** for the browser report, JSON export and archived CLI identifiers. The GitHub Pages build has no backend. It can recalculate the measures and check the receipt without a key.
 
-The browser lab supports **Growth in a Time of Debt** and one comparison on the authors’ 2013 workbook. It accepts no other papers, arbitrary code or file paths.
+## How the blind review works
+
+1. [The source loader](source.mjs) verifies the [PLOS ONE article by Mascret et al.](https://doi.org/10.1371/journal.pone.0157215) and the original R file against [fixed digests](study.json). It extracts the title, abstract, body, table text and captions. Figures are represented by their captions. The model receives the paper text, the full program and the CSV headers and row count. No individual observations are sent.
+2. [The reviewer](blind.mjs) asks Gemini for a material concern, a quote from each source, a proposed check and a competing explanation. It can abstain. The prompt and schema do not name a suspected issue, a particular function or a target number. The first reading receives no verifier output or prior review. The study itself was selected after a separate data investigation. A blind reading here means that the answer was withheld from the prompt. It cannot rule out knowledge from training.
+3. The [recorded reading](recording.json) was obtained from Gemini Helium through the local Antigravity CLI on 1 January 2027. The [capture command](capture-review.mjs) uses a fresh directory, restricted tools and the same instructions and source material. It preserves the first structured response. The model follows a transposed caption for the data filename. The lab identifies the CSV as S2 and the program as S3 from the actual contents.
+4. After reading, the server checks both citations and tests whether the cited claim is in scope. A different concern or an abstention stays visible and can only lead to a separate manual check. The [verification program](replication/README.md) uses fixed source data and a reviewed calculation. No model text or browser code enters the CLI. Independent fitting takes place offline. The browser and CLI recompute the scores from aggregate counts and probability sums.
+
+The original sources are credited to Nicolas Mascret and colleagues, 2016, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The lab adds the review, independently computed aggregates and a reproducible verification. Its scope is one published claim. Historical novelty and the authors' original execution history remain unresolved.
 
 ## Run locally
 
@@ -24,10 +31,19 @@ Use Node.js 22.15 or later and Adaptive CLI 0.1.1 with its complete application 
    On Linux, extract the CLI archive on a native Linux filesystem. Set `ARE_CLI` to its absolute executable path and run `node web/server.mjs`. The default local address is `127.0.0.1:4327`. Use Ctrl+C to stop the foreground process.
 
 3. Open the lab. For a real reading, provide a Gemini key in the local dialog or set `GEMINI_API_KEY` in the server process environment before launch. A local key entered in the dialog applies to one request. The service does not save it. The deployed configuration disables key entry. Keep the key out of code, shared links and logs. See [Gemini key management](https://ai.google.dev/gemini-api/docs/api-key).
-4. Select **Read with Gemini**. The service retrieves the exact [published PDF](https://carmenreinhart.com/wp-content/uploads/2020/02/growth_in_time_debt_aer.pdf#page=3) and checks its SHA-256. A trusted operator can supply the identical PDF with `ARE_PAPER_PDF` if the author’s site is unavailable. The full paper and 20-row extract go to Google. Provider terms, usage limits and charges apply.
-5. Check the proposed claim, row evidence and test. Choose the suggested endpoint or override it. Select **Approve and run**. Open **Inspect evidence** to download the report and, after a model reading, the separate proposal and reviewer selection.
+4. Select **View recorded Gemini review** for a local verification without a key, or follow the steps below for a fresh reading. If you keep a local key in an ignored `.env` file, set `ARE_CLI` to the executable path and use `node --env-file=.env web/server.mjs` from the project root.
 
-## What the system verifies
+## Get a fresh blind reading
+
+With the server running, open [the browser lab](http://127.0.0.1:4327). Select **Read with Gemini** when a server key is configured, or **Use a key for a new Gemini reading** on localhost. No key entry is offered on a public host. Each request starts a new interaction. A failed request is visible and never replaced with a recording. Provider quota and charges can apply.
+
+1. Inspect `GET /api/audit/protocol` to see the unfilled instructions and schema. The server retrieves only the fixed study files. If the archive is unavailable, set `ARE_SOURCE_DIR` to a local directory containing the unchanged `PMC4911116.1.xml` and `pone.0157215.s003.R`.
+2. Approve the supported check, or reject it. Save the review and result together. The server compares a fresh CLI run with a second replay. The JSON distinguishes live results, archived reviews, rejected suggestions and manual checks.
+3. For an alternative direct local reading with an authenticated Antigravity installation, run `node web/capture-review.mjs .build/reading.json` from the repository root. Choose a new output filename each time. This does not verify Gemini API access. Never put a model key in a browser bundle, a commit or a screenshot.
+
+## Debt study on the server
+
+Select **Explore the debt study** and **Read with Gemini**. The service verifies the [published PDF](https://carmenreinhart.com/wp-content/uploads/2020/02/growth_in_time_debt_aer.pdf#page=3) by SHA-256. A trusted operator can supply the identical PDF with `ARE_PAPER_PDF`. Google receives the paper and the 20-row extract. Review the range and select **Approve and run**.
 
 | Stage | Source of the decision |
 | --- | --- |
@@ -46,9 +62,9 @@ After building the UI, set `ARE_CLI` to a complete installation for the real wor
 
 ```powershell
 $env:ARE_CLI = (Resolve-Path .build/windows-review-011/are.exe).Path
-node --test --test-concurrency=1 web/engine.test.mjs web/gemini.test.mjs web/server.test.mjs
+node --test --test-concurrency=1 web/*.test.mjs
 ```
 
 The tests use offline HTTP responses for Gemini. The production client uses [document input](https://ai.google.dev/gemini-api/docs/document-processing) and [structured responses](https://ai.google.dev/gemini-api/docs/structured-output). A successful live reading should show a proposed range and cited rows. Save the proposal, check the request against provider usage and verify that rejecting the proposal leaves the CLI idle. Failed calls must stay visible. Never record credentials for a demo.
 
-See [hosting and verification](hosting.md) for the separate Linux build context. The local session has no public URL.
+Set `ARE_TEST_PUBLIC_SOURCE=1` to verify the saved citations and input digest against the public archive. This check makes no Gemini API request. See [hosting and verification](hosting.md) for the server build and public release checks.
