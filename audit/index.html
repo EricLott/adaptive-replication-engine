@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-replay>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Adaptive · Recorded replay · Venter et al.</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./" aria-label="Adaptive home">
+      <svg viewBox="0 0 96 96" width="36" height="36" aria-hidden="true">
+        <path d="M48 45 92 67 48 90 4 67Z" fill="#10278D"/>
+        <path d="M48 29 92 51 48 74 4 51Z" fill="#2751DF"/>
+        <path d="M48 10 92 32 48 55 4 32Z" fill="#688EFD"/>
+        <path d="M48 10 92 32 48 55Z" fill="#426CF0"/>
+      </svg>
+      Adaptive
+    </a>
+    <ol id="steps" aria-label="Audit progress"></ol>
+    <button class="plain" id="help" type="button">How it works</button>
+  </div>
+</header>
+<div class="wrap">
+  <div role="alert" id="error" hidden></div>
+  <main tabindex="-1">
+    <p role="status">Opening the recorded replay…</p>
+    <noscript>Enable JavaScript to review this study.</noscript>
+  </main>
+  <footer>
+    <span>Adaptive Replication Engine</span>
+    <span>Recorded replay · No live calls</span>
+  </footer>
+</div>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <form method="dialog"><button aria-label="Close guide" class="plain">Close ×</button></form>
+  <h2 id="guideTitle">How it works</h2>
+  <ol>
+    <li><strong>Choose a study.</strong> A live review sends the paper excerpt, code and data structure to Gemini. A replay uses a saved review and run records.</li>
+    <li><strong>Inspect the proposal.</strong> Check Gemini’s quotation against the source. The proposed edit needs your approval. Its confidence does not establish the result.</li>
+    <li><strong>Run the original.</strong> Check the published value against the output within the stated tolerance. An unsupported operation or mismatch stops the comparison.</li>
+    <li><strong>Test the patch.</strong> Apply one edit to a copy. Compare the outputs on the same data. Download the report to inspect the logs and SHA-256 fingerprints.</li>
+  </ol>
+  <p>In the Venter example, Adaptive runs the authors’ R expressions for the country change and weighted mean on prepared country averages. It does not refit weather models or recompute confidence intervals.</p>
+  <p>Uploads support a restricted R calculation and numeric CSV. Stata, arbitrary R programs and additional packages are unsupported.</p>
+</dialog>
+<template id="cover">
+  <div class="cover">
+    <div class="kicker">PNAS &nbsp; / &nbsp; 2020</div>
+    <span>Atmospheric science</span>
+    <svg viewBox="0 0 580 170" aria-hidden="true" preserveAspectRatio="none">
+      <g id="wind" stroke-width="1.2" fill="none"></g>
+      <path fill="#112961" d="M0 170V148h49v-9h25v12h20v-7h40v-12h16v15h8v-6h30v-18h19v-21h13v22h6v19h35v-10h18v-4h15v13h13v-16h10v-17h13v25h19v-17h28v21h8v-27h6V89h9v-4h1V71h1v14h2v4h9v36h8V99h25v39h11v-21h9V98h23v24h9v-6h23v16h12v-20h20v32h26v-15h11v41Z"/>
+      <path fill="#081f4d" d="M0 170v-9h92v-6h36v4h53v-13h55v12h89v-18h25v11h18v-8h59v16h73v-21h42v14h38v18Z"/>
+    </svg>
+  </div>
+</template>
+<template id="upload">
+  <form class="box upload">
+    <span class="kicker">Custom review</span>
+    <h1>Test your own calculation</h1>
+    <p>Upload public material only. The server receives all three files. Gemini receives your text, R filename, code and CSV column names. Do not include personal data or secrets.</p>
+    <div class="fields">
+      <label>Paper excerpt · 12 KB<input type="file" name="paper" required accept=".txt,.md"></label>
+      <label>R code · 24 KB<input type="file" name="code" required accept=".r,.R"></label>
+      <label>Numeric CSV · 100 KB<input type="file" name="csv" required accept=".csv"></label>
+      <label>Metric and units<input name="metric" type="text" maxlength="72" required placeholder="Mean rainfall (mm)"></label>
+      <label>Published value<input name="expected" type="number" required step="any" placeholder="12.3"></label>
+      <label>Absolute tolerance (±)<input name="tolerance" type="number" required min="0" step="any" placeholder="0.05"></label>
+      <label>Material change threshold<input name="material" type="number" required min="0" step="any" placeholder="1"></label>
+    </div>
+    <p>Use UTF-8 text and one R assignment, such as <code>result &lt;- mean(rain)</code>. The CSV needs a header and up to 64 numeric columns with no missing values. Enter both thresholds in the same units as the metric.</p>
+    <p>Use arithmetic and these R functions only — <code>mean</code>, <code>sum</code>, <code>weighted.mean</code> or <code>abs</code>. No packages or Stata.</p>
+    <div class="actions"><button class="primary">Review with Gemini →</button><button class="plain" type="button">Back to example</button></div>
+  </form>
+</template>
+</body>
+</html>
