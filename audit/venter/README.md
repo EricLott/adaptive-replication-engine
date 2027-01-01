@@ -7,7 +7,7 @@ This example tests one published percentage. It starts from the archived daily o
 Use Python 3.11 or later from the Adaptive repository root. No third-party packages are required. This command downloads five pinned files into memory, checks their SHA-256 hashes, and compares both rebuilt JSON files with the local copies.
 
 ```sh
-python audit/venter/generate.py --check
+python3 -I audit/venter/generate.py --check
 ```
 
 For an offline check, add `--archive-root PATH` with the location of the extracted upstream repository containing `SCR`, `DATA` and `LICENSE`. Use the original file bytes with Unix line endings. Omit `--check` only when deliberately regenerating both files. The generator reads the R source as text. It never executes downloaded software.

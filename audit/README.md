@@ -50,5 +50,5 @@ Separate from the benchmark, three clean Chrome sessions used the local `gemini-
 
 - `node audit/cli.mjs verify` checks the shipped comparison.
 - `ADAPTIVE_TEST_R=1 node --test audit/audit.test.mjs` runs the full suite on Linux. The direct HTTP tests use an explicit offline stub. The R checks use the real worker.
-- `python audit/venter/generate.py --check` rebuilds the case from five pinned public sources.
+- `python3 -I audit/venter/generate.py --check` rebuilds the case from five pinned public sources. In Windows PowerShell, run `wsl.exe -e python3 -I audit/venter/generate.py --check`.
 - `node audit/export-replay.mjs` creates the static walkthrough in `.build/audit-site`. With the locked UI dependencies installed and Chrome available, run `node audit/browser-check.mjs` against a local server. Set `ADAPTIVE_URL` for a hosted check. Only `--live` makes a new review request.
