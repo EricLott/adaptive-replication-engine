@@ -1,0 +1,39 @@
+{
+  "title": "Django code review",
+  "kind": "Published study",
+  "citation": "Teixeira and Silva (2026). Django-Specific Code Smells. Table 2, p. 4. The bundled adapter calls the authors’ original aggregation on their review labels.",
+  "sourceUrl": "https://leopoldomt.github.io/assets/pdf/2026-vem.pdf#page=4",
+  "repository": "https://github.com/STAR-RG/django-smells/tree/64b60a86ea8450295fcb1c161e9ce18c570c6993",
+  "entry": "check_table.py",
+  "claims": [
+    {
+      "key": "precision",
+      "label": "Overall precision",
+      "expected": 88,
+      "tolerance": 0,
+      "locator": "Table 2, p. 4",
+      "unit": "%"
+    },
+    {
+      "key": "genuine",
+      "label": "Genuine",
+      "expected": 44,
+      "tolerance": 0,
+      "locator": "Table 2, p. 4"
+    },
+    {
+      "key": "reviewed",
+      "label": "Inspected",
+      "expected": 50,
+      "tolerance": 0,
+      "locator": "Table 2, p. 4"
+    }
+  ],
+  "test": {
+    "file": "evaluation/data/rq3_manual_validation.csv",
+    "mode": "replace",
+    "column": "Genuine (Y/N)",
+    "row": 1,
+    "value": "N"
+  }
+}

@@ -1,0 +1,86 @@
+# Adaptive Replication Engine
+
+Adaptive checks whether a Python analysis returns the numbers reported in a paper. It saves each attempt, shows proposed setup changes and compares results with rules you choose. It can test how one change to a data table affects the result.
+
+**0.1.1 is a working prototype for small public studies.** A numerical match establishes a result for one calculation and one set of inputs. Judging the study and the data remains a human task.
+
+## Screen published studies
+
+The optional discovery tools find public papers, check supported statistics with the Adaptive CLI, and create a report for human review. They do not run authors’ code or decide whether a paper is valid. See the [discovery guide](discovery/GUIDE.md) for a fresh run.
+
+## Run the browser lab
+
+Open the [browser guide](web/README.md) to start a local review of *Growth in a Time of Debt*. Gemini reads the published six-page PDF and a 20-row workbook extract. It proposes either restoring the full range or isolating the first omitted numeric country. A reviewer approves the final row. The browser service runs the real CLI twice and returns both sets of evidence.
+
+The browser requires a Gemini key for live reading. Manual review works without one. The release tests used simulated Gemini responses and real Windows and Linux CLI workers. See [hosting instructions](web/hosting.md) for a separate, restricted build context.
+
+## Try it on Windows
+
+1. Run `Adaptive-Replication-Engine-Setup-0.1.1-x64.exe`. The installer is unsigned and installs for your Windows account. It contains .NET and Python. The desktop window uses the Microsoft Edge WebView2 Evergreen Runtime.
+2. Click **Finish**. Choose **Continue offline** or select an AI provider. Open **Settings** to change it later. The offline tutorial works without an account. Open **Workspace guide** from the tutorial or Settings to see how to check your own paper, use voice or review a repair rule.
+3. Choose **Start tutorial**. Review the failed path, inspect the files and select **Apply to copy and run**. The notebook should return a score gap of 0.42 and a rounded p-value of 0.031.
+4. Select **Omit the highest score**. The gap should fall to 0.30. Open **Run log** to see the original failure and each subsequent attempt. Use **Export report** to save HTML, Markdown or JSON.
+
+The score example uses 20 simulated scores. To try a published calculation, open **Studies** and select **Django code review**. The example uses the authors’ labels and aggregation code to reproduce [Table 2, page 4](https://leopoldomt.github.io/assets/pdf/2026-vem.pdf#page=4). The result is 44 of 50, or 88%. The check covers the aggregation. It does not independently validate the labels or rerun the detection study.
+
+## Check a real spreadsheet omission
+
+1. Select **Studies → Debt and growth** or run `are demo debt`. The example uses 20 rows from the [authors’ correction workbook](https://rogoff.scholars.harvard.edu/publications/growth-time-debt). The first formula matches the workbook and omits a numeric value.
+2. Select **Include all 20 rows**. The engine changes only the endpoint on a copy. Mean real GDP growth changes from −0.0222% to +0.3014%. Belgium is the only extra numeric mean.
+3. [Check the source formulas and limitations](examples/debt/README.md). This comparison uses a Python reconstruction of the 2013 workbook. The original article's −0.1% preceded a separate cleanup.
+
+## Use your own material
+
+1. Choose **New study**. Select a PDF, text or Markdown paper. Supply a local folder, ZIP or public GitHub repository with the complete commit ID. Importing from GitHub contacts GitHub. Local import works offline.
+2. Open **Source**. Check the entry script, notebook and data. In **Set comparison rules**, search for the table row or enter the reported value yourself. Confirm the units, location and output key. A script should print a unique line like `gap = 0.42` or a JSON object with numeric values. A single bare number uses the key `result`.
+3. Choose an exact comparison, decimal places with ties to even, or an absolute tolerance. Run the unmodified code. When no rule exists, the first run can help you find the printed keys.
+4. Check results and open the log. A blocked run has no verdict. A difference means the code ran and at least one value was outside its rule. A missing or repeated value needs review. Adaptive only proposes narrow setup changes with one local target.
+5. Keep any repair and sensitivity test separate from the first attempt. Replay uses a saved attempt's rules. A new original run uses your latest settings. Check exported logs for content you do not want to share.
+
+## Start from the CLI
+
+Open **Replication command prompt** in the Windows Start menu. The installer leaves PATH unchanged. In PowerShell, use the full executable path.
+
+```powershell
+$are = Join-Path $env:LOCALAPPDATA 'Programs\Adaptive Replication Engine\are.exe'
+& $are doctor
+& $are demo scores
+& $are demo debt
+$run = (& $are demo django --json | ConvertFrom-Json).data
+& $are inspect $run.studyId --run $run.id
+& $are report $run.studyId --run $run.id --out "$HOME\Documents\Django-$($run.id).html"
+```
+
+For a Linux x64 server, unpack the archive as a regular user on a glibc system. Use a dedicated working directory and a persistent library. No desktop, system Python or .NET SDK is required.
+
+```sh
+tar -xzf adaptive-replication-engine-0.1.1-linux-x64.tar.gz
+cd adaptive-replication-engine
+export ARE_HOME="$HOME/.local/share/adaptive-replication"
+./are doctor
+./are demo scores
+./are demo debt
+./are demo django --json
+```
+
+Under WSL, extract the package in your Linux home directory. A cold start on a mounted Windows drive can exceed the default time limit. For example, `./are demo scores --timeout 60` gives the example more time. The engine keeps any timed-out attempt in the run history.
+
+`are serve` accepts newline-delimited JSON on standard input. It does not open a port. A cloud job can start the executable like any other process. See the [CLI reference](docs/cli.md).
+
+## Where the work goes
+
+The default Windows library is `%LOCALAPPDATA%\AdaptiveReplication\Library`. Set `ARE_HOME` or use `--home` to work with a separate library. It contains source copies, extracted text, runs, rules and settings. Keep it out of version control. The app does not sync it. Uninstall leaves your library in place.
+
+The runner supports Python's available standard library, local Python modules, simple pure Python wheels and sequential notebook code cells. It ignores saved notebook output. Network package installs, shell commands, IPython magic, native libraries such as NumPy, GPU workloads and arbitrary environments are outside this build. A file may be at most 16 MiB. A study may include up to 1,500 supported files and 48 MiB of supported code and data. The default execution limit is 15 seconds, with a 256 MiB guest memory cap. Use small, public inputs you are permitted to process.
+
+## Original work and sources
+
+The debt example uses published country data and a new Python calculation. The Django example includes upstream code and labels. See [third-party sources and licenses](THIRD-PARTY-NOTICES.md) for the dependencies and study material. This release uses simulated responses for automated Gemini tests. A live Gemini request still needs independent verification.
+
+## Guides
+
+- [Install, build or remove the app](docs/installation.md)
+- [Commands, JSON protocol and evidence](docs/cli.md)
+- [Connect Antigravity or Gemini](docs/providers.md)
+- [Python isolation and limitations](docs/sandbox.md)
+- [Third-party components](THIRD-PARTY-NOTICES.md)

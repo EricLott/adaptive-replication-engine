@@ -1,0 +1,152 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createLab } from "./server.mjs";
+import { readPaper, paperHash, paperUrl, tableHash } from "./paper.mjs";
+const cli = process.env.ARE_CLI || fileURLToPath(new URL("../README.md", import.meta.url));
+const fake = "isolated-server-example-only";
+async function lab(t, opts = {}) {
+  const server = await createLab({ cli, ...opts });
+  await new Promise((res, rej) => server.once("error", rej).listen(0, "127.0.0.1", res));
+  t.after(() => new Promise((done) => server.close(done)));
+  const address = "http://127.0.0.1:" + server.address().port;
+  const origin = opts.hosted ? address.replace("http://", "https://") : address;
+  const get = (path) => fetch(address + path);
+  const post = (path, obj, overrides = {}) =>
+    fetch(address + path, {
+      method: "POST",
+      headers: { origin, "Content-Type": "application/json", "X-Adaptive": "review", ...overrides },
+      body: JSON.stringify(obj),
+    });
+  return { get, post };
+}
+test("the published PDF must match the selected edition byte for byte", async () => {
+  let calls = 0;
+  await assert.rejects(
+    readPaper({
+      fetchImpl: async (url, init) => {
+        assert.equal(url, paperUrl);
+        assert.equal(init.redirect, "error");
+        calls++;
+        return new Response("%PDF-1.4 different edition");
+      },
+    }),
+    /digest/,
+  );
+  assert.equal(calls, 1);
+  await assert.rejects(readPaper({ fetchImpl: async () => new Response(Buffer.alloc(266144)) }), /size/);
+});
+test("only public assets and case data are available, and the API key stays private", async (t) => {
+  const { get } = await lab(t, { hosted: true, key: fake });
+  const study = await (await get("/api/study")).json();
+  assert.equal(study.rows.length, 20);
+  assert.equal(study.rows[17].country, "Belgium");
+  assert.equal(study.tableHash, tableHash);
+  assert.equal(study.local, false);
+  assert.equal(study.gemini, true);
+  assert.equal(study.hash, paperHash);
+  assert.ok(!JSON.stringify(study).includes(fake));
+  for (const url of ["/", "/app.js", "/app.css", "/adaptive.svg", "/healthz"]) {
+    const res = await get(url);
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get("content-security-policy"), /frame-ancestors 'none'/);
+    assert.ok(!(await res.text()).includes(fake));
+  }
+  for (const url of [
+    "/server.mjs",
+    "/api/run",
+    "/.env",
+    "/api/serve",
+    "/examples/debt/files/check_range.py",
+  ])
+    assert.equal((await get(url)).status, 404);
+});
+test("hosted browser input cannot supply credentials, request other papers or issue raw CLI commands", async (t) => {
+  let calls = 0;
+  const block = () => {
+    calls++;
+    throw Error("unexpected");
+  };
+  const { post } = await lab(t, { hosted: true, key: fake, loadPaper: block, compare: block });
+  for (const body of [{ key: fake, hash: paperHash }, { url: paperUrl }, { hash: "different" }])
+    assert.equal((await post("/api/read", body)).status, 400);
+  for (const body of [
+    { approved: false, endpoint: 49 },
+    { approved: true, endpoint: "49" },
+    { approved: true, endpoint: 50 },
+    { approved: true, endpoint: 49, command: "import" },
+    { approved: true, endpoint: 49, file: "custom.csv" },
+  ])
+    assert.equal((await post("/api/run", body)).status, 400);
+  assert.equal(
+    (await post("/api/run", { approved: true, endpoint: 49 }, { origin: "https://other.example" })).status,
+    403,
+  );
+  assert.equal((await post("/api/read", { hash: paperHash }, { "X-Adaptive": "other" })).status, 415);
+  assert.equal(calls, 0);
+});
+test("a read cannot run any code, an approved run only receives a numeric endpoint", async (t) => {
+  let reads = 0,
+    runs = 0;
+  const { post } = await lab(t, {
+    maxReads: 1,
+    loadPaper: async () => Buffer.from("test document"),
+    provider: async ({ pdf, table, key }) => {
+      assert.equal(key, fake);
+      assert.equal(pdf.toString(), "test document");
+      assert.match(table, /47,Belgium,25,/);
+      reads++;
+      return { endpoint: 49 };
+    },
+    compare: async (args) => {
+      assert.deepEqual(Object.keys(args).sort(), ["cli", "endpoint", "signal"]);
+      assert.equal(args.endpoint, 47);
+      runs++;
+      return { ok: true };
+    },
+  });
+  assert.equal((await post("/api/read", { hash: paperHash })).status, 503);
+  const reply = await (await post("/api/read", { hash: paperHash, key: fake })).json();
+  assert.equal(reply.proposal.endpoint, 49);
+  assert.equal(reply.source.paperHash, paperHash);
+  assert.ok(!JSON.stringify(reply).includes(fake));
+  assert.equal(runs, 0);
+  assert.equal((await post("/api/read", { hash: paperHash, key: fake })).status, 429);
+  assert.equal((await post("/api/run", { endpoint: 47, approved: true })).status, 200);
+  assert.equal(reads, 1);
+  assert.equal(runs, 1);
+});
+test("missing source or unavailable provider produces a visible error without automatic fallback", async (t) => {
+  for (const missing of [true, false]) {
+    const { post } = await lab(t, {
+      key: fake,
+      loadPaper: async () => {
+        if (missing) throw Error(fake);
+        return Buffer.from("pdf");
+      },
+      provider: async () => {
+        throw Error(fake);
+      },
+    });
+    const res = await post("/api/read", { hash: paperHash });
+    assert.equal(res.status, missing ? 503 : 502);
+    const body = await res.text();
+    assert.ok(!body.includes(fake));
+    assert.ok(!body.includes('"proposal"'));
+  }
+});
+test(
+  "actual CLI reports travel through the HTTP approval boundary",
+  { skip: !process.env.ARE_CLI },
+  async (t) => {
+    const { post } = await lab(t, { cli: resolve(process.env.ARE_CLI) });
+    const res = await post("/api/run", { approved: true, endpoint: 47 });
+    assert.equal(res.status, 200);
+    const a = await res.json();
+    assert.equal(a.changed.variation.value, "47");
+    assert.equal(a.changed.readings[0].rawDelta, "0.3236");
+    assert.equal(a.baseline.readings[0].raw, "-0.0222");
+    assert.deepEqual(JSON.parse(a.reports.json).attempts, [a.baseline, a.changed]);
+  },
+);

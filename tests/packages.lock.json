@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "PdfPig": {
+        "type": "Transitive",
+        "resolved": "0.1.15",
+        "contentHash": "Bf0NO4o2ZSVnemMyj21KDU1sfSgmamFC0pD4aAv19CDNXQsoO1Z6O99gNqpiK/XWWZ5d5i7JkQoT7PUBxEPz5g=="
+      },
+      "System.Security.Cryptography.ProtectedData": {
+        "type": "Transitive",
+        "resolved": "10.0.0",
+        "contentHash": "qy6C3gQRTrfhFfuiIYU1jNwWfFdJpBVo1BARW7jgMm1zTEm3LRzLLyOLJGaAuKE+nZCGkEP71y4rj9NWjqLGdQ=="
+      },
+      "Wasmtime": {
+        "type": "Transitive",
+        "resolved": "51.0.2",
+        "contentHash": "GMSOkLtx66c1lZB2g2vNdy8jmNzdp4tK5JUV3GfByelfkI5dltYhDDKReBwFOF/nzESUtuocxxY8oU0VFaxN/Q=="
+      },
+      "are": {
+        "type": "Project",
+        "dependencies": {
+          "PdfPig": "[0.1.15, )",
+          "System.Security.Cryptography.ProtectedData": "[10.0.0, )",
+          "Wasmtime": "[51.0.2, )"
+        }
+      }
+    },
+    "net10.0/win-x64": {
+      "Wasmtime": {
+        "type": "Transitive",
+        "resolved": "51.0.2",
+        "contentHash": "GMSOkLtx66c1lZB2g2vNdy8jmNzdp4tK5JUV3GfByelfkI5dltYhDDKReBwFOF/nzESUtuocxxY8oU0VFaxN/Q=="
+      }
+    }
+  }
+}

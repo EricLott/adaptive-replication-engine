@@ -1,0 +1,6 @@
+This directory belongs to the Python runtime.
+
+CPython looks for lib-dynload during startup. The WASI build includes its
+supported extension modules in the interpreter. This text file keeps the
+directory in the Windows installer and Linux package. Do not place local
+packages here. Adaptive runs the interpreter with read-only library files.

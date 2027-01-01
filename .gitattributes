@@ -1,0 +1,8 @@
+examples/django/files/evaluation/** -text
+examples/django/files/validation/** -text
+examples/django/files/LICENSE -text
+# The browser checks these exact 0.1.1 case bytes against the CLI distribution.
+examples/debt/files/*.csv -text
+examples/debt/files/check_range.py -text
+*.png binary
+*.ico binary

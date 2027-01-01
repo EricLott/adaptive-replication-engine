@@ -1,0 +1,28 @@
+{
+  "title": "Score comparison",
+  "kind": "Synthetic example",
+  "citation": "Fictional Table 2 from the Adaptive Replication Engine tutorial. Twenty simulated scores.",
+  "entry": "analysis.ipynb",
+  "claims": [
+    {
+      "key": "gap",
+      "label": "Score gap",
+      "expected": 0.42,
+      "digits": 2,
+      "locator": "Table 2",
+      "unit": "points"
+    },
+    {
+      "key": "p_value",
+      "label": "p-value",
+      "expected": 0.031,
+      "digits": 3,
+      "locator": "Table 2"
+    }
+  ],
+  "test": {
+    "file": "data/scores.csv",
+    "column": "score",
+    "mode": "drop-max"
+  }
+}

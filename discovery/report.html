@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adaptive · Discovery report</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#162f40;--sub:#486174;--teal:#086454;--paper:#f7f9f8;--line:#d3dddb;--red:#92331e}
+body{margin:0;background:var(--paper);color:var(--blue);font:16px/1.48 system-ui,Segoe UI,sans-serif}
+main,nav,footer{width:min(1220px,93%);margin:auto}
+nav,.row,.links,.legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap}nav,.row{justify-content:space-between}
+nav{padding:21px 0;border-bottom:1px solid var(--line)}nav b{font-size:19px;letter-spacing:-.6px}nav b:before{content:'◈ ';color:var(--teal)}
+.links{font-size:14px}a{color:var(--teal);text-underline-offset:3px}a:hover{color:#054aa1}
+header{padding:36px 0 28px;display:grid;grid-template-columns:1fr 1.18fr;gap:3%;align-items:center}
+h1,h2,h3,p{margin:0}h1,h2{font:400 clamp(37px,4vw,56px)/1.1 Georgia,serif;letter-spacing:-.04em}h1{margin:10px 0 12px}h2{font-size:36px}
+header p,.muted,footer,.source{color:var(--sub)}.eyebrow{color:var(--teal);font:600 12px/1.4 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.07em}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 8px;background:#123a42;color:#dbefed;border-radius:8px;font-size:13px}
+.numbers div{padding:4px 12px;border-left:1px solid #486069}.numbers div:first-child{border:0}.numbers strong{display:block;color:#fff;font:400 39px Georgia,serif;margin-bottom:5px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:2px 0 13px;align-items:start}
+article,details.paper,.method{border:1px solid var(--line);background:white;border-radius:8px;overflow:hidden}
+article{padding:21px;display:flex;flex-direction:column;gap:13px;font-size:15px;border-top:3px solid var(--teal)}
+article:first-child{border-top-color:var(--red)}article:first-child .eyebrow{color:var(--red)}
+h3{font-size:21px;line-height:1.23;letter-spacing:-.55px}
+td,th{font-size:14px;border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;font-variant-numeric:tabular-nums}
+th{background:#f0f4f2;font-size:13px}
+table{border-collapse:collapse;width:100%}summary,.lookup{cursor:pointer;font-weight:600;color:var(--teal)}
+details p{margin-top:11px}.source{font-size:13px}.lookup{font-size:14px}summary:hover{color:#054aa1}
+.method{padding:15px 20px;margin:14px 0 35px}.method p{max-width:100ch}.method code{overflow-wrap:anywhere}
+.legend{gap:8px;margin:17px 0 12px}.label{font-size:13px;border-radius:4px;background:#e4f2ee;color:var(--teal);padding:4px 9px;font-weight:550}
+.flip{background:#ffe9e2;color:var(--red)}.mismatch{color:#815317;background:#fdf1d5}.review{background:#e9eff8;color:#324867}
+input,select,button{font:inherit;max-width:100%;background:white;color:inherit;border:1px solid #a7bdba;border-radius:6px;padding:9px 11px}
+button{cursor:pointer;font-weight:550}.bar{display:grid;grid-template-columns:1fr 240px 110px;gap:10px;margin:18px 0 10px}
+:focus-visible{outline:3px solid #117baa;outline-offset:3px}output{display:block;margin-bottom:12px;color:var(--teal);font-size:14px;font-weight:600}
+.paper{margin-bottom:8px;scroll-margin-top:12px}.paper>summary{display:flex;align-items:center;gap:14px;list-style:none;padding:15px 18px;color:var(--blue);font-weight:550}
+.paper>summary::-webkit-details-marker{display:none}.paper>summary:after{content:'+';color:var(--teal);font-size:22px;margin-left:auto}.paper[open]>summary:after{content:'−'}
+.paper>summary:hover,.paper[open]>summary{background:#eef5f2}.paper>summary .label{flex:none}.paper>summary .key{color:var(--sub);font:13px Consolas,monospace}
+.inner{padding:4px 20px 20px;font-size:15px;overflow-wrap:anywhere}.note{background:#ebf4f2;padding:12px 15px;border-left:3px solid var(--teal)}
+.hit{display:grid;grid-template-columns:145px 1fr 1.1fr;gap:17px;align-items:start;border-top:1px solid var(--line);padding:14px 0;font-size:14px}
+.hit small{display:block;margin-top:5px;color:var(--sub);font-size:13px}.hit b{display:block;font-weight:550}
+.inner h4{margin:21px 0 8px}.muted{font-size:14px}.evidence{font-size:13px;font-family:Consolas,monospace;color:var(--sub)}
+footer{padding:22px 0 60px;font-size:14px}#papers{scroll-margin-top:12px}
+@media(max-width:940px){header,.cards{grid-template-columns:1fr;gap:18px}.numbers div{padding:5px 10px}.hit{grid-template-columns:1fr;gap:6px}.bar{grid-template-columns:1fr auto}.bar input{grid-column:1/-1}.paper>summary{display:grid;grid-template-columns:1fr auto;gap:7px}.paper>summary b{grid-area:2/1/3/3}.paper>summary:after{display:none}h2{font-size:30px}.links{gap:12px}}
+@media(max-width:540px){.numbers{grid-template-columns:1fr 1fr;gap:9px}.numbers div:nth-child(3){border:0}article{padding:16px}.numbers strong{font-size:32px}header{padding:24px 0}.bar select{font-size:15px;width:100%}.bar{grid-template-columns:minmax(0,1fr) auto}nav{gap:10px}.paper>summary{padding:12px}td,th{padding:6px 4px}}
+</style></head>
+<body id="top"><nav><b>Adaptive Replication Engine</b><div class="links"><a href="#papers">All papers</a><a href="checks.csv" download>Checks CSV</a><a href="cohort.json">Cohort</a>@@extra@@</div></nav>
+<main><header><div><div class="eyebrow">Discovery report &nbsp; / &nbsp; @@date@@ &nbsp; / &nbsp; CLI @@version@@</div><h1>@@title@@</h1><p>@@note@@</p></div><div class="numbers">@@boxes@@</div></header>
+<div class="cards">@@cards@@</div>
+<details class="method"><summary>What was checked and what remains open</summary>
+<p>@@rule@@ Considered @@considered@@ articles. Excluded @@excluded@@ before screening. Blocked runs after selection &nbsp; @@blocked@@. Accepted model proposals &nbsp; @@model@@.</p>
+<p>Adaptive scanned body paragraphs for adjacent statistics, probabilities, effect sizes and intervals. It applied rounding checks in the command-line engine. It did not execute the authors’ programs, rescan images, classify every table or assess scientific validity. The cases above reflect separate analyst review. The raw flags below remain unchanged after that review.</p>
+<p>The threshold rule compares unadjusted reference probabilities to .05. It can flag valid multiple comparisons or directional tests. A threshold signal alone does not show that the author made an error. No signal means only that the supported checks did not find a conflict.</p>
+<p>For F, t, z, r and chi-square, the calculated value is the reference probability. Bounds account for rounding of the printed statistic with fixed degrees of freedom. For effect sizes and percentages, the result is the implied value. For interval checks, the displayed point is the reported estimate and the bounds are the printed interval. Verify the scale and method.</p>
+<p><b>Europe PMC query</b><br><code>@@query@@</code></p><p><a href="results.json">Numerical results</a> · <a href="run.json">Source fingerprints</a> · <a href="search.json">Search frame</a></p></details>
+<section id="papers"><div class="row"><h2>Paper by paper</h2><a href="#top">Top ↑</a></div><div class="legend">@@chips@@</div>
+<p class="muted">The counts above refer to individual checks. A paper can have several signals from the same analysis. Open a record to inspect the evidence.</p>
+<div class="bar"><input aria-label="Search papers" id="q" type="search" placeholder="Search title, author, DOI or PMC ID"><select id="filter" aria-label="Filter papers"><option value="all">All papers</option><option value="signal">Any numerical signal</option><option value="flip">Threshold signals</option><option value="mismatch">Other mismatches</option><option value="review">Includes review items</option><option value="none">Compatible checks only</option><option value="noted">Analyst notes</option></select><button id="reset">Reset</button></div>
+<output id="count" aria-live="polite"></output><div id="list"></div></section></main>
+<footer>Adaptive · Local evidence review. Each article links to its authors and publication. Numeric excerpts and normalized source locations refer to the locked version. <a href="#top">Return to top ↑</a></footer>
+<script type="application/json" id="records">@@archive@@</script>
+<script>
+const $=id=>document.getElementById(id), papers=JSON.parse($("records").textContent);
+const labels={flip:"Threshold signal",mismatch:"Mismatch",review:"Review",consistent:"Compatible"};
+const rank=Object.keys(labels);
+function add(parent,tag,value,css){
+ const el=document.createElement(tag);if(value!==null)el.textContent=value;if(css)el.className=css;parent.append(el);return el;
+}
+function num(v){return v==null?"unavailable":Number(v.toPrecision(7)).toString()}
+function details(root,p){
+ const div=add(root,"div",null,"inner");
+ add(div,"p",p.author+" · "+p.date+" · "+p.id+" · "+p.hits.length+" checks","muted");
+ const row=add(div,"p",null,"links");
+ add(row,"a",p.doi).href="https://doi.org/"+p.doi;
+ add(row,"a","Full text").href="https://pmc.ncbi.nlm.nih.gov/articles/"+p.id+"/";
+ if(p.license.includes("creativecommons.org/licenses/by/4.0"))add(row,"a","CC BY 4.0").href="https://creativecommons.org/licenses/by/4.0/";
+ if(p.note)add(div,"p",p.note,"note");
+ if(p.error)add(div,"p","Blocked · "+p.error,"note");
+ if(p.model.stage!=="off"){
+  const a=p.model.annotation;add(div,"p","Gemini · "+p.model.stage+(a?.supported?" · "+a.claim+" · "+a.quote+" · "+a.if_unsupported:""),"note");
+ }
+ add(div,"h4","Recorded comparisons");
+ for(const h of [...p.hits].sort((a,b)=>rank.indexOf(a.status)-rank.indexOf(b.status))){
+  const r=add(div,"div",null,"hit"),l=add(r,"div",null);
+  add(l,"span",labels[h.status],"label "+h.status);add(l,"small",h.passage+" · "+h.kind.replaceAll("_"," "));
+  const s=add(r,"div",null);add(s,"b",h.expression);add(s,"small",h.section);
+  const m=add(r,"div",null);add(m,"b",(h.kind==="estimate_ci"?"Point ":"Computed ")+num(h.computed));
+  if(h.lower!=null)add(m,"small","Bounds "+num(h.lower)+" to "+num(h.upper));
+  add(m,"small",h.reason);
+ }
+ add(div,"h4","Evidence record");add(div,"p","Source SHA-256 "+p.hash,"evidence");
+ if(p.trace.run)add(div,"p","Study "+p.trace.study+" · Run "+p.trace.run+(p.trace.replay?" · Replay "+p.trace.replay:"")+" · Recipe "+p.trace.recipe,"evidence");
+}
+const nodes=papers.map(p=>{
+ const el=add($("list"),"details",null,"paper");el.id=p.id;
+ const sm=add(el,"summary",null),flags=p.hits.filter(h=>h.status==="flip"||h.status==="mismatch").length;
+ add(sm,"span",p.id,"key");add(sm,"b",p.title);
+ const k=rank.find(k=>p.hits.some(h=>h.status===k));
+ add(sm,"span",p.error?"Blocked":flags?flags+" signal"+(flags===1?"":"s"):k==="review"?"Needs review":k?"Compatible only":"No checks","label "+(k||"review"));
+ el.ontoggle=()=>{if(el.open&&el.childElementCount===1)details(el,p)};
+ return {el,p,flags,k};
+});
+function apply(){
+ const f=$("filter").value,t=$("q").value.trim().toLowerCase().split(/\s+/);let n=0;
+ for(const {el,p,flags,k} of nodes){
+  const text=[p.title,p.author,p.id,p.doi].join(" ").toLowerCase();
+  el.hidden=!(t.every(x=>text.includes(x))&&(f==="all"||f==="signal"&&flags||f==="noted"&&p.note||f==="none"&&k==="consistent"||p.hits.some(h=>h.status===f)));
+  if(!el.hidden)n++;
+ }
+ $("count").textContent=n+" of "+papers.length+" papers";
+}
+function reset(){$("q").value="";$("filter").value="all";for(const x of nodes)x.el.open=false;apply()}
+function jump(){
+ const el=$(location.hash.slice(1));if(!el?.classList.contains("paper"))return;
+ if(el.hidden)reset();el.open=true;el.scrollIntoView();
+}
+$("q").oninput=apply;$("filter").onchange=apply;$("reset").onclick=reset;
+window.addEventListener("hashchange",jump);
+document.querySelectorAll(".lookup").forEach(a=>a.onclick=()=>{if(location.hash===a.hash)jump()});apply();jump();
+</script></body></html>

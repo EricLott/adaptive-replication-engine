@@ -1,0 +1,18 @@
+Django-Specific Code Smells: Catalog, Prevalence, and Automated Detection
+Leopoldo Teixeira and Eduardo Luiz Silva (2026)
+
+Table 2, overall row, page 4
+The authors classified 44 of the 50 inspected occurrences as genuine.
+They report overall precision of 88%.
+
+Scope of this check
+The included script uses the authors' original reading and aggregation functions. It recomputes the published summary from their manual judgments. It does not rescan the Django projects or independently judge which cases are genuine.
+
+Source paper
+https://leopoldomt.github.io/assets/pdf/2026-vem.pdf#page=4
+
+Code and data
+https://doi.org/10.5281/zenodo.21840281
+https://github.com/STAR-RG/django-smells/tree/64b60a86ea8450295fcb1c161e9ce18c570c6993
+
+This is a summary prepared for the example. The paper itself is available at the link above.

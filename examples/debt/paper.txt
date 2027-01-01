@@ -1,0 +1,27 @@
+Debt and growth | A range check anyone can repeat
+
+In 2011, a US senator cited research on debt above 90% of GDP in a budget debate. In 2013, independent researchers reported that the study’s spreadsheet left five countries out of a calculation.
+
+What to check
+Open the authors’ 2013 correction workbook. On Summary_with_coding_error, look at L51. It averages L30:L44. The list of countries continues through row 49. Compare the result with L51 on Summary_Corrected.
+
+The first calculation gives -0.0222% real GDP growth, rounded to four decimal places. Seven country means contribute. They cover 71 country-years. Give each country the same weight. Ignore text marked n.a.
+
+Change only the last row of the formula from 44 to 49. The mean becomes +0.3014%. Eight country means contribute, covering 96 country-years. Belgium in L47 is the only additional numeric cell. The other four entries have no qualifying mean in this version of the workbook.
+
+What this establishes
+The same 20 source rows can reproduce a formula that misses a relevant value. This study checks that range. It uses a Python calculation on an extract of the two summary sheets. It does not automatically audit Excel files.
+
+The 2010 paper reported -0.1%. The authors’ 2013 table shows 0.0% after separate cell cleanup, before restoring the five rows. That is the rounded starting value here. The independent 2.2% estimate also changes data coverage and weighting. This example tests neither the causal effect of debt nor the impact of the paper on a policy.
+
+Sources
+Paper, Figure 2, page 575
+https://rogoff.scholars.harvard.edu/publications/growth-time-debt
+Authors’ correction, pages 4 and 8
+https://carmenreinhart.com/wp-content/uploads/2020/02/36_data.pdf#page=8
+Authors’ worksheet, archived copy of 41_data.xlsx
+https://web.archive.org/web/20181126010623id_/http://www.carmenreinhart.com/user_uploads/data/41_data.xlsx
+Independent replication by Herndon, Ash and Pollin
+https://peri.umass.edu/wp-content/uploads/joomla/images/WP322.pdf#page=8
+Congressional Record, July 11, 2011, page S4462
+https://www.govinfo.gov/content/pkg/CREC-2011-07-11/pdf/CREC-2011-07-11-senate.pdf#page=2

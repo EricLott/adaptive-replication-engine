@@ -1,0 +1,37 @@
+{
+  "title": "Debt and growth",
+  "kind": "Workbook check",
+  "citation": "Reinhart and Rogoff, Growth in a Time of Debt. Their 2013 correction workbook, postwar sample. This check uses 20 country rows and holds the authors’ classifications fixed.",
+  "sourceUrl": "https://carmenreinhart.com/wp-content/uploads/2020/02/36_data.pdf#page=8",
+  "repository": "https://web.archive.org/web/20181126010623id_/http://www.carmenreinhart.com/user_uploads/data/41_data.xlsx",
+  "entry": "check_range.py",
+  "claims": [
+    {
+      "key": "mean_growth",
+      "label": "Mean GDP growth",
+      "expected": -0.0222,
+      "digits": 4,
+      "locator": "L51",
+      "unit": "%"
+    },
+    {
+      "key": "countries",
+      "label": "Countries averaged",
+      "expected": 7,
+      "locator": "COUNT(L30:L44)"
+    },
+    {
+      "key": "country_years",
+      "label": "Country-years",
+      "expected": 71,
+      "locator": "H51"
+    }
+  ],
+  "test": {
+    "file": "range.csv",
+    "mode": "replace",
+    "column": "last_row",
+    "row": 1,
+    "value": "49"
+  }
+}

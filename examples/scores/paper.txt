@@ -1,0 +1,11 @@
+Score comparison
+
+Synthetic teaching example. These scores do not come from a published study.
+
+Table 2. Average scores by group
+Group A     7.42 points
+Group B     7.00 points
+Score gap   0.42 points
+p-value     0.031
+
+The gap is the mean of group A minus the mean of group B. The two-sided t-test assumes equal variances. The notebook uses a path from another computer. The study folder includes the data file.
