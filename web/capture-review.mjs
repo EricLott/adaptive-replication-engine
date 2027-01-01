@@ -23,6 +23,14 @@ async function readOnce(pins, signal) {
     "Use only this message. Do not use tools, files, prior conversations or external resources.",
     ...input.map(i=>i.text)].join("\n\n");
   const schema=protocol.response_format.schema;
+  const {response,usage}=await restrictedReading(prompt,schema,signal);
+  if(typeof response?.supported!=="boolean"||Object.keys(response).length!==6||
+     Object.keys(schema.properties).some(k=>k!=="supported"&&typeof response[k]!=="string"))throw Error("Invalid review shape");
+  return {response,record:{provider:"Antigravity CLI",model,usage,
+    promptHash:digest(protocol),inputHash:digest(input),messageHash:digest(prompt)}};
+}
+
+export async function restrictedReading(prompt,schema,signal) {
   const settings={toolPermission:"strict",allowNonWorkspaceAccess:false,permissions:{deny:[
     "read_file(*)","write_file(*)","read_url(*)","execute_url(*)","command(*)","mcp(*)"]}};
   const args=["--mode","plan","--disable-slash-commands","--sandbox","--no-server","--print-timeout","165s",
@@ -52,15 +60,12 @@ async function readOnce(pins, signal) {
       throw Error("Restricted review did not complete successfully.");
     }
     const response=final[0].result.structured_output;
-    if(typeof response?.supported!=="boolean"||Object.keys(response).length!==6||
-       Object.keys(schema.properties).some(k=>k!=="supported"&&typeof response[k]!=="string"))throw Error("Invalid review shape");
-    const record={provider:"Antigravity CLI",model,usage:{},
-      promptHash:digest(protocol),inputHash:digest(input),messageHash:digest(prompt)};
+    const usage={};
     for(const field of ["input_tokens","output_tokens"]){
       const n=final[0].result[field];
-      if(Number.isSafeInteger(n)&&n>=0)record.usage[field]=n;
+      if(Number.isSafeInteger(n)&&n>=0)usage[field]=n;
     }
-    return {response,record};
+    return {response,usage,model};
   }finally{await rmdir(cwd).catch(()=>{});}
 }
 
