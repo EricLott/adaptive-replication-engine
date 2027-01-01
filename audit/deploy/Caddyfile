@@ -1,0 +1,8 @@
+# Replace this name with the public DNS name before starting Caddy.
+audit.example.org {
+	request_body {
+		max_size 200000
+	}
+	encode gzip
+	reverse_proxy 127.0.0.1:4386
+}

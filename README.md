@@ -1,8 +1,14 @@
 # Adaptive Replication Engine
 
-[Open the public replication lab](https://ericlott.github.io/adaptive-replication-engine/) · [Run a fresh Gemini review](web/README.md) · [Reproduce the calculation](web/replication/README.md)
+[Open the recorded Venter review](https://ericlott.github.io/adaptive-replication-engine/audit/) · [Run a new review](audit/README.md) · [Check the benchmark](audit/benchmark.json)
 
-Adaptive checks whether a Python analysis returns the numbers reported in a paper. It saves each attempt, shows proposed setup changes and compares results with rules you choose. It can test how one change to a data table affects the result.
+Adaptive compares a published claim with the code that produced it. Gemini proposes an edit. A reviewer can reject it. The engine first checks whether the original calculation reproduces the reported figure. Only then can the reviewer run the changed copy on the same inputs.
+
+## The live audit and its limits
+
+The [paired audit](audit/README.md) runs a narrow R calculation with an offline Linux worker. The [authors' code](https://github.com/NINAnor/covid19-air-pollution/blob/35f5069042e5bc4c93df9091b4828f556d8f48ab/SCR/Station_analysis.R#L346) uses the observed concentration as the denominator. The [corrected article](https://doi.org/10.1073/pnas.2320514120) reports a 60% decrease relative to expectations. The original computation returned −59.7760%. Changing the denominator to the prediction returned −36.0749%, a change of +23.7011 percentage points. This tests the definition of percent change. The authors show their definition on the plot. We rerun two expressions on prepared country means, with no weather refit or confidence interval calculation.
+
+The public URL shows saved results. Local live testing used Gemini through Antigravity. The direct Gemini API route still needs a live key and a hosted check. The new R path is separate from the older Python desktop CLI and browser lab below.
 
 **0.1.1 is a working prototype for small public studies.** A numerical match establishes a result for one calculation and one set of inputs. Judging the study and the data remains a human task.
 
@@ -75,9 +81,13 @@ The default Windows library is `%LOCALAPPDATA%\AdaptiveReplication\Library`. Set
 
 The runner supports Python's available standard library, local Python modules, simple pure Python wheels and sequential notebook code cells. It ignores saved notebook output. Network package installs, shell commands, IPython magic, native libraries such as NumPy, GPU workloads and arbitrary environments are outside this build. A file may be at most 16 MiB. A study may include up to 1,500 supported files and 48 MiB of supported code and data. The default execution limit is 15 seconds, with a 256 MiB guest memory cap. Use small, public inputs you are permitted to process.
 
-## Original work and sources
+## Pre-event work and attribution
 
-The debt example uses published country data and a new Python calculation. The Django example includes upstream code and labels. See [third-party sources and licenses](THIRD-PARTY-NOTICES.md) for the dependencies and study material. This release uses simulated responses for automated Gemini tests. A live Gemini request still needs independent verification.
+The Adaptive Decision Network research and Open Scientific Replication Engine proposal supplied the initial concepts. The research papers, corrections, source archives, third-party models, tools and runtimes are prior work. See the [Venter sources and scope](audit/venter/README.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
+
+The first public project commit is [eaec243](https://github.com/EricLott/adaptive-replication-engine/commit/eaec243), dated January 1, 2027. The stated build window began December 31, 2026 at 9 AM Pacific. The paired audit, approval flow, benchmark and recorded walkthrough are tracked as separate January 1 changes. Git history cannot date every file in the initial import. The team must confirm the origin of that material before attesting to [event eligibility](https://events.cerebralvalley.ai/e/gemini-new-year-hackathon).
+
+The debt example uses published country data and a new Python calculation. The Django example includes upstream code and labels. Automated transport tests use labelled stubs. The [saved review trials](audit/benchmark.json) used fresh Antigravity calls.
 
 ## Guides
 

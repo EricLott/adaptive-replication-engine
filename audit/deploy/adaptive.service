@@ -1,0 +1,37 @@
+[Unit]
+Description=Adaptive audit demo
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=exec
+User=adaptive
+Group=adaptive
+WorkingDirectory=/opt/adaptive
+EnvironmentFile=/etc/adaptive/gemini.env
+Environment=PORT=4386
+Environment=ARE_R_ROOT=/opt/adaptive-r
+Environment=ADAPTIVE_QUOTA_DIR=/var/lib/adaptive/quota
+Environment=ADAPTIVE_DAILY_REVIEWS=30
+StateDirectory=adaptive
+StateDirectoryMode=0700
+UMask=0077
+ExecStartPre=/usr/bin/python3 -I audit/worker.py --self-test
+ExecStartPre=/usr/bin/node audit/cli.mjs verify
+ExecStart=/usr/bin/node audit/serve.mjs
+TimeoutStartSec=90
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/dev/shm
+LimitCORE=0
+TasksMax=96
+MemoryMax=600M
+
+[Install]
+WantedBy=multi-user.target
