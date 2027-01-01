@@ -10,12 +10,15 @@ const save=(file,data)=>{
   if(file)writeFileSync(file,JSON.stringify(data,null,2)+'\n',{flag:'wx',mode:0o600});
   else console.log(JSON.stringify(data,null,2));
 };
-export function verifyRecord(record,study=example) {
+export function verifyRecord(record,study) {
+  if(!study)study=record.study&&hash(record.study)!==hash(example)?validateStudy(record.study):example;
+  if(record.study&&hash(record.study)!==hash(study))throw Error('The exported input differs from the study.');
   const {review:r,index,report}=record;
   if(r.studyHash!==hash(study)||r.inputHash!==hash(makeInput(study))||!assess(study,r).eligible[index])
     throw Error('Source or proposal mismatch.');
   const change=proposal(study,r.flags[index]);
   const base=baseline(study,report.original);
+  if(record.baseline&&hash(record.baseline)!==hash(base))throw Error('Baseline evidence mismatch.');
   for(const run of [report.original,report.patched]) {
     if(run.exit!==0||!run.stdout.trim()||!Number.isFinite(run.value)||Number(run.stdout)!==run.value)
       throw Error('An output does not match the logged number.');
@@ -37,7 +40,7 @@ async function main(){
   if(command==='original')return save(v.out,await original(study));
   if(command==='verify'){
     const saved=read(v.review||new URL('./replay.json',import.meta.url));
-    const {report}=verifyRecord(saved,study);
+    const {report}=verifyRecord(saved,v.study?study:undefined);
     console.log('Recorded comparison and fingerprints match.',report.verdict,report.delta);
     return;
   }

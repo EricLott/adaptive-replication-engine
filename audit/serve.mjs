@@ -1,11 +1,11 @@
 import {createServer} from 'node:http';
 import {randomUUID} from 'node:crypto';
-import {readFileSync,existsSync,mkdirSync,openSync,closeSync} from 'node:fs';
-import {join,resolve} from 'node:path';
+import {readFileSync,existsSync} from 'node:fs';
+import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {assess,example,validateStudy} from './policy.mjs';
 import {verifyRecord} from './cli.mjs';
-import {review} from './reviewer.mjs';
+import {review,apiReady,reserve} from './reviewer.mjs';
 import {original,applyApproved} from './engine.mjs';
 
 const assets=new Map([['/','index.html'],['/app.js','app.js'],['/style.css','style.css']]);
@@ -14,16 +14,6 @@ const file=new URL('./replay.json',import.meta.url);
 const replay=existsSync(file)?verifyRecord(JSON.parse(readFileSync(file))):null;
 const stop=(status,message)=>{throw Object.assign(Error(message),{status});};
 const quota='Review limit reached. Use the recorded replay or try again later.';
-export function reserve(folder,limit,now=new Date()) {
-  mkdirSync(folder,{recursive:true,mode:0o700});
-  for(let i=0;i<limit;i++){
-    try{
-      closeSync(openSync(join(folder,now.toISOString().slice(0,10)+'-'+i),'wx',0o600));
-      return;
-    }catch(e){if(e.code!=='EEXIST')throw e;}
-  }
-  stop(429,quota);
-}
 async function body(req){
   if(req.headers['x-adaptive']!=='review'||!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']??'')||
       (req.headers['sec-fetch-site']&&req.headers['sec-fetch-site']!=='same-origin'))stop(403,'Open the review from this site.');
@@ -36,7 +26,7 @@ async function body(req){
   return data;
 }
 export function createApp({local=false,quotaDir=process.env.ADAPTIVE_QUOTA_DIR||resolve('.build/quota')}={}){
-  const provider=local?'Antigravity CLI':process.env.GEMINI_API_KEY&&process.env.ADAPTIVE_FREE_TIER==='1'?'Gemini API':null;
+  const provider=local?'Antigravity CLI':apiReady()?'Gemini API':null;
   const max=Number(process.env.ADAPTIVE_DAILY_REVIEWS??30);
   if(!Number.isInteger(max)||max<0||max>100)throw Error('Set a daily limit between 0 and 100.');
   const sessions=new Map(),liveRequests=[];
@@ -67,6 +57,7 @@ export function createApp({local=false,quotaDir=process.env.ADAPTIVE_QUOTA_DIR||
         pending++;liveRequests.push(Date.now());
         try{reading=assess(study,await review(study,{local}));}
         catch(e){
+          if(e.status===413)throw e;
           if(e.status===429)stop(429,quota);
           stop(502,'The provider did not return a valid review. No execution took place. Try the replay.');
         }finally{pending--;}

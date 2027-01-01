@@ -3,7 +3,7 @@ import { resolve, dirname, relative, isAbsolute, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { studies, labels } from './bench-cases.mjs';
-import { hash, makeInput, review } from './reviewer.mjs';
+import { hash, makeInput, review,apiReady } from './reviewer.mjs';
 
 const repeats = 3, planned = studies.length * repeats;
 const compact = line => line.replace(/\s+/g, '');
@@ -59,8 +59,8 @@ async function main() {
   const {values} = parseArgs({options:{out:{type:'string'},antigravity:{type:'boolean',default:false}}});
   const local = values.antigravity, concurrency = local ? 2 : 1;
   if (planned > 24 || labels.length !== studies.length) throw Error('Invalid trial count. Limit is 24.');
-  if (!local && (!process.env.GEMINI_API_KEY || process.env.ADAPTIVE_FREE_TIER !== '1'))
-    throw Error('Use a free-tier project with GEMINI_API_KEY and ADAPTIVE_FREE_TIER=1 or use --antigravity.');
+  if (!local && !apiReady())
+    throw Error('Configure a Gemini API key and a verified free tier or capped budget. Or use --antigravity.');
   const root = resolve(import.meta.dirname,'../.build');
   const out = values.out ? resolve(values.out) : resolve(root,'bench-'+Date.now());
   const child = relative(root,out);
@@ -100,7 +100,7 @@ async function main() {
   const report = {startedAt,finishedAt:new Date().toISOString(),provider:local?'Antigravity CLI':'Gemini API',
     concurrency,stopReason,actualCostUSD:null,
     costNote:local?'The CLI does not return a bill. Check subscription usage separately.':
-      'Requires a declared free-tier project. Actual charges are unavailable from review responses.',
+      'API responses do not include a bill. Check the project ledger for actual cost.',
     ...summarize(rows)};
   await save('report.json',report);
   console.log(out,report.overall);

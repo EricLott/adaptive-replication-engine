@@ -47,7 +47,7 @@ export function fingerprints(study,report) {
 }
 export function baseline(study,original) {
   const result={original,verdict:null,reason:'The original matches the published figure within tolerance. Review the patch.'};
-  if(!Number.isFinite(original.value))Object.assign(result,{verdict:'Could not run',reason:'Original execution returned no finite result. Inspect the log.'});
+  if(original.exit!==0||!Number.isFinite(original.value))Object.assign(result,{verdict:'Could not run',reason:'Original execution returned no finite result. Inspect the log.'});
   else if(Math.abs(original.value-study.expected)>study.tolerance)
     Object.assign(result,{verdict:'Could not reproduce original',reason:'The original result falls outside the stated tolerance. No patch was run.'});
   return {...result,hashes:fingerprints(study,result)};
@@ -61,7 +61,7 @@ export function compare(study,base,change,patched) {
     base.original.script!==compile(study).script||patched.script!==script)
     return {...result,verdict:'Needs human review',reason:'The input, script or runtime changed between executions.'};
   const delta=patched.value-base.original.value;
-  if(!Number.isFinite(patched.value)||!Number.isFinite(delta))
+  if(patched.exit!==0||!Number.isFinite(patched.value)||!Number.isFinite(delta))
     return {...result,verdict:'Could not run',reason:'The patch produced no usable comparison. Inspect the log.'};
   const material=Math.abs(delta)>=study.material;
   return {...result,delta,verdict:material?'Confirmed change':'No material change',

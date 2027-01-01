@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {makeInput,hash,review} from './reviewer.mjs';
+import {makeInput,hash,review,apiReady,reserve} from './reviewer.mjs';
 import {assess,compile,example,proposal,validateStudy} from './policy.mjs';
 import {applyApproved,baseline,compare,original} from './engine.mjs';
 import {verifyRecord} from './cli.mjs';
 import {studies,labels} from './bench-cases.mjs';
-import {createApp,reserve} from './serve.mjs';
+import {createApp} from './serve.mjs';
 
 const saved=JSON.parse(readFileSync(new URL('./replay.json',import.meta.url)));
 const flag=saved.review.flags[saved.index];
@@ -82,6 +82,12 @@ test('a daily slot remains spent after restart',()=>{
   reserve(folder,1,date);
   assert.throws(()=>reserve(folder,1,date),{status:429});
   reserve(folder,1,new Date('2027-01-02T00:00Z'));
+  reserve(folder,1,null);
+  assert.throws(()=>reserve(folder,1,null),{status:429});
+  const env={GEMINI_API_KEY:'test-only',ADAPTIVE_BUDGET_CENTS:'5',ADAPTIVE_QUOTA_DIR:folder};
+  assert.ok(apiReady(env));
+  assert.ok(!apiReady({...env,ADAPTIVE_FREE_TIER:'1'}));
+  assert.ok(!apiReady({...env,ADAPTIVE_BUDGET_CENTS:'0'}));
 });
 test('replay endpoints enforce source selection, approval order and rejection',async t=>{
   const server=createApp({local:true});
@@ -105,7 +111,8 @@ test('replay endpoints enforce source selection, approval order and rejection',a
 });
 test('Gemini API transport shape and quota handling, offline HTTP stub only',async t=>{
   const old={...process.env};
-  t.after(()=>{for(const k of ['GEMINI_API_KEY','ADAPTIVE_FREE_TIER']){if(k in old)process.env[k]=old[k];else delete process.env[k];}});
+  t.after(()=>{for(const k of ['GEMINI_API_KEY','ADAPTIVE_FREE_TIER','ADAPTIVE_BUDGET_CENTS']){if(k in old)process.env[k]=old[k];else delete process.env[k];}});
+  delete process.env.ADAPTIVE_BUDGET_CENTS;
   process.env.GEMINI_API_KEY='test-only';process.env.ADAPTIVE_FREE_TIER='1';
   const mock=t.mock.method(globalThis,'fetch',async(url,opts)=>{
     assert.ok(url.endsWith('/gemini-3.1-flash-lite:generateContent'));
@@ -119,6 +126,41 @@ test('Gemini API transport shape and quota handling, offline HTTP stub only',asy
   assert.deepEqual((await review(studies[1])).flags,[]);
   mock.mock.mockImplementation(async()=>new Response(null,{status:429}));
   await assert.rejects(()=>review(example),{status:429});
+});
+test('upload path uses real R after an offline API stub, then stops at the budget',{skip:process.env.ADAPTIVE_TEST_R!=='1'},async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'adaptive-upload-'));
+  const old={...process.env};
+  t.after(()=>{for(const k of ['GEMINI_API_KEY','ADAPTIVE_FREE_TIER','ADAPTIVE_BUDGET_CENTS','ADAPTIVE_QUOTA_DIR']){
+    if(k in old)process.env[k]=old[k];else delete process.env[k];
+  }});
+  Object.assign(process.env,{GEMINI_API_KEY:'test-only',ADAPTIVE_BUDGET_CENTS:'3',ADAPTIVE_QUOTA_DIR:dir});
+  delete process.env.ADAPTIVE_FREE_TIER;
+  const study=validateStudy(studies[2]);
+  const request=globalThis.fetch;
+  const stub=t.mock.method(globalThis,'fetch',async (url,opts)=>{
+    assert.ok(url.startsWith('https://generativelanguage.googleapis.com/'));
+    assert.equal(JSON.parse(opts.body).contents[0].parts[0].text,makeInput(study));
+    const text=JSON.stringify({flags:[{file:study.file,line:1,claim:study.paper,metric:study.metric,
+      before:study.code,after:labels[2].corrected,explanation:'Test-only proposal',confidence:0.5}]});
+    return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text}]}}]});
+  });
+  const server=createApp();
+  await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
+  t.after(()=>server.close());
+  const post=async(path,payload)=>request('http://127.0.0.1:'+server.address().port+'/api/'+path,{
+    method:'POST',headers:{'Content-Type':'application/json','X-Adaptive':'review'},body:JSON.stringify(payload)});
+  const bad=await post('review',{mode:'live',study:{...study,code:'result <- source(x)'}});
+  assert.equal(bad.status,400);assert.equal(stub.mock.callCount(),0);
+  const reading=await (await post('review',{mode:'live',study})).json();
+  assert.deepEqual(reading.eligible,[true]);
+  const req={id:reading.id,index:0};
+  const {id,...baseline}=await (await post('original',req)).json();
+  assert.equal(baseline.original.value,20);
+  const {id:run,...report}=await (await post('patch',req)).json();
+  assert.equal(run,id);
+  assert.equal(verifyRecord({review:reading,study,index:0,baseline,report}).report.delta,-15);
+  const over=await post('review',{mode:'live',study});
+  assert.equal(over.status,429);assert.equal(stub.mock.callCount(),1);
 });
 test('real R on all originals and reviewed reference changes',{skip:process.env.ADAPTIVE_TEST_R!=='1',timeout:210000},async()=>{
   for(const [i,s] of studies.entries()){

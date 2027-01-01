@@ -1,4 +1,6 @@
 import {createHash} from 'node:crypto';
+import {closeSync,mkdirSync,openSync} from 'node:fs';
+import {join,resolve} from 'node:path';
 
 export const hash = x => createHash('sha256').update(typeof x === 'string' ? x : JSON.stringify(x)).digest('hex');
 export const model = 'gemini-3.1-flash-lite';
@@ -23,15 +25,35 @@ function checked(value) {
     throw Error('The model returned an invalid review. No code ran.');
   return value.flags;
 }
+// A paid server must opt in and name a persistent quota directory. Reserve a
+// conservative three cents per attempt. The provider still controls billing.
+export function apiReady(env=process.env) {
+  const cents=Number(env.ADAPTIVE_BUDGET_CENTS);
+  return Boolean(env.GEMINI_API_KEY && (env.ADAPTIVE_FREE_TIER==='1'
+    ? env.ADAPTIVE_BUDGET_CENTS===undefined
+    : env.ADAPTIVE_QUOTA_DIR && Number.isSafeInteger(cents) && cents>=3 && cents<=2500));
+}
+export function reserve(folder,limit,now=new Date()) {
+  mkdirSync(folder,{recursive:true,mode:0o700});
+  const prefix=now===null?'budget':now.toISOString().slice(0,10);
+  for(let i=0;i<limit;i++){
+    try{closeSync(openSync(join(folder,prefix+'-'+i),'wx',0o600));return;}
+    catch(e){if(e.code!=='EEXIST')throw e;}
+  }
+  throw Object.assign(Error('Review allocation exhausted. Use the saved replay.'),{status:429});
+}
 async function direct(input) {
-  if(!process.env.GEMINI_API_KEY || process.env.ADAPTIVE_FREE_TIER!=='1')
-    throw Error('Gemini requires a server key on a free-tier project and ADAPTIVE_FREE_TIER=1.');
+  if(!apiReady())throw Error('Set the server API key and choose a verified free tier or a capped budget.');
   const request={systemInstruction:{parts:[{text:instruction}]},contents:[{role:'user',parts:[{text:input}]}],
     generationConfig:{maxOutputTokens:3072,responseMimeType:'application/json',responseJsonSchema:schema}};
+  const payload=JSON.stringify(request);
+  if(Buffer.byteLength(payload)>60000)throw Object.assign(Error('The formatted request exceeds 60 KB. Use fewer lines.'),{status:413});
+  if(process.env.ADAPTIVE_FREE_TIER!=='1')
+    reserve(resolve(process.env.ADAPTIVE_QUOTA_DIR),Math.floor(Number(process.env.ADAPTIVE_BUDGET_CENTS)/3),null);
   const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{
     method:'POST',redirect:'error',signal:AbortSignal.timeout(55000),
     headers:{'x-goog-api-key':process.env.GEMINI_API_KEY,'content-type':'application/json'},
-    body:JSON.stringify(request)
+    body:payload
   }).catch(()=>{throw Error('Gemini did not respond in time. Try the recorded review.');});
   if(res.status===429)throw Object.assign(Error('Gemini quota reached. Try the replay or wait before retrying.'),{status:429});
   if(!res.ok)throw Error('Gemini rejected this request (HTTP '+res.status+').');
