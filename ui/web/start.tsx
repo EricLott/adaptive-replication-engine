@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowRight20Regular,
   ArrowLeft16Regular,
   CheckmarkCircle20Filled,
-  Dismiss20Regular,
   ArrowDownload20Regular,
   DataTrending20Regular,
   DocumentSearch20Regular,
@@ -12,6 +11,8 @@ import {
 import { Intro, Top, Title, Materials, Spark, paperLink, correctionLink, type Status } from "./Study";
 import "./study.css";
 import "./review.css";
+import { Dialog, save } from "./shared";
+import { Audit } from "./Audit";
 
 type Reading = { raw: string; rawDelta: string };
 type Attempt = {
@@ -60,32 +61,6 @@ async function api<T>(path: string, body?: object, signal?: AbortSignal): Promis
   const reply = await response.json();
   if (!response.ok) throw Error(reply.error || "The server could not finish the request.");
   return reply;
-}
-function Dialog({ children, close, title }: { children: ReactNode; close: () => void; title: string }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const d = ref.current!;
-    d.showModal();
-    return () => d.close();
-  }, []);
-  return (
-    <dialog
-      aria-labelledby="dialog-title"
-      ref={ref}
-      onCancel={close}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) close();
-      }}
-    >
-      <div className="dialog-body">
-        <button className="close ghost" aria-label="Close dialog" onClick={close}>
-          <Dismiss20Regular />
-        </button>
-        <h2 id="dialog-title">{title}</h2>
-        {children}
-      </div>
-    </dialog>
-  );
 }
 function Guide({ close }: { close: () => void }) {
   return (
@@ -191,7 +166,7 @@ function Pending({ busy, cancel }: { busy: Busy; cancel: () => void }) {
   return (
     <div role="status" className="pending">
       <div className="pulse">
-        {busy === "reading" ? <Spark /> : <img src="/adaptive.svg" alt="" width="39" />}
+        {busy === "reading" ? <Spark /> : <img src="./adaptive.svg" alt="" width="39" />}
       </div>
       <h2>{busy === "reading" ? "Reading with Gemini" : "Running both calculations"}</h2>
       <p>
@@ -267,14 +242,6 @@ function Review({
   );
 }
 const signed = (s: string) => (s[0] === "-" ? "−" + s.slice(1) : Number(s) > 0 ? "+" + s : s);
-function save(name: string, text: string, type: string) {
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
-}
 function Results({
   data,
   endpoint,
@@ -589,4 +556,18 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+declare const __ARE_STATIC__: boolean;
+function BrowserLab() {
+  const [debt, setDebt] = useState(!__ARE_STATIC__ && location.hash === "#debt");
+  useEffect(() => {
+    const onRoute = () => {
+      setDebt(!__ARE_STATIC__ && location.hash === "#debt");
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", onRoute);
+    return () => window.removeEventListener("hashchange", onRoute);
+  }, []);
+  return debt ? <App /> : <Audit />;
+}
+
+createRoot(document.getElementById("root")!).render(<BrowserLab />);

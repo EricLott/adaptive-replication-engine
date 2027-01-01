@@ -15,7 +15,10 @@ await build({
   format: "esm",
   target: "es2022",
   legalComments: "external",
-  define: { "process.env.NODE_ENV": '"production"' },
+  define: {
+    "process.env.NODE_ENV": '"production"',
+    __ARE_STATIC__: process.argv.includes("--pages") ? "true" : "false",
+  },
 });
 await copyFile("web/index.html", dist + "/index.html");
 await copyFile("../branding/adaptive.svg", dist + "/adaptive.svg");

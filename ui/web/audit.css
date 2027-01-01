@@ -1,0 +1,503 @@
+.audit-lab {
+  --ink: #112641;
+  --copy: #475d76;
+  --line: #d7e1ec;
+  --blue: #254ec7;
+  min-height: 100vh;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 0% 48%, #eaf0fa 0%, transparent 56%), #f7f9fc;
+}
+.audit-lab .nav {
+  height: 72px;
+}
+.audit-lab .brand {
+  color: var(--ink);
+  justify-content: flex-start;
+}
+.audit-lab .steps li {
+  color: var(--copy);
+}
+.audit-lab .steps .current {
+  color: var(--blue);
+}
+.audit-lab .case-grid {
+  display: grid;
+  gap: clamp(44px, 7.5vw, 116px);
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
+  align-items: center;
+  padding: clamp(48px, 8vh, 108px) 16px;
+  min-height: min(780px, calc(100svh - 162px));
+}
+.audit-lab .study-sheet {
+  border-radius: 16px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow:
+    0 18px 50px -26px #34527a40,
+    0 3px 8px #122c4b05;
+  overflow: hidden;
+}
+.audit-lab .folio {
+  background: linear-gradient(118deg, #132953, #234aa6 74%, #3469d4);
+  color: #fff;
+  padding: 30px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+  min-height: 125px;
+}
+.audit-lab .folio svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  stroke: #8cbbff;
+  stroke-width: 0.9px;
+  fill: none;
+  opacity: 0.64;
+}
+.audit-lab .folio span,
+.audit-lab .lab-kicker {
+  letter-spacing: 1.65px;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 680;
+}
+.audit-lab .folio span {
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+.audit-lab .folio small {
+  font-size: 13px;
+  font-weight: 500;
+  color: #d9e9ff;
+  margin-top: 5px;
+}
+.audit-lab .paper-heading {
+  padding: 30px 34px 25px;
+}
+.audit-lab .study-sheet h2,
+.audit-lab h1 {
+  font:
+    normal clamp(25px, 2.05vw, 31px)/1.19 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.55px;
+  text-wrap: pretty;
+}
+.audit-lab .paper-heading p {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--copy);
+}
+.audit-lab .paper-heading p span {
+  overflow-wrap: anywhere;
+}
+.audit-lab .research-files {
+  margin: 0 34px 16px;
+  border-top: 1px solid var(--line);
+}
+.audit-lab .research-files a {
+  min-height: 58px;
+  width: 100%;
+  color: #294057;
+  text-decoration: none;
+  justify-content: flex-start;
+  gap: 12px;
+  transition: color 0.14s;
+}
+.audit-lab .research-files a + a {
+  border-top: 1px solid #e8edf4;
+}
+.audit-lab .research-files a:hover,
+.audit-lab .research-files a:hover svg {
+  color: var(--blue);
+}
+.audit-lab .research-files a svg {
+  color: #435f82;
+  flex: none;
+}
+.audit-lab .research-files a small {
+  font-weight: 450;
+  color: var(--copy);
+  margin-left: auto;
+  font-size: 13px;
+}
+.audit-lab .research-files a svg:last-child,
+.audit-lab footer a svg,
+.audit-lab .inspect-prompt svg,
+.audit-lab .reader-info a svg {
+  font-size: 16px;
+}
+.audit-lab .case-action {
+  min-width: 0;
+  max-width: 520px;
+  outline: none;
+}
+.audit-lab .case-action:only-child {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-inline: auto;
+}
+.audit-lab .lab-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #274ca2;
+  margin-bottom: 17px;
+}
+.audit-lab h1 {
+  font-size: clamp(39px, 4.2vw, 59px);
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.audit-lab .explain {
+  font-size: 18px;
+  margin: 18px 0 27px;
+  line-height: 1.55;
+  color: var(--copy);
+  text-wrap: pretty;
+}
+.audit-lab .explain b {
+  font-weight: 650;
+  color: var(--ink);
+}
+.audit-lab .primary {
+  gap: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 16px 20px;
+  box-shadow: 0 6px 14px -6px #1b3caa59;
+}
+.audit-lab .primary .spark {
+  width: 23px;
+  height: 23px;
+}
+.audit-lab .primary .spark path {
+  fill: white;
+}
+.audit-lab .caption {
+  font-size: 14px;
+  color: var(--copy);
+  line-height: 1.5;
+  margin-top: 15px;
+}
+.audit-lab .case-action > .primary + .caption {
+  text-align: center;
+  font-size: 13px;
+  padding-inline: 15px;
+}
+.audit-lab .alt-action,
+.audit-lab .inspect-prompt {
+  display: flex;
+  width: fit-content;
+  margin: 18px auto 0;
+  padding: 7px 4px;
+  gap: 9px;
+}
+.audit-lab .inspect-prompt {
+  color: var(--copy);
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.audit-lab .reader-info {
+  border-top: 1px solid var(--line);
+  margin-top: 26px;
+  padding-top: 23px;
+  display: flex;
+  gap: 12px;
+}
+.audit-lab .reader-info .spark {
+  width: 27px;
+  height: 27px;
+  flex: none;
+}
+.audit-lab .reader-info b {
+  font-size: 15px;
+}
+.audit-lab .reader-info p,
+.audit-lab .candidate p,
+.audit-lab .check-plan p,
+.audit-lab .explanation p {
+  margin: 6px 0 10px;
+  line-height: 1.54;
+  color: var(--copy);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.audit-lab .reader-info p {
+  font-size: 14px;
+}
+.audit-lab .return {
+  margin: 0 0 16px;
+  color: var(--copy);
+}
+.audit-lab .return + h1,
+.audit-lab .resolved h1,
+.audit-lab .pending h1 {
+  font-size: clamp(36px, 3.45vw, 47px);
+}
+.audit-lab .candidate {
+  padding: 24px 0 0;
+}
+.audit-lab .candidate .gem {
+  margin-bottom: 12px;
+}
+.audit-lab .candidate .record-info {
+  font-size: 13px;
+  color: var(--copy);
+  margin: 0 0 15px;
+}
+.audit-lab .candidate h3,
+.audit-lab .check-plan h3,
+.audit-lab .explanation h3 {
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 650;
+  margin-top: 17px;
+}
+.audit-lab .candidate blockquote {
+  font:
+    normal 18px/1.42 Georgia,
+    serif;
+  margin: 8px 0 0;
+  padding-left: 16px;
+  border-left: 3px solid #a5b8ee;
+  overflow-wrap: anywhere;
+}
+.audit-lab .candidate pre {
+  background: #edf1f8;
+  border: 1px solid var(--line);
+  line-height: 1.6;
+  overflow: auto;
+  max-height: 245px;
+}
+.audit-lab .candidate summary {
+  font-size: 14px;
+  color: var(--copy);
+}
+.audit-lab .check-plan,
+.audit-lab .explanation {
+  border-top: 1px solid var(--line);
+  margin: 20px 0 24px;
+}
+.audit-lab .check-plan h3 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.audit-lab .caption + .primary,
+.audit-lab .alt-action + .primary,
+.audit-lab .explanation + .caption {
+  margin-bottom: 19px;
+}
+.audit-lab .alt-action + .primary {
+  margin-top: 12px;
+}
+.audit-lab .evidence-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 20px;
+}
+.audit-lab .comparison {
+  padding: 38px;
+}
+.audit-lab .comparison h2 {
+  font-size: 32px;
+  letter-spacing: -0.75px;
+  margin-bottom: 34px;
+}
+.audit-lab .comparison .lab-kicker {
+  color: #325688;
+  font-size: 11px;
+}
+.audit-lab .metric {
+  margin: 24px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.audit-lab .metric > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 500;
+}
+.audit-lab .metric b {
+  font-size: 21px;
+  line-height: 1;
+  font-weight: 640;
+}
+.audit-lab .metric svg {
+  display: block;
+  margin-top: 10px;
+  width: 100%;
+  height: 12px;
+  border-radius: 3px;
+  fill: #edf1f7;
+}
+.audit-lab .metric svg rect + rect {
+  fill: currentColor;
+}
+.audit-lab .published {
+  color: #50627b;
+}
+.audit-lab .recalculated {
+  color: #214fc9;
+}
+.audit-lab .baseline {
+  color: #167165;
+}
+.audit-lab .ruler {
+  margin-top: 11px;
+  color: var(--copy);
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.audit-lab .counts {
+  display: flex;
+  gap: 15px;
+  padding-top: 23px;
+  margin-top: 25px;
+  border-top: 1px solid var(--line);
+}
+.audit-lab .counts > div {
+  flex: 1;
+}
+.audit-lab .counts b,
+.audit-lab .counts span {
+  display: block;
+  font-size: 13px;
+  color: var(--copy);
+}
+.audit-lab .counts b {
+  color: var(--ink);
+  font-size: 21px;
+  line-height: 1.32;
+  letter-spacing: -0.6px;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 4px;
+}
+.audit-lab .comparison .caption {
+  margin-top: 22px;
+  font-size: 13px;
+}
+.audit-lab .explanation p a {
+  display: inline;
+  font-size: inherit;
+}
+.audit-lab footer,
+.audit-lab footer div {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.audit-lab footer {
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  padding: 22px 0 28px;
+  color: var(--copy);
+  justify-content: space-between;
+  font-size: 13px;
+}
+.audit-lab footer a {
+  color: var(--copy);
+  font-size: 13px;
+}
+@media (max-width: 980px) {
+  .audit-lab .case-grid {
+    gap: 36px;
+    padding: 48px 6px;
+  }
+  .audit-lab .folio,
+  .audit-lab .paper-heading,
+  .audit-lab .comparison {
+    padding: 24px;
+  }
+  .audit-lab .research-files {
+    margin-inline: 24px;
+  }
+  .audit-lab .explain {
+    font-size: 16px;
+  }
+}
+@media (max-width: 790px) {
+  .audit-lab .nav {
+    height: auto;
+  }
+  .audit-lab .case-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 31px 4px 38px;
+    gap: 28px;
+    min-height: 0;
+  }
+  .audit-lab .case-action {
+    max-width: none;
+    order: -1;
+  }
+  .audit-lab .explain {
+    margin: 13px 0 20px;
+  }
+  .audit-lab h1 {
+    font-size: clamp(35px, 7.6vw, 46px);
+  }
+  .audit-lab .lab-kicker {
+    margin-bottom: 11px;
+  }
+  .audit-lab .folio {
+    min-height: 90px;
+  }
+  .audit-lab .return + h1,
+  .audit-lab .resolved h1 {
+    font-size: 35px;
+  }
+  .audit-lab .reader-info {
+    margin-top: 20px;
+    padding-top: 18px;
+  }
+  .audit-lab .primary {
+    padding: 15px;
+    font-size: 15px;
+  }
+  .audit-lab .research-files a {
+    font-size: 14px;
+    gap: 8px;
+  }
+  .audit-lab .candidate {
+    padding-top: 18px;
+  }
+  .audit-lab .counts b {
+    font-size: 18px;
+  }
+  .audit-lab .comparison h2 {
+    font-size: 27px;
+  }
+  .audit-lab footer,
+  .audit-lab footer div {
+    gap: 12px;
+  }
+}
+@media (max-width: 390px) {
+  .audit-lab .research-files {
+    margin-inline: 16px;
+  }
+  .audit-lab .research-files a small {
+    font-size: 12px;
+  }
+  .audit-lab .research-files a svg:first-child {
+    display: none;
+  }
+  .audit-lab .paper-heading,
+  .audit-lab .comparison,
+  .audit-lab .folio {
+    padding: 20px;
+  }
+}

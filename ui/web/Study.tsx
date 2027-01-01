@@ -43,10 +43,10 @@ export function Top({ step, guide, reset }: { step: number; guide: () => void; r
   return (
     <header>
       <div className="nav shell">
-        <div className="brand">
-          <img width="35" height="35" src="/adaptive.svg" alt="" />
+        <a className="brand" href="#lab" aria-label="Return to the blind review">
+          <img width="35" height="35" src="./adaptive.svg" alt="" />
           Adaptive
-        </div>
+        </a>
         <ol className="steps">
           {["Read paper", "Review test", "Verify result"].map((s, i) => (
             <li

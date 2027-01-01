@@ -1,10 +1,14 @@
-// A narrow browser service for the reviewed debt case. Never forward browser
+// A narrow browser service for two published studies. Never forward browser
 // JSON to are serve. Both runtime adapters build their own requests.
 import { createServer } from "node:http";
 import { readFile, access } from "node:fs/promises";
 import { resolve, join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runComparison } from "./engine.mjs";
+import { runStudy } from "./verify-study.mjs";
+import { blindReview, reviewProtocol } from "./blind.mjs";
+import { study, loadSource } from "./source.mjs";
+import { coversClaim } from "./check-scope.mjs";
 import { DEFAULT_MODEL, proposeTest } from "./gemini.mjs";
 import { readPaper, readTable, paperHash, tableHash, paperUrl } from "./paper.mjs";
 
@@ -52,6 +56,10 @@ export async function createLab({
   maxReads = 30,
   concurrent = 2,
   provider = proposeTest,
+  reviewer = blindReview,
+  verify = runStudy,
+  sourceLoader = loadSource,
+  sourceDirectory,
   compare = runComparison,
   loadPaper = readPaper,
   assets = join(here, "dist"),
@@ -62,6 +70,7 @@ export async function createLab({
   const budget = int(maxReads, "ARE_MAX_READS_PER_HOUR");
   let busy = 0;
   let paper;
+  let article;
   const reads = [];
   const staticAssets = new Map();
   for (const [path, [name, type]] of publicFiles) {
@@ -98,6 +107,8 @@ export async function createLab({
         throw error(403, "Use the local Adaptive address.");
       if (method === "GET") {
         if (url === "/healthz") return send(200, { ok: true });
+        if (url === "/api/audit") return send(200, { hash: study.hash, local: !hosted, gemini: !!key });
+        if (url === "/api/audit/protocol") return send(200, reviewProtocol());
         if (url === "/api/study")
           return send(200, {
             rows,
@@ -114,7 +125,7 @@ export async function createLab({
         res.writeHead(200, { "Content-Type": file.type + "; charset=utf-8" });
         return res.end(file.data);
       }
-      if (method !== "POST" || !["/api/read", "/api/run"].includes(url))
+      if (method !== "POST" || !["/api/read", "/api/run", "/api/audit/read", "/api/audit/run"].includes(url))
         throw error(404, "Page not found.");
       if (
         headers.origin !== (hosted ? "https://" : "http://") + headers.host ||
@@ -125,9 +136,19 @@ export async function createLab({
       if (busy >= parallel) throw error(429, "The lab is busy. Try again in a moment.");
       busy++;
       try {
-        if (url === "/api/read") {
+        if (url === "/api/audit/run") {
+          if (Object.keys(data).length !== 2 || data.approved !== true || data.hash !== study.hash)
+            throw error(400, "Confirm the study and approve the independent check.");
+          try {
+            return send(200, await verify({ cli, signal }));
+          } catch {
+            throw error(502, "Adaptive could not verify and replay the calculation. No result was accepted.");
+          }
+        }
+        if (url === "/api/read" || url === "/api/audit/read") {
+          const blind = url === "/api/audit/read";
           const allowed = !hosted && !key ? ["hash", "key"] : ["hash"];
-          if (Object.keys(data).some((k) => !allowed.includes(k)) || data.hash !== paperHash)
+          if (Object.keys(data).some((k) => !allowed.includes(k)) || data.hash !== (blind ? study.hash : paperHash))
             throw error(400, "Confirm the published paper before requesting analysis.");
           const credential = key || (!hosted && data.key);
           if (typeof credential !== "string" || !/^[\x21-\x7E]{12,300}$/.test(credential))
@@ -142,11 +163,13 @@ export async function createLab({
           if (reads.length >= budget)
             throw error(429, "The Gemini request limit has been reached for this hour.");
           try {
-            paper ??= await loadPaper({ file: paperFile, signal });
+            if (blind) article ??= await sourceLoader({ directory: sourceDirectory, signal });
+            else paper ??= await loadPaper({ file: paperFile, signal });
           } catch {
             throw error(
               503,
-              "The published PDF is unavailable or its checksum changed. No request was sent to Gemini.",
+              blind ? "The published study files could not be verified. No request was sent to Gemini." :
+                "The published PDF is unavailable or its checksum changed. No request was sent to Gemini.",
             );
           }
           signal.throwIfAborted();
@@ -154,6 +177,15 @@ export async function createLab({
             throw error(429, "The Gemini request limit has been reached for this hour.");
           reads.push(Date.now());
           try {
+            if (blind) {
+              const proposal = await reviewer({ source: article, key: credential, signal });
+              const checkAvailable = proposal.supported === true && article.paper.includes(proposal.claim) &&
+                article.code.includes(proposal.codeQuote) && coversClaim(proposal.claim);
+              return send(200, {
+                ...proposal, checkAvailable, provider: "Gemini API", readAt: new Date().toISOString(),
+                sourceHash: study.hash, codeHash: study.codeHash,
+              });
+            }
             const proposal = await provider({ pdf: paper, table, key: credential, model, signal });
             return send(200, {
               proposal,
@@ -214,6 +246,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       key: env.GEMINI_API_KEY || env.GOOGLE_API_KEY,
       model: env.ARE_GEMINI_MODEL || DEFAULT_MODEL,
       paperFile: env.ARE_PAPER_PDF,
+      sourceDirectory: env.ARE_SOURCE_DIR,
       maxReads: env.ARE_MAX_READS_PER_HOUR,
       concurrent: env.ARE_CONCURRENCY,
     });
