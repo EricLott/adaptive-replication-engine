@@ -1,6 +1,6 @@
 # Adaptive Replication Engine
 
-[Open the recorded Venter review](https://ericlott.github.io/adaptive-replication-engine/audit/) · [Run a new review](audit/README.md) · [Check the benchmark](audit/benchmark.json)
+[Run a live review](https://35.206.109.101/) · [Open the recorded replay](https://ericlott.github.io/adaptive-replication-engine/audit/) · [Check the hosted trials](audit/hosted/README.md) · [Local benchmark](audit/benchmark.json)
 
 Adaptive compares a published claim with the code that produced it. Gemini proposes an edit. A reviewer can reject it. The engine first checks whether the original calculation reproduces the reported figure. Only then can the reviewer run the changed copy on the same inputs.
 
@@ -8,7 +8,9 @@ Adaptive compares a published claim with the code that produced it. Gemini propo
 
 The [paired audit](audit/README.md) runs a narrow R calculation with an offline Linux worker. The [authors' code](https://github.com/NINAnor/covid19-air-pollution/blob/35f5069042e5bc4c93df9091b4828f556d8f48ab/SCR/Station_analysis.R#L346) uses the observed concentration as the denominator. The [corrected article](https://doi.org/10.1073/pnas.2320514120) reports a 60% decrease relative to expectations. The original computation returned −59.7760%. Changing the denominator to the prediction returned −36.0749%, a change of +23.7011 percentage points. This tests the definition of percent change. The authors show their definition on the plot. We rerun two expressions on prepared country means, with no weather refit or confidence interval calculation.
 
-The public URL shows saved results. Local live testing used Gemini through Antigravity. The direct Gemini API route still needs a live key and a hosted check. The new R path is separate from the older Python desktop CLI and browser lab below.
+The public demo uses the Gemini API and a separate native R worker. Use public, non-sensitive inputs only. The server has a shared quota and is scheduled to retire on January 16, 2027 at 08:00 UTC. The Pages link is a saved replay. The older Python desktop CLI and browser lab below use a different workflow.
+
+One fresh Chrome session completed both executions on the current medium reasoning setting. On the previous high setting, three of five hosted trials completed and two failed at review. Two separate Chrome attempts also failed at that setting. See the [hosted trials and limitations](audit/hosted/README.md) separately from the 21 local Antigravity trials. Repeated checks on one selected excerpt cannot establish performance on new studies.
 
 **0.1.1 is a working prototype for small public studies.** A numerical match establishes a result for one calculation and one set of inputs. Judging the study and the data remains a human task.
 

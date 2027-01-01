@@ -1,0 +1,8 @@
+# Dedicated Ubuntu 24.04 worker host. Permit Bubblewrap to create the namespaces
+# used for the offline sandbox. Keep the global user namespace policy enabled.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile adaptive-bwrap /usr/bin/bwrap flags=(unconfined) {
+  userns,
+}

@@ -12,6 +12,14 @@ export const schema = {type:'object',required:['flags'],additionalProperties:fal
   flags:{type:'array',items:{type:'object',additionalProperties:false,properties:fields,required:Object.keys(fields)}}
 }};
 export const protocolHash=hash({instruction,schema});
+// Keep the original Antigravity benchmark protocol intact. State the actual
+// runner constraint to the API without disclosing a case or scoring target.
+const apiInstruction=instruction.replace('Prefer changing one operand, operator or function.',
+  'The runner requires exactly one token substitution per patch. Replace a single identifier, number, function or arithmetic operator. Copy every other token unchanged. Never reorder terms or change the reporting convention. Check the edit before returning it. Abstain if no such correction is justified.');
+const thinkingConfig={thinkingLevel:'MEDIUM'};
+// The response budget covers both reasoning and the final JSON.
+const maxOutputTokens=8192;
+export const apiProtocolHash=hash({instruction:apiInstruction,schema,thinkingConfig,maxOutputTokens,model});
 export function makeInput({paper,file,code,firstLine,csv}) {
   return JSON.stringify({paper,file,columns:csv.split(/\r?\n/,1)[0].split(','),
     lines:code.split(/\r?\n/).flatMap((text,i)=>text.trim()?[{number:firstLine+i,text}]:[])});
@@ -43,8 +51,8 @@ export function reserve(folder,limit,now=new Date()) {
   throw Object.assign(Error('Review allocation exhausted. Use the saved replay.'),{status:429});
 }
 export function apiPayload(input) {
-  const request={systemInstruction:{parts:[{text:instruction}]},contents:[{role:'user',parts:[{text:input}]}],
-    generationConfig:{maxOutputTokens:3072,responseMimeType:'application/json',responseJsonSchema:schema}};
+  const request={systemInstruction:{parts:[{text:apiInstruction}]},contents:[{role:'user',parts:[{text:input}]}],
+    generationConfig:{thinkingConfig,maxOutputTokens,responseMimeType:'application/json',responseJsonSchema:schema}};
   const payload=JSON.stringify(request);
   if(Buffer.byteLength(payload)>60000)throw Object.assign(Error('The formatted request exceeds 60 KB. Use fewer lines.'),{status:413});
   return payload;
@@ -73,5 +81,5 @@ export async function review(study,{local=false,fast=false}={}) {
     : await direct(input);
   return {provider:local?'Antigravity CLI':'Gemini API',model:read.model,flags:checked(read.response),
     usage:read.usage,ms:Date.now()-start,recordedAt:new Date().toISOString(),
-    inputHash:hash(input),protocolHash,studyHash:hash(study)};
+    inputHash:hash(input),protocolHash:local?protocolHash:apiProtocolHash,studyHash:hash(study)};
 }

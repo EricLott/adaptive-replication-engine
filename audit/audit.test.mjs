@@ -119,7 +119,11 @@ test('Gemini API transport shape and quota handling, offline HTTP stub only',asy
     assert.equal(opts.headers['x-goog-api-key'],'test-only');
     const q=JSON.parse(opts.body);
     assert.equal(q.tools,undefined);
+    assert.match(q.systemInstruction.parts[0].text,/exactly one token substitution/);
+    assert.doesNotMatch(q.systemInstruction.parts[0].text,/Venter|346|predic\b|denominator/i);
     assert.equal(q.generationConfig.responseMimeType,'application/json');
+    assert.equal(q.generationConfig.thinkingConfig.thinkingLevel,'MEDIUM');
+    assert.equal(q.generationConfig.maxOutputTokens,8192);
     assert.equal(q.contents[0].parts[0].text,makeInput(studies[1]));
     return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:'{"flags":[]}'}]}}]});
   });

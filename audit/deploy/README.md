@@ -15,7 +15,7 @@ From the repository root in Bash, run the command below. Transfer only the archi
 ```bash
 tar -czf adaptive-audit.tgz audit/{serve,cli,policy,engine,reviewer}.mjs \
   audit/{worker.py,prepare.sh,replay.json} audit/venter/case.json \
-  audit/public/{index.html,style.css,app.js} audit/deploy/{adaptive.service,Caddyfile}
+  audit/public/{index.html,style.css,app.js} audit/deploy/{adaptive.service,Caddyfile,adaptive-bwrap}
 ```
 
 ## 3. Prepare a fresh VM
@@ -40,7 +40,15 @@ sudo -u adaptive env ARE_R_ROOT=/opt/adaptive-r python3 -I audit/worker.py --sel
 sudo -u adaptive env ARE_R_ROOT=/opt/adaptive-r /usr/bin/node audit/cli.mjs original
 ```
 
-Stop on any error. Require all eight checks and an original run within tolerance. Setup verifies pinned packages against Ubuntu's apt indexes and creates `/opt/adaptive-r/current`. If a pin is missing, review the package change before updating the lock. On namespace errors check `sudo journalctl -k -g 'apparmor|DENIED'` and the [Ubuntu 24.04 AppArmor guidance](https://documentation.ubuntu.com/release-notes/24.04/). Use a reviewed, application-specific policy. Keep the host restrictions and the sandbox enabled.
+Stop on any error. Require all eight checks and an original run within tolerance. Setup verifies pinned packages against Ubuntu's apt indexes and creates `/opt/adaptive-r/current`. If a pin is missing, review the package change before updating the lock.
+
+On a dedicated Ubuntu 24.04 VM, a Bubblewrap loopback failure can indicate a user-namespace denial. Check `sudo journalctl -k -g 'apparmor|DENIED'`. If the log identifies `bwrap` and `unprivileged_userns`, review the [Ubuntu guidance](https://documentation.ubuntu.com/release-notes/24.04/) and the [binary-specific profile](adaptive-bwrap). On the demo VM we loaded that profile and repeated setup and all eight isolation checks. It permits namespace creation for the installed Bubblewrap executable. It keeps the global restriction enabled. Do not replace an existing site policy.
+
+```bash
+sudo apparmor_parser -Q audit/deploy/adaptive-bwrap
+sudo install -m 0644 audit/deploy/adaptive-bwrap /etc/apparmor.d/adaptive-bwrap
+sudo apparmor_parser -r /etc/apparmor.d/adaptive-bwrap
+```
 
 ## 4. Start privately, then test HTTPS
 

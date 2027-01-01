@@ -5,7 +5,7 @@ import {readFile, readdir, writeFile} from 'node:fs/promises';
 import {parseArgs} from 'node:util';
 import {studies, labels} from './bench-cases.mjs';
 import {score, summarize} from './bench.mjs';
-import {hash, makeInput, protocolHash, schema} from './reviewer.mjs';
+import {hash, makeInput, protocolHash, apiProtocolHash, schema} from './reviewer.mjs';
 import {example, validateStudy, assess} from './policy.mjs';
 
 const {values:{check}} = parseArgs({options:{check:{type:'boolean'}}});
@@ -32,7 +32,7 @@ function checkReview(review, report, trial) {
   fields(review,['provider','model','flags','usage','ms','recordedAt','inputHash','protocolHash','studyHash']);
   assert.equal(review.provider,report.provider);
   assert.match(review.model,/^[a-zA-Z0-9._-]{1,120}$/);
-  assert.equal(review.protocolHash,protocolHash);
+  assert.equal(review.protocolHash,review.provider==='Gemini API'?apiProtocolHash:protocolHash);
   assert.equal(review.studyHash,trial.studyHash);
   assert.equal(review.inputHash,trial.inputHash);
   const end = timestamp(review.recordedAt);

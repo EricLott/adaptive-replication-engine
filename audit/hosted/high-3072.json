@@ -1,0 +1,107 @@
+[
+  {
+    "trial": 1,
+    "case": "venter",
+    "startedAt": "2027-01-01T23:27:32.242Z",
+    "error": "review HTTP 502",
+    "ms": 6247
+  },
+  {
+    "trial": 2,
+    "case": "venter",
+    "startedAt": "2027-01-01T23:27:38.492Z",
+    "error": "review HTTP 502",
+    "ms": 6104
+  },
+  {
+    "trial": 3,
+    "case": "venter",
+    "startedAt": "2027-01-01T23:27:44.598Z",
+    "error": "review HTTP 502",
+    "ms": 6393
+  },
+  {
+    "trial": 4,
+    "case": "venter",
+    "startedAt": "2027-01-01T23:27:50.993Z",
+    "error": "review HTTP 502",
+    "ms": 6280
+  },
+  {
+    "trial": 5,
+    "case": "venter",
+    "startedAt": "2027-01-01T23:28:35.245Z",
+    "error": "review HTTP 502",
+    "ms": 6700
+  },
+  {
+    "trial": 6,
+    "case": "filters",
+    "startedAt": "2027-01-01T23:28:41.947Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [],
+      "usage": {
+        "input_tokens": 284,
+        "output_tokens": 2222,
+        "total_tokens": 2506
+      },
+      "ms": 5362,
+      "recordedAt": "2027-01-01T23:28:49.485Z",
+      "inputHash": "df8770e854991a3ca509c13646b4a0670cf58cd40cfef1e60aad3b216705d852",
+      "protocolHash": "25f335249813c9a50d649ca335c7c68c59ec8b9940c749fd9d2a7d01a7f336e1",
+      "studyHash": "a28a318106ed4f849c7b1f5a4c433f22d701ba1295ac1615cde4e917efdb55a5",
+      "eligible": [],
+      "reasons": [],
+      "reason": "No supported contradiction was proposed.",
+      "verdict": "Needs human review",
+      "mode": "live"
+    },
+    "outcome": "trueNegative",
+    "ms": 5468
+  },
+  {
+    "trial": 7,
+    "case": "visitors",
+    "startedAt": "2027-01-01T23:28:47.417Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [
+        {
+          "claim": "Mean waiting time was 20 minutes.",
+          "file": "analysis.R",
+          "line": 1,
+          "before": "result <- sum(x)",
+          "after": "result <- mean(x)",
+          "explanation": "The code calculates the sum of waiting times instead of the mean, which contradicts the manuscript's claim.",
+          "metric": "Mean waiting time",
+          "confidence": 1
+        }
+      ],
+      "usage": {
+        "input_tokens": 285,
+        "output_tokens": 833,
+        "total_tokens": 1118
+      },
+      "ms": 1936,
+      "recordedAt": "2027-01-01T23:28:51.527Z",
+      "inputHash": "3acae33eb6f08a9e2f360d8679ed863a18e1aafdd9d6fe18bb7c8bb721169c76",
+      "protocolHash": "25f335249813c9a50d649ca335c7c68c59ec8b9940c749fd9d2a7d01a7f336e1",
+      "studyHash": "679b176aeef0686d6986161be59b150ff75f27febec2895eba92711c09e53952",
+      "eligible": [
+        true
+      ],
+      "reasons": [
+        ""
+      ],
+      "reason": "",
+      "verdict": null,
+      "mode": "live"
+    },
+    "outcome": "hit",
+    "located": true,
+    "ms": 2036
+  }
+]

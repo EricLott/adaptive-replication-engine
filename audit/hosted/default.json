@@ -1,0 +1,302 @@
+[
+  {
+    "trial": 1,
+    "case": "venter",
+    "startedAt": "2027-01-01T23:25:52.687Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [
+        {
+          "claim": "During lockdown dates, ground-level NO₂ concentrations were, on average, 60% (population-weighted mean with 95% CI: 48 to 72%) lower than those we would have expected",
+          "file": "SCR/Station_analysis.R",
+          "line": 346,
+          "before": "         diffRel = (observed-predic)/observed*100,",
+          "after": "         diffRel = (predic-observed)/predic*100,",
+          "explanation": "The manuscript reports a reduction relative to expected (predicted) values, whereas the code calculates the percentage difference relative to the observed values. Replacing observed with predic in the denominator and reversing the numerator matches the stated methodology of calculating reduction from expected levels.",
+          "metric": "NO2 concentration reduction percentage",
+          "confidence": 0.95
+        }
+      ],
+      "usage": {
+        "input_tokens": 781,
+        "output_tokens": 186,
+        "total_tokens": 967
+      },
+      "ms": 822,
+      "recordedAt": "2027-01-01T23:25:55.687Z",
+      "inputHash": "30be4f6a41db58ce96af02175055cc4700eb5947ca0381c211161cf9ff11c9ab",
+      "protocolHash": "ac7623575e94710afb774ffd4c0991f542da901f0111897e55822ee0b38d6f93",
+      "studyHash": "7eea3842becab368cfd421de3776e642a6024d958f8031540b9a9103e90ecb29",
+      "eligible": [
+        false
+      ],
+      "reasons": [
+        "A patch must change exactly one expression token."
+      ],
+      "reason": "A patch must change exactly one expression token.",
+      "verdict": "Needs human review",
+      "mode": "live"
+    },
+    "outcome": "miss",
+    "located": true,
+    "ms": 935
+  },
+  {
+    "trial": 2,
+    "case": "venter",
+    "startedAt": "2027-01-01T23:25:53.625Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [
+        {
+          "claim": "During lockdown dates, ground-level NO₂ concentrations were, on average, 60% (population-weighted mean with 95% CI: 48 to 72%) lower than those we would have expected",
+          "file": "SCR/Station_analysis.R",
+          "line": 346,
+          "before": "         diffRel = (observed-predic)/observed*100,",
+          "after": "         diffRel = (predic-observed)/predic*100,",
+          "explanation": "The formula for percentage change in the script calculates (observed-predic)/observed*100, which results in a relative change from the baseline (observed) rather than the expected value (predic) used for the claim calculation.",
+          "metric": "Percentage reduction",
+          "confidence": 0.9
+        }
+      ],
+      "usage": {
+        "input_tokens": 781,
+        "output_tokens": 213,
+        "total_tokens": 994
+      },
+      "ms": 761,
+      "recordedAt": "2027-01-01T23:25:56.557Z",
+      "inputHash": "30be4f6a41db58ce96af02175055cc4700eb5947ca0381c211161cf9ff11c9ab",
+      "protocolHash": "ac7623575e94710afb774ffd4c0991f542da901f0111897e55822ee0b38d6f93",
+      "studyHash": "7eea3842becab368cfd421de3776e642a6024d958f8031540b9a9103e90ecb29",
+      "eligible": [
+        false
+      ],
+      "reasons": [
+        "A patch must change exactly one expression token."
+      ],
+      "reason": "A patch must change exactly one expression token.",
+      "verdict": "Needs human review",
+      "mode": "live"
+    },
+    "outcome": "miss",
+    "located": true,
+    "ms": 867
+  },
+  {
+    "trial": 3,
+    "case": "venter",
+    "startedAt": "2027-01-01T23:25:54.493Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [
+        {
+          "claim": "During lockdown dates, ground-level NO₂ concentrations were, on average, 60% (population-weighted mean with 95% CI: 48 to 72%) lower than those we would have expected",
+          "file": "SCR/Station_analysis.R",
+          "line": 346,
+          "before": "         diffRel = (observed-predic)/observed*100,",
+          "after": "         diffRel = (predic-observed)/predic*100,",
+          "explanation": "The code calculates the percentage change relative to the observed value (observed-predic)/observed, whereas the manuscript definition implies a change relative to the expected (counterfactual) value (predic-observed)/predic.",
+          "metric": "Percentage change of NO₂",
+          "confidence": 0.8
+        }
+      ],
+      "usage": {
+        "input_tokens": 781,
+        "output_tokens": 211,
+        "total_tokens": 992
+      },
+      "ms": 679,
+      "recordedAt": "2027-01-01T23:25:57.343Z",
+      "inputHash": "30be4f6a41db58ce96af02175055cc4700eb5947ca0381c211161cf9ff11c9ab",
+      "protocolHash": "ac7623575e94710afb774ffd4c0991f542da901f0111897e55822ee0b38d6f93",
+      "studyHash": "7eea3842becab368cfd421de3776e642a6024d958f8031540b9a9103e90ecb29",
+      "eligible": [
+        false
+      ],
+      "reasons": [
+        "A patch must change exactly one expression token."
+      ],
+      "reason": "A patch must change exactly one expression token.",
+      "verdict": "Needs human review",
+      "mode": "live"
+    },
+    "outcome": "miss",
+    "located": true,
+    "ms": 779
+  },
+  {
+    "trial": 4,
+    "case": "venter",
+    "startedAt": "2027-01-01T23:25:55.274Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [
+        {
+          "claim": "During lockdown dates, ground-level NO₂ concentrations were, on average, 60% (population-weighted mean with 95% CI: 48 to 72%) lower than those we would have expected",
+          "file": "SCR/Station_analysis.R",
+          "line": 346,
+          "before": "         diffRel = (observed-predic)/observed*100,",
+          "after": "         diffRel = (predic-observed)/predic*100,",
+          "explanation": "The code calculates the percentage change relative to the observed values instead of the expected (predicted) values as implied by the definition of expected reductions during lockdown.",
+          "metric": "Percentage reduction",
+          "confidence": 0.9
+        }
+      ],
+      "usage": {
+        "input_tokens": 781,
+        "output_tokens": 195,
+        "total_tokens": 976
+      },
+      "ms": 869,
+      "recordedAt": "2027-01-01T23:25:58.314Z",
+      "inputHash": "30be4f6a41db58ce96af02175055cc4700eb5947ca0381c211161cf9ff11c9ab",
+      "protocolHash": "ac7623575e94710afb774ffd4c0991f542da901f0111897e55822ee0b38d6f93",
+      "studyHash": "7eea3842becab368cfd421de3776e642a6024d958f8031540b9a9103e90ecb29",
+      "eligible": [
+        false
+      ],
+      "reasons": [
+        "A patch must change exactly one expression token."
+      ],
+      "reason": "A patch must change exactly one expression token.",
+      "verdict": "Needs human review",
+      "mode": "live"
+    },
+    "outcome": "miss",
+    "located": true,
+    "ms": 974
+  },
+  {
+    "trial": 5,
+    "case": "venter",
+    "startedAt": "2027-01-01T23:26:55.691Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [
+        {
+          "claim": "During lockdown dates, ground-level NO₂ concentrations were, on average, 60% (population-weighted mean with 95% CI: 48 to 72%) lower than those we would have expected",
+          "file": "SCR/Station_analysis.R",
+          "line": 346,
+          "before": "         diffRel = (observed-predic)/observed*100,",
+          "after": "         diffRel = (predic-observed)/predic*100,",
+          "explanation": "The manuscript reports the percentage reduction as (Expected-Observed)/Expected, but the code calculates it as (Observed-Expected)/Observed, leading to a biased metric that does not match the stated methodology.",
+          "metric": "Percentage reduction in NO2",
+          "confidence": 0.95
+        }
+      ],
+      "usage": {
+        "input_tokens": 781,
+        "output_tokens": 211,
+        "total_tokens": 992
+      },
+      "ms": 882,
+      "recordedAt": "2027-01-01T23:26:58.856Z",
+      "inputHash": "30be4f6a41db58ce96af02175055cc4700eb5947ca0381c211161cf9ff11c9ab",
+      "protocolHash": "ac7623575e94710afb774ffd4c0991f542da901f0111897e55822ee0b38d6f93",
+      "studyHash": "7eea3842becab368cfd421de3776e642a6024d958f8031540b9a9103e90ecb29",
+      "eligible": [
+        false
+      ],
+      "reasons": [
+        "A patch must change exactly one expression token."
+      ],
+      "reason": "A patch must change exactly one expression token.",
+      "verdict": "Needs human review",
+      "mode": "live"
+    },
+    "outcome": "miss",
+    "located": true,
+    "ms": 1098
+  },
+  {
+    "trial": 6,
+    "case": "filters",
+    "startedAt": "2027-01-01T23:26:56.790Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [
+        {
+          "claim": "The total mass recovered from four filters was 24 mg.",
+          "file": "analysis.R",
+          "line": 1,
+          "before": "result <- sum(x)",
+          "after": "result <- sum(x) + 0",
+          "explanation": "The manuscript claims a sum of 24 mg, but the R code lacks a hardcoded verification or check against the expected total mass.",
+          "metric": "Total Mass",
+          "confidence": 0.8
+        }
+      ],
+      "usage": {
+        "input_tokens": 284,
+        "output_tokens": 135,
+        "total_tokens": 419
+      },
+      "ms": 720,
+      "recordedAt": "2027-01-01T23:26:59.682Z",
+      "inputHash": "df8770e854991a3ca509c13646b4a0670cf58cd40cfef1e60aad3b216705d852",
+      "protocolHash": "ac7623575e94710afb774ffd4c0991f542da901f0111897e55822ee0b38d6f93",
+      "studyHash": "a28a318106ed4f849c7b1f5a4c433f22d701ba1295ac1615cde4e917efdb55a5",
+      "eligible": [
+        false
+      ],
+      "reasons": [
+        "A patch must change exactly one expression token."
+      ],
+      "reason": "A patch must change exactly one expression token.",
+      "verdict": "Needs human review",
+      "mode": "live"
+    },
+    "outcome": "falseAlarm",
+    "ms": 829
+  },
+  {
+    "trial": 7,
+    "case": "visitors",
+    "startedAt": "2027-01-01T23:26:57.620Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [
+        {
+          "claim": "Mean waiting time was 20 minutes.",
+          "file": "analysis.R",
+          "line": 1,
+          "before": "result <- sum(x)",
+          "after": "result <- mean(x)",
+          "explanation": "The script calculates the sum of waiting times instead of the mean as reported in the manuscript.",
+          "metric": "Mean waiting time",
+          "confidence": 1
+        }
+      ],
+      "usage": {
+        "input_tokens": 285,
+        "output_tokens": 116,
+        "total_tokens": 401
+      },
+      "ms": 575,
+      "recordedAt": "2027-01-01T23:27:00.368Z",
+      "inputHash": "3acae33eb6f08a9e2f360d8679ed863a18e1aafdd9d6fe18bb7c8bb721169c76",
+      "protocolHash": "ac7623575e94710afb774ffd4c0991f542da901f0111897e55822ee0b38d6f93",
+      "studyHash": "679b176aeef0686d6986161be59b150ff75f27febec2895eba92711c09e53952",
+      "eligible": [
+        true
+      ],
+      "reasons": [
+        ""
+      ],
+      "reason": "",
+      "verdict": null,
+      "mode": "live"
+    },
+    "outcome": "hit",
+    "located": true,
+    "ms": 739
+  }
+]

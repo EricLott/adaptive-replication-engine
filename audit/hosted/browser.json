@@ -1,0 +1,442 @@
+{
+  "study": {
+    "paper": "Venter et al., PNAS. Correction to p. 18986, first full paragraph (https://doi.org/10.1073/pnas.2320514120). “During lockdown dates, ground-level NO₂ concentrations were, on average, 60% (population-weighted mean with 95% CI: 48 to 72%) lower than those we would have expected…”",
+    "file": "SCR/Station_analysis.R",
+    "code": "tsAirDiff <- tsAir %>%\n  filter(dateRel > 0) %>%\n  filter(predVar == \"mean\")  %>%\n  group_by(country, param) %>%\n  drop_na() %>%\n  summarise_at(vars(r2:observed), mean) %>%\n  mutate(diff = observed-predic,\n         diffUpr=observed- predUpr, \n         diffLwr=observed-predLwr,\n         diffRel = (observed-predic)/observed*100,\n         diffUprRel = (observed-predUpr)/observed*100,\n         diffLwrRel = (observed-predLwr)/observed*100)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ngetChangeStats <- function(){\n  \n  tsAirDiff %>%\n    left_join(countPop, by='country') %>%\n    gather(key, val, diff:diffLwrRel) %>%\n    group_by(param, key) %>%\n    summarise(val = weighted.mean(val, pop18)) %>%\n    pivot_wider(values_from = val, names_from = param)\n}\ngetChangeStats()",
+    "firstLine": 337,
+    "csv": "observed,predic,pop18\n0.01309329035798906,0.009080097876812431,5387995.110159837\n16.09888353864005,17.82706888532838,1610488.804962248\n22.92428352665263,27.37788114269481,2425068.256789923\n14.26935554464286,21.79217837158273,723471.4630494565\n0.009055275733722460,0.01426862700944885,7132382.163506524\n17.39633767775950,25.61867526272094,1575792.826274352\n12.72212193239199,18.39163659525082,4557594.478187588\n25.33087630325867,35.90187197405357,277419183.7537867\n18.50234435476401,22.93062032734077,1981469.098371482\n17.95100920175648,25.95165486849303,14285025.70504079\n13.47301983487052,5.011291871699507,1117026.073004354\n9.110526256854122,14.73091770109116,8375401.960456283\n9.279399790675672,15.13905221486571,1071442.290764068\n17.27480988896956,29.60759678682955,14630892.41513786\n17.22979202284227,28.82349807277138,14040352.91000329\n53.89282043713983,47.57188494382786,1318120.540040970\n11.69062135772038,23.75156459883191,775884.5489627309\n24.60842149748194,28.58235217906647,1818165.139189681\n20.32420259897776,36.13944165405666,504497171.9076945\n13.63891708391680,22.65468793440183,1230622.779633399\n17.97414028482470,31.05120926048472,10267205.06694976\n16.69869121602777,29.19205444016236,124368.1335201263\n0.02970151099186375,0.04461793511228814,43563655.20453587\n16.05822678354161,21.58045378674259,3510942.550205288\n14.28253197763928,22.80833777893620,1091443.411262260\n17.13559321666667,20.58432907932474,11398841.28166047\n21.87362236724519,27.01244396176514,7354345.759445451\n18.52665089248491,18.63183338856777,1754387.506019768\n11.68344763345137,24.91970811133921,1557089.570509570\n16.11170197104674,23.14778484191431,1054007.833298309\n18.44615168600885,26.63098866201476,1965716.975519090\n0.01998840870061904,0.02960328966103179,15497880.44146391\n0.01587775482305835,0.02183429791223921,77295467.54575478\n",
+    "metric": "NO2 change (%)",
+    "expected": -60,
+    "tolerance": 0.5,
+    "material": 1,
+    "source": "https://github.com/NINAnor/covid19-air-pollution/blob/35f5069042e5bc4c93df9091b4828f556d8f48ab/SCR/Station_analysis.R"
+  },
+  "review": {
+    "provider": "Gemini API",
+    "model": "gemini-3.1-flash-lite",
+    "flags": [
+      {
+        "claim": "During lockdown dates, ground-level NO₂ concentrations were, on average, 60% (population-weighted mean with 95% CI: 48 to 72%) lower than those we would have expected",
+        "file": "SCR/Station_analysis.R",
+        "line": 346,
+        "before": "         diffRel = (observed-predic)/observed*100,",
+        "after": "         diffRel = (observed-predic)/predic*100,",
+        "explanation": "The manuscript defines the percentage change relative to the expected values (predicted concentration), whereas the code calculates it relative to the observed concentrations.",
+        "metric": "statistical methodology",
+        "confidence": 0.9
+      }
+    ],
+    "usage": {
+      "input_tokens": 781,
+      "output_tokens": 1263,
+      "total_tokens": 2044
+    },
+    "ms": 2811,
+    "recordedAt": "2027-01-01T23:35:14.279Z",
+    "inputHash": "30be4f6a41db58ce96af02175055cc4700eb5947ca0381c211161cf9ff11c9ab",
+    "protocolHash": "c34c0bb25c3aa8ecf9c77bcefe15079d4ca3dac5a8878a8ef0c61a9c643c37dd",
+    "studyHash": "7eea3842becab368cfd421de3776e642a6024d958f8031540b9a9103e90ecb29",
+    "eligible": [
+      true
+    ],
+    "reasons": [
+      ""
+    ],
+    "reason": "",
+    "verdict": null,
+    "mode": "live"
+  },
+  "index": 0,
+  "baseline": {
+    "original": {
+      "stdout": "-59.776022376318195\n",
+      "stderr": "",
+      "exit": 0,
+      "environment": {
+        "packages": {
+          "r-base-core": {
+            "version": "4.3.3-2build2",
+            "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+          },
+          "libblas3": {
+            "version": "3.12.0-3build1.1",
+            "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+          },
+          "liblapack3": {
+            "version": "3.12.0-3build1.1",
+            "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+          },
+          "libgfortran5": {
+            "version": "14.2.0-4ubuntu2~24.04.2",
+            "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+          }
+        },
+        "kernel": "7.0.0-1022-gcp",
+        "limits": {
+          "cpuSeconds": 3,
+          "wallSeconds": 7,
+          "addressBytes": 402653184,
+          "fileBytes": 65536,
+          "tmpBytes": 8388608,
+          "openFiles": 512,
+          "childProcesses": 0
+        },
+        "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+        "seccompDenied": [
+          "socket",
+          "socketpair",
+          "connect",
+          "bind",
+          "listen",
+          "accept",
+          "accept4",
+          "clone",
+          "clone3",
+          "fork",
+          "vfork",
+          "unshare",
+          "setns",
+          "ptrace",
+          "mount",
+          "umount2",
+          "bpf",
+          "keyctl",
+          "add_key",
+          "request_key",
+          "io_uring_setup",
+          "io_uring_enter",
+          "io_uring_register",
+          "memfd_create"
+        ],
+        "variables": {
+          "R_HOME": "/usr/lib/R",
+          "R_SHARE_DIR": "/usr/share/R/share",
+          "R_DEFAULT_PACKAGES": "utils,stats",
+          "R_PROFILE_USER": "/input/init.R",
+          "R_REPOSITORIES": "NULL",
+          "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+          "OMP_NUM_THREADS": "1",
+          "HOME": "/tmp",
+          "TMPDIR": "/tmp",
+          "TZ": "UTC",
+          "LC_ALL": "C"
+        },
+        "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+        "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+        "runtimeSha256": {
+          "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+          "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+          "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+          "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+          "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+          "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+          "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+          "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+          "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+        },
+        "hostSha256": {
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+          "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+          "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+          "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+          "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+          "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+          "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+          "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+          "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+          "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+          "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+          "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+          "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+          "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+          "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+          "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+          "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+          "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+          "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+          "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+          "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+        }
+      },
+      "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\nobserved <- d[[\"observed\"]]\npredic <- d[[\"predic\"]]\npop18 <- d[[\"pop18\"]]\nval <- (observed-predic)/observed*100\nresult <- weighted.mean(val, pop18)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+      "value": -59.776022376318195,
+      "completedAt": "2027-01-01T23:35:15.081Z"
+    },
+    "verdict": null,
+    "reason": "The original matches the published figure within tolerance. Review the patch.",
+    "hashes": {
+      "study": "7eea3842becab368cfd421de3776e642a6024d958f8031540b9a9103e90ecb29",
+      "paper": "8ae761c57740e8ad540250656778f63217e5e0131372a93ed9d777f7f9c57d18",
+      "data": "da5008e2ce0f85c3077ffb7d7e530eebacf58c75afbfdc1367a17838cb4b5e6f",
+      "code": "c95b783dd9f8d96330ede0174c6e3e5ffde0ca7e721e777cd3ba15faa1625275",
+      "originalScript": "12b488b5255a7362cbff4ce05102702d4d71538e99a91f1143e20cfdab438432",
+      "environment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+      "originalOutput": "6704e854944fd4c1b9973ccd44ac3e469fc7b58cc960188a11d5600e4e9fba4c"
+    }
+  },
+  "report": {
+    "original": {
+      "stdout": "-59.776022376318195\n",
+      "stderr": "",
+      "exit": 0,
+      "environment": {
+        "packages": {
+          "r-base-core": {
+            "version": "4.3.3-2build2",
+            "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+          },
+          "libblas3": {
+            "version": "3.12.0-3build1.1",
+            "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+          },
+          "liblapack3": {
+            "version": "3.12.0-3build1.1",
+            "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+          },
+          "libgfortran5": {
+            "version": "14.2.0-4ubuntu2~24.04.2",
+            "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+          }
+        },
+        "kernel": "7.0.0-1022-gcp",
+        "limits": {
+          "cpuSeconds": 3,
+          "wallSeconds": 7,
+          "addressBytes": 402653184,
+          "fileBytes": 65536,
+          "tmpBytes": 8388608,
+          "openFiles": 512,
+          "childProcesses": 0
+        },
+        "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+        "seccompDenied": [
+          "socket",
+          "socketpair",
+          "connect",
+          "bind",
+          "listen",
+          "accept",
+          "accept4",
+          "clone",
+          "clone3",
+          "fork",
+          "vfork",
+          "unshare",
+          "setns",
+          "ptrace",
+          "mount",
+          "umount2",
+          "bpf",
+          "keyctl",
+          "add_key",
+          "request_key",
+          "io_uring_setup",
+          "io_uring_enter",
+          "io_uring_register",
+          "memfd_create"
+        ],
+        "variables": {
+          "R_HOME": "/usr/lib/R",
+          "R_SHARE_DIR": "/usr/share/R/share",
+          "R_DEFAULT_PACKAGES": "utils,stats",
+          "R_PROFILE_USER": "/input/init.R",
+          "R_REPOSITORIES": "NULL",
+          "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+          "OMP_NUM_THREADS": "1",
+          "HOME": "/tmp",
+          "TMPDIR": "/tmp",
+          "TZ": "UTC",
+          "LC_ALL": "C"
+        },
+        "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+        "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+        "runtimeSha256": {
+          "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+          "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+          "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+          "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+          "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+          "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+          "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+          "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+          "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+        },
+        "hostSha256": {
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+          "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+          "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+          "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+          "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+          "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+          "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+          "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+          "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+          "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+          "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+          "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+          "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+          "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+          "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+          "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+          "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+          "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+          "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+          "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+          "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+        }
+      },
+      "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\nobserved <- d[[\"observed\"]]\npredic <- d[[\"predic\"]]\npop18 <- d[[\"pop18\"]]\nval <- (observed-predic)/observed*100\nresult <- weighted.mean(val, pop18)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+      "value": -59.776022376318195,
+      "completedAt": "2027-01-01T23:35:15.081Z"
+    },
+    "verdict": "Confirmed change",
+    "reason": "The change reaches the stated threshold. Interpretation still requires human review.",
+    "hashes": {
+      "study": "7eea3842becab368cfd421de3776e642a6024d958f8031540b9a9103e90ecb29",
+      "paper": "8ae761c57740e8ad540250656778f63217e5e0131372a93ed9d777f7f9c57d18",
+      "data": "da5008e2ce0f85c3077ffb7d7e530eebacf58c75afbfdc1367a17838cb4b5e6f",
+      "code": "c95b783dd9f8d96330ede0174c6e3e5ffde0ca7e721e777cd3ba15faa1625275",
+      "originalScript": "12b488b5255a7362cbff4ce05102702d4d71538e99a91f1143e20cfdab438432",
+      "environment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+      "originalOutput": "6704e854944fd4c1b9973ccd44ac3e469fc7b58cc960188a11d5600e4e9fba4c",
+      "patch": "8459a1034f527bd59fdb393268a11dba9543396e7acf6b2dafdcc417cd117cd1",
+      "patchedCode": "e3c7e8911232d3da69738f4640006d2b3340ba9934ad4d29ab19be6925203d13",
+      "patchedScript": "6532c5eaf35d5902514df34e652d31dc84b631d73fda2c487105fe959fd4a11d",
+      "patchedEnvironment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+      "patchedOutput": "de8e6836410c393b8c5545942538dabd6f995181297eca348d38851e7a9afe70"
+    },
+    "patch": {
+      "line": 346,
+      "before": "         diffRel = (observed-predic)/observed*100,",
+      "after": "         diffRel = (observed-predic)/predic*100,"
+    },
+    "patchedCode": "tsAirDiff <- tsAir %>%\n  filter(dateRel > 0) %>%\n  filter(predVar == \"mean\")  %>%\n  group_by(country, param) %>%\n  drop_na() %>%\n  summarise_at(vars(r2:observed), mean) %>%\n  mutate(diff = observed-predic,\n         diffUpr=observed- predUpr, \n         diffLwr=observed-predLwr,\n         diffRel = (observed-predic)/predic*100,\n         diffUprRel = (observed-predUpr)/observed*100,\n         diffLwrRel = (observed-predLwr)/observed*100)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ngetChangeStats <- function(){\n  \n  tsAirDiff %>%\n    left_join(countPop, by='country') %>%\n    gather(key, val, diff:diffLwrRel) %>%\n    group_by(param, key) %>%\n    summarise(val = weighted.mean(val, pop18)) %>%\n    pivot_wider(values_from = val, names_from = param)\n}\ngetChangeStats()",
+    "patched": {
+      "stdout": "-36.074911198707568\n",
+      "stderr": "",
+      "exit": 0,
+      "environment": {
+        "packages": {
+          "r-base-core": {
+            "version": "4.3.3-2build2",
+            "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+          },
+          "libblas3": {
+            "version": "3.12.0-3build1.1",
+            "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+          },
+          "liblapack3": {
+            "version": "3.12.0-3build1.1",
+            "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+          },
+          "libgfortran5": {
+            "version": "14.2.0-4ubuntu2~24.04.2",
+            "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+          }
+        },
+        "kernel": "7.0.0-1022-gcp",
+        "limits": {
+          "cpuSeconds": 3,
+          "wallSeconds": 7,
+          "addressBytes": 402653184,
+          "fileBytes": 65536,
+          "tmpBytes": 8388608,
+          "openFiles": 512,
+          "childProcesses": 0
+        },
+        "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+        "seccompDenied": [
+          "socket",
+          "socketpair",
+          "connect",
+          "bind",
+          "listen",
+          "accept",
+          "accept4",
+          "clone",
+          "clone3",
+          "fork",
+          "vfork",
+          "unshare",
+          "setns",
+          "ptrace",
+          "mount",
+          "umount2",
+          "bpf",
+          "keyctl",
+          "add_key",
+          "request_key",
+          "io_uring_setup",
+          "io_uring_enter",
+          "io_uring_register",
+          "memfd_create"
+        ],
+        "variables": {
+          "R_HOME": "/usr/lib/R",
+          "R_SHARE_DIR": "/usr/share/R/share",
+          "R_DEFAULT_PACKAGES": "utils,stats",
+          "R_PROFILE_USER": "/input/init.R",
+          "R_REPOSITORIES": "NULL",
+          "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+          "OMP_NUM_THREADS": "1",
+          "HOME": "/tmp",
+          "TMPDIR": "/tmp",
+          "TZ": "UTC",
+          "LC_ALL": "C"
+        },
+        "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+        "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+        "runtimeSha256": {
+          "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+          "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+          "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+          "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+          "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+          "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+          "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+          "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+          "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+        },
+        "hostSha256": {
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+          "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+          "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+          "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+          "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+          "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+          "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+          "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+          "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+          "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+          "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+          "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+          "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+          "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+          "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+          "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+          "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+          "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+          "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+          "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+          "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+        }
+      },
+      "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\nobserved <- d[[\"observed\"]]\npredic <- d[[\"predic\"]]\npop18 <- d[[\"pop18\"]]\nval <- (observed-predic)/predic*100\nresult <- weighted.mean(val, pop18)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+      "value": -36.07491119870757,
+      "completedAt": "2027-01-01T23:35:15.913Z"
+    },
+    "delta": 23.701111177610628
+  }
+}
