@@ -15,7 +15,7 @@ The recorded point estimate moves from −59.7760% to −36.0749% after one deno
 
 1. Use Ubuntu 24.04 amd64 or that distribution under WSL. See [host dependencies and checks](deploy/README.md). From the repository root, run `bash audit/prepare.sh`, then `python3 -I audit/worker.py --self-test`. Installation needs network access. Execution is offline. Under WSL, use the default distribution. The installer and worker use `/mnt/d/Adaptive-R-20270101` when that drive exists. Linux defaults to `~/.local/share/adaptive-r`. For a custom Linux folder, set `ARE_R_ROOT` for both.
 2. Run `node audit/cli.mjs original`. It should reproduce the published point estimate. The older desktop Wasmtime worker runs Python. Its [runtime probes](probes) rejected an R script and found no NumPy, SciPy, pandas or rpy2 in the tested bundle.
-3. For a local public-example review, sign in to the installed Antigravity CLI and run `node audit/serve.mjs --antigravity`. Tools are disabled. Never expose this adapter publicly. For Gemini API reviews, configure the server key and budget as described in [deployment](deploy/README.md), then run `node audit/serve.mjs`. Live calls use the [Gemini 3.1 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite) [generateContent API](https://ai.google.dev/api/generate-content) with a JSON schema and no tools. The hosted API path has yet to be verified with a real key.
+3. For a local public-example review, sign in to the installed Antigravity CLI and run `node audit/serve.mjs --antigravity --fast`. Omit `--fast` for the same high-effort model as the benchmark. Tools are disabled. Never expose this adapter publicly. For Gemini API reviews, configure the server key and budget as described in [deployment](deploy/README.md), then run `node audit/serve.mjs`. Live API calls use the [Gemini 3.1 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite) [generateContent API](https://ai.google.dev/api/generate-content) with a JSON schema and no tools. The hosted API path has yet to be verified with a real key.
 4. For CLI use, run `node audit/cli.mjs review --out reading.json` or add `--antigravity` for the local adapter. Inspect eligibility with `node audit/cli.mjs run --review reading.json`. If you approve the first edit, run `node audit/cli.mjs run --review reading.json --approve 0 --out evidence.json`. The index starts at zero. Existing output files are never replaced. Use the same `--study PATH` for custom input on both commands.
 
 ## Scope and safety
@@ -41,6 +41,10 @@ The January 1, 2027 run used gemini-helium-high via Antigravity, two concurrent 
 All 21 calls completed. Binary score variance was zero on each case. The median call took 15.028 s and the 95th percentile took 34.218 s. Latency variance was 52.60 s². The real case median was 34.218 s. The CLI supplied neither token counts nor billing data, so actual cost is unknown. The benchmark scores proposals. Separate execution tests exercise all seven originals and the four reference changes.
 
 The model also made six suggestions about interval bounds across the three real trials. Those suggestions remain unassessed and cannot run here. The clean trials are simple synthetic scripts. Repeating one published case does not measure accuracy across the research literature.
+
+### Local browser timings
+
+Separate from the benchmark, three clean Chrome sessions used the local `gemini-helium-low` option. All three proposed the denominator edit first. The measured times from review request to verified evidence were 14.186, 16.103 and 15.520 seconds. Each run included a new model request, both R executions and a browser integrity check. The browser test approved the edit immediately. These times exclude human reading time and do not predict performance on a hosted API. An earlier high-effort browser run took 41.8 seconds.
 
 ## Checks
 

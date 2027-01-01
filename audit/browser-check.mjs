@@ -16,6 +16,11 @@ try{
   page.on('pageerror',e=>console.error(e.message));
   const click=name=>page.getByRole('button',{name}).click({timeout:15000});
   const shot=async step=>{await page.screenshot({path:out+'/'+step+'.png',fullPage:true});};
+  const checkDownload=async()=>{
+    const [download]=await Promise.all([page.waitForEvent('download'),click(/download evidence/i)]);
+    await download.saveAs(out+'/evidence.json');
+    return verifyRecord(JSON.parse(await readFile(out+'/evidence.json','utf8'))).report;
+  };
   const step=async (name,path)=>{
     const reply=page.waitForResponse(r=>r.url().endsWith('/api/'+path),{timeout:190000});
     await click(name);
@@ -36,8 +41,7 @@ try{
     await click(/Recheck evidence locally/i);
     await page.getByText(/SHA-256 hashes match/i).waitFor();
     await shot('evidence');
-    const [download]=await Promise.all([page.waitForEvent('download'),click(/download evidence/i)]);
-    const {report}=verifyRecord(JSON.parse(await readFile(await download.path(),'utf8')));
+    const report=await checkDownload();
     assert.ok(requests.every(r=>r.method()==='GET'&&!r.url().includes('/api/')));
     console.log('Static record verified',report.verdict,report.delta,out);
   }else{
@@ -56,7 +60,9 @@ try{
   assert.equal(report.hashes.environment,report.hashes.patchedEnvironment);
   await click(/Recheck evidence locally/i);
   await page.getByText(/SHA-256 hashes match/i).waitFor();
+  const duration=Date.now()-start;
   await shot('evidence');
-  console.log('Walkthrough ms',Date.now()-start,'Screens in',out);
+  assert.equal((await checkDownload()).delta,report.delta);
+  console.log('Walkthrough ms',duration,'Screens in',out);
   }
 }finally{await browser.close();}

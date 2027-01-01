@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,readFileSync} from 'node:fs';
+import {mkdtempSync,readFileSync,readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {makeInput,hash,review,apiReady,reserve} from './reviewer.mjs';
@@ -151,6 +151,14 @@ test('upload path uses real R after an offline API stub, then stops at the budge
     method:'POST',headers:{'Content-Type':'application/json','X-Adaptive':'review'},body:JSON.stringify(payload)});
   const bad=await post('review',{mode:'live',study:{...study,code:'result <- source(x)'}});
   assert.equal(bad.status,400);assert.equal(stub.mock.callCount(),0);
+  const oversized=await post('review',{mode:'live',study:{...study,code:'# x\n'.repeat(2300)+study.code}});
+  assert.equal(oversized.status,413);
+  assert.deepEqual(readdirSync(dir),[]);
+  for(let i=0;i<129;i++) {
+    const res=await post('review',{mode:'replay'});
+    assert.equal(res.status,200);
+    await res.arrayBuffer();
+  }
   const reading=await (await post('review',{mode:'live',study})).json();
   assert.deepEqual(reading.eligible,[true]);
   const req={id:reading.id,index:0};

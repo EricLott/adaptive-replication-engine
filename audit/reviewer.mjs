@@ -42,12 +42,16 @@ export function reserve(folder,limit,now=new Date()) {
   }
   throw Object.assign(Error('Review allocation exhausted. Use the saved replay.'),{status:429});
 }
-async function direct(input) {
-  if(!apiReady())throw Error('Set the server API key and choose a verified free tier or a capped budget.');
+export function apiPayload(input) {
   const request={systemInstruction:{parts:[{text:instruction}]},contents:[{role:'user',parts:[{text:input}]}],
     generationConfig:{maxOutputTokens:3072,responseMimeType:'application/json',responseJsonSchema:schema}};
   const payload=JSON.stringify(request);
   if(Buffer.byteLength(payload)>60000)throw Object.assign(Error('The formatted request exceeds 60 KB. Use fewer lines.'),{status:413});
+  return payload;
+}
+async function direct(input) {
+  if(!apiReady())throw Error('Set the server API key and choose a verified free tier or a capped budget.');
+  const payload=apiPayload(input);
   if(process.env.ADAPTIVE_FREE_TIER!=='1')
     reserve(resolve(process.env.ADAPTIVE_QUOTA_DIR),Math.floor(Number(process.env.ADAPTIVE_BUDGET_CENTS)/3),null);
   const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{
@@ -63,9 +67,9 @@ async function direct(input) {
   return {response,model:body.modelVersion||model,usage:{input_tokens:u.promptTokenCount,
     output_tokens:(u.candidatesTokenCount??0)+(u.thoughtsTokenCount??0),total_tokens:u.totalTokenCount}};
 }
-export async function review(study,{local=false}={}) {
+export async function review(study,{local=false,fast=false}={}) {
   const start=Date.now(), input=makeInput(study);
-  const read=local ? await (await import('../web/capture-review.mjs')).restrictedReading(instruction+'\n\n'+input,schema)
+  const read=local ? await (await import('../web/capture-review.mjs')).restrictedReading(instruction+'\n\n'+input,schema,undefined,fast)
     : await direct(input);
   return {provider:local?'Antigravity CLI':'Gemini API',model:read.model,flags:checked(read.response),
     usage:read.usage,ms:Date.now()-start,recordedAt:new Date().toISOString(),

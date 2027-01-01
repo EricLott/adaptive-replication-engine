@@ -30,11 +30,12 @@ async function readOnce(pins, signal) {
     promptHash:digest(protocol),inputHash:digest(input),messageHash:digest(prompt)}};
 }
 
-export async function restrictedReading(prompt,schema,signal) {
+export async function restrictedReading(prompt,schema,signal,fast=false) {
+  const selected=fast?"gemini-helium-low":model;
   const settings={toolPermission:"strict",allowNonWorkspaceAccess:false,permissions:{deny:[
     "read_file(*)","write_file(*)","read_url(*)","execute_url(*)","command(*)","mcp(*)"]}};
   const args=["--mode","plan","--disable-slash-commands","--sandbox","--no-server","--print-timeout","165s",
-    "--model",model,"--settings",JSON.stringify(settings),"--input-format","stream-json","--output-format","stream-json",
+    "--model",selected,"--settings",JSON.stringify(settings),"--input-format","stream-json","--output-format","stream-json",
     "--json-schema",JSON.stringify(schema)];
   const env=Object.fromEntries(["HOME","USER","USERPROFILE","USERNAME","APPDATA","LOCALAPPDATA","PATH","PATHEXT",
     "SystemRoot","SystemDrive","ProgramData","ProgramFiles","ComSpec","TEMP","TMP","TMPDIR","LANG","LC_ALL","TZ",
@@ -65,7 +66,7 @@ export async function restrictedReading(prompt,schema,signal) {
       const n=final[0].result[field];
       if(Number.isSafeInteger(n)&&n>=0)usage[field]=n;
     }
-    return {response,usage,model};
+    return {response,usage,model:selected};
   }finally{await rmdir(cwd).catch(()=>{});}
 }
 
