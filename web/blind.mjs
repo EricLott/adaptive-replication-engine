@@ -133,12 +133,26 @@ function validate(reply, source, key) {
   } catch {
     throw failure("model_response");
   }
+  validateEvidence(review, source, key);
+  const usage = {};
+  for (const k of counters) {
+    const n = reply.usage?.[k];
+    if (Number.isSafeInteger(n) && n >= 0) usage[k] = n;
+  }
+  const result = { ...review, model: BLIND_MODEL, usage };
+  if (typeof reply.id === "string" && /^[\w.-]{1,200}$/.test(reply.id) && !reply.id.includes(key))
+    result.requestId = reply.id;
+  return result;
+}
+
+// Apply the same limits and exact source checks to every live reading.
+export function validateEvidence(review, source, key) {
   if (typeof review?.supported !== "boolean" || Object.keys(review).length !== Object.keys(fields).length)
     throw failure("model_response");
   for (const [name, limit] of Object.entries(maxChars)) {
     const value = review[name];
     if (
-      typeof value !== "string" || value.length > limit || value.includes(key) ||
+      typeof value !== "string" || value.length > limit || (key && value.includes(key)) ||
       /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\p{Cf}\p{Cs}]/u.test(value) ||
       (name !== "claim" && name !== "codeQuote" && /https?:\/\/|<\/?[a-z]+\b|javascript:|```/i.test(value))
     ) throw failure("model_response");
@@ -152,15 +166,7 @@ function validate(reply, source, key) {
     !source.paper.includes(review.claim) || !source.code.includes(review.codeQuote)
   )) throw failure("proposal_invalid");
 
-  const usage = {};
-  for (const k of counters) {
-    const n = reply.usage?.[k];
-    if (Number.isSafeInteger(n) && n >= 0) usage[k] = n;
-  }
-  const result = { ...review, model: BLIND_MODEL, usage };
-  if (typeof reply.id === "string" && /^[\w.-]{1,200}$/.test(reply.id) && !reply.id.includes(key))
-    result.requestId = reply.id;
-  return result;
+  return review;
 }
 
 /** One independent reading per request. transport is a fetch-compatible test seam. */

@@ -33,6 +33,12 @@ Use Node.js 22.15 or later and Adaptive CLI 0.1.1 with its complete application 
 3. Open the lab. For a real reading, provide a Gemini key in the local dialog or set `GEMINI_API_KEY` in the server process environment before launch. A local key entered in the dialog applies to one request. The service does not save it. The deployed configuration disables key entry. Keep the key out of code, shared links and logs. See [Gemini key management](https://ai.google.dev/gemini-api/docs/api-key).
 4. Select **View recorded Gemini review** for a local verification without a key, or follow the steps below for a fresh reading. If you keep a local key in an ignored `.env` file, set `ARE_CLI` to the executable path and use `node --env-file=.env web/server.mjs` from the project root.
 
+## Read live through local Antigravity
+
+With the authenticated Antigravity CLI on your path, run `./web/Start-Local.ps1 -Antigravity` or start the local Node server with `ARE_ANTIGRAVITY=1`. Select **Read with Gemini**. This consumes your Antigravity Gemini allowance. The CLI receives the public paper, analysis script and data structure in a fresh directory with tools disabled. The server checks the exact quotes before offering verification. You can also select the recording separately. Failures never trigger another provider.
+
+This option applies to the prediction study on localhost only. The hosted build omits the Antigravity adapter. An Antigravity reading does not demonstrate a live call to the Gemini developer API.
+
 ## Get a fresh blind reading
 
 With the server running, open [the browser lab](http://127.0.0.1:4327). Select **Read with Gemini** when a server key is configured, or **Use a key for a new Gemini reading** on localhost. No key entry is offered on a public host. Each request starts a new interaction. A failed request is visible and never replaced with a recording. Provider quota and charges can apply.

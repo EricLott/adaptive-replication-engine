@@ -57,6 +57,7 @@ export async function createLab({
   concurrent = 2,
   provider = proposeTest,
   reviewer = blindReview,
+  localReader,
   verify = runStudy,
   sourceLoader = loadSource,
   sourceDirectory,
@@ -64,6 +65,8 @@ export async function createLab({
   loadPaper = readPaper,
   assets = join(here, "dist"),
 }) {
+  if (localReader && (hosted || typeof localReader !== "function"))
+    throw Error("Antigravity requires a local server.");
   await access(cli);
   const { table, rows } = await readTable(cli);
   const parallel = int(concurrent, "ARE_CONCURRENCY");
@@ -107,7 +110,9 @@ export async function createLab({
         throw error(403, "Use the local Adaptive address.");
       if (method === "GET") {
         if (url === "/healthz") return send(200, { ok: true });
-        if (url === "/api/audit") return send(200, { hash: study.hash, local: !hosted, gemini: !!key });
+        if (url === "/api/audit") return send(200, {
+          hash: study.hash, local: !hosted, gemini: !!key, ...(localReader && { antigravity: true }),
+        });
         if (url === "/api/audit/protocol") return send(200, reviewProtocol());
         if (url === "/api/study")
           return send(200, {
@@ -147,11 +152,12 @@ export async function createLab({
         }
         if (url === "/api/read" || url === "/api/audit/read") {
           const blind = url === "/api/audit/read";
-          const allowed = !hosted && !key ? ["hash", "key"] : ["hash"];
+          const viaCli = blind && !!localReader && data.provider === "antigravity";
+          const allowed = viaCli ? ["hash", "provider"] : !hosted && !key ? ["hash", "key"] : ["hash"];
           if (Object.keys(data).some((k) => !allowed.includes(k)) || data.hash !== (blind ? study.hash : paperHash))
             throw error(400, "Confirm the published paper before requesting analysis.");
           const credential = key || (!hosted && data.key);
-          if (typeof credential !== "string" || !/^[\x21-\x7E]{12,300}$/.test(credential))
+          if (!viaCli && (typeof credential !== "string" || !/^[\x21-\x7E]{12,300}$/.test(credential)))
             throw error(
               503,
               hosted
@@ -178,11 +184,14 @@ export async function createLab({
           reads.push(Date.now());
           try {
             if (blind) {
-              const proposal = await reviewer({ source: article, key: credential, signal });
+              const proposal = viaCli
+                ? await localReader({ source: article, signal })
+                : await reviewer({ source: article, key: credential, signal });
               const checkAvailable = proposal.supported === true && article.paper.includes(proposal.claim) &&
                 article.code.includes(proposal.codeQuote) && coversClaim(proposal.claim);
               return send(200, {
-                ...proposal, checkAvailable, provider: "Gemini API", readAt: new Date().toISOString(),
+                ...proposal, checkAvailable, provider: viaCli ? "Antigravity CLI" : "Gemini API",
+                readAt: new Date().toISOString(),
                 sourceHash: study.hash, codeHash: study.codeHash,
               });
             }
@@ -199,6 +208,7 @@ export async function createLab({
               )
             )
               return send(e.code === "model_quota" ? 429 : 502, { error: e.message, code: e.code });
+            if (viaCli) throw error(502, "Antigravity could not complete the reading. Check the CLI sign-in and quota.");
             throw error(502, "Gemini could not complete the reading. No comparison was run.");
           }
         }
@@ -244,6 +254,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       cli,
       hosted,
       key: env.GEMINI_API_KEY || env.GOOGLE_API_KEY,
+      localReader: !hosted && env.ARE_ANTIGRAVITY === "1"
+        ? (await import("./capture-review.mjs")).antigravityReview : undefined,
       model: env.ARE_GEMINI_MODEL || DEFAULT_MODEL,
       paperFile: env.ARE_PAPER_PDF,
       sourceDirectory: env.ARE_SOURCE_DIR,

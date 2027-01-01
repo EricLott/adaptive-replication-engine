@@ -8,6 +8,7 @@ declare const __ARE_STATIC__: boolean;
 export type Study = {
   title:string; doi:string; year:number; source:string; code:string; data:string;
   gemini:boolean; local:boolean; staticMode:boolean; hash:string; rows:number; recorded:boolean;
+  antigravity?:boolean;
 };
 export type Proposal = {
   supported:boolean; claim:string; codeQuote:string; issue:string; plan:string; alternative:string;
@@ -21,11 +22,12 @@ export type Result = {
   report:string; method:string; archivedRun?:string; archivedReplay?:string; receiptHash?:string;
 };
 
-async function request<T>(path:string, payload?:Record<string,unknown>):Promise<T> {
+async function request<T>(path:string, payload?:Record<string,unknown>, cancel?:AbortSignal):Promise<T> {
+  const deadline = AbortSignal.timeout(payload?.provider === "antigravity" ? 210000 : 100000);
   const response = await fetch("/api/audit" + path, {
     method:payload ? "POST":"GET", credentials:"omit", cache:"no-store", redirect:"error",
     ...(payload && {headers:{"Content-Type":"application/json","X-Adaptive":"review"},body:JSON.stringify(payload)}),
-    signal:AbortSignal.timeout(100000),
+    signal:cancel ? AbortSignal.any([cancel,deadline]) : deadline,
   });
   const body=await response.json();
   if(!response.ok) throw Error(body.error || "Request failed. Please try again.");
@@ -34,15 +36,19 @@ async function request<T>(path:string, payload?:Record<string,unknown>):Promise<
 const recording:Proposal = {...saved,checkAvailable:saved.anchored && coversClaim(saved.claim)};
 export async function getStudy():Promise<Study>{
   const runtime=__ARE_STATIC__ ? {gemini:false, local:false, hash:info.hash} :
-    await request<{gemini:boolean;local:boolean;hash:string}>("");
+    await request<{gemini:boolean;local:boolean;hash:string;antigravity?:boolean}>("");
   if(runtime.hash!==info.hash) throw Error("This study changed. Refresh the page.");
   return {...info,...runtime, staticMode:__ARE_STATIC__,recorded:!!recording.recordedAt &&
     recording.sourceHash===info.hash && recording.codeHash===info.codeHash};
 }
-export async function readStudy(study:Study, key?:string):Promise<Proposal>{
+export async function readStudy(study:Study, key?:string, viaCli=false, cancel?:AbortSignal):Promise<Proposal>{
+  if (viaCli) {
+    if (__ARE_STATIC__ || !study.local || !study.antigravity || key) throw Error("Antigravity requires the local lab.");
+    return request<Proposal>("/read",{hash:study.hash,provider:"antigravity"},cancel);
+  }
   if (!key && !study.gemini && study.recorded) return structuredClone(recording);
   if (__ARE_STATIC__ || (key && !study.local)) throw Error("The live reader requires an Adaptive server.");
-  return request<Proposal>("/read",{hash:study.hash,...(key && {key})});
+  return request<Proposal>("/read",{hash:study.hash,...(key && {key})},cancel);
 }
 export async function verifyStudy(study:Study, proposal:Proposal|null):Promise<Result>{
   // Model data cannot set a command, metric, path, or result. The reviewer can

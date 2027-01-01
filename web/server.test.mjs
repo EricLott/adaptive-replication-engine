@@ -60,6 +60,48 @@ test("the blind route receives only pinned sources and cannot run a calculation"
   assert.equal(runs,1);
 });
 
+test("Antigravity is local, opt-in, rate limited and isolated from API credentials", async t => {
+  const {hash} = study;
+  const source = {paper:"Classification accuracy in this sample.", code:"fit(data)"};
+  let calls = 0;
+  const localReader = async args => {
+    calls++;
+    assert.deepEqual(Object.keys(args).sort(), ["signal", "source"]);
+    assert.deepEqual(args.source, source);
+    return {supported:true, claim:source.paper, codeQuote:source.code};
+  };
+  await assert.rejects(createLab({cli, hosted:true, localReader}), /local server/);
+  const disabled = await lab(t, {hosted:true, key:fake});
+  const request = {hash, provider:"antigravity"};
+  assert.equal((await disabled.post("/api/audit/read", request)).status, 400);
+  const {get,post} = await lab(t, {maxReads:1, key:fake, localReader, sourceLoader:async()=>source});
+  assert.equal((await (await get("/api/audit")).json()).antigravity, true);
+  for (const extra of [{key:fake}, {provider:"custom"}, {prompt:"hint"}, {command:"agy"}])
+    assert.equal((await post("/api/audit/read", {...request,...extra})).status, 400);
+  assert.equal((await post("/api/read", {...request,hash:paperHash})).status, 400);
+  assert.equal((await post("/api/audit/read", request, {origin:"https://other.example"})).status, 403);
+  assert.equal(calls, 0);
+  const live = await (await post("/api/audit/read", request)).json();
+  assert.equal(live.provider, "Antigravity CLI");
+  assert.equal(live.checkAvailable, true);
+  assert.ok(live.readAt && !live.recordedAt);
+  assert.equal((await post("/api/audit/read", {hash})).status, 429);
+  assert.equal(calls, 1);
+});
+
+test("a local CLI failure never substitutes a recording or leaks process errors", async t => {
+  const {post} = await lab(t, {
+    localReader:async()=>{ throw Error(fake); },
+    sourceLoader:async()=>({paper:"paper",code:"code"}),
+  });
+  const res = await post("/api/audit/read", {hash:study.hash,provider:"antigravity"});
+  assert.equal(res.status, 502);
+  const body = await res.json();
+  assert.deepEqual(Object.keys(body), ["error"]);
+  assert.match(body.error, /Antigravity/);
+  assert.ok(!body.error.includes(fake));
+});
+
 test("an abstention or unavailable source cannot become a recorded positive finding", async t=>{
   const {hash}=study;
   const service=await lab(t,{sourceLoader:async()=>({paper:"text",code:"R"}),

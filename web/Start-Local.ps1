@@ -2,6 +2,7 @@
 [CmdletBinding()]
 param(
     [string] $Cli = $env:ARE_CLI,
+    [switch] $Antigravity,
     [ValidateRange(1024,65535)][int] $Port = 4327
 )
 Set-StrictMode -Version Latest
@@ -27,7 +28,12 @@ if (!(Test-Path -LiteralPath (Join-Path $PSScriptRoot 'dist/index.html'))) {
 $oldCli=$env:ARE_CLI
 $oldMode=$env:ARE_HOSTED
 $oldPort=$env:PORT
+$oldReader=$env:ARE_ANTIGRAVITY
 try {
+    if ($Antigravity) {
+        $null = Get-Command agy.exe -CommandType Application -ErrorAction Stop
+        $env:ARE_ANTIGRAVITY='1'
+    }
     $env:ARE_CLI=$cliPath
     $env:ARE_HOSTED='0'
     $env:PORT=$Port.ToString()
@@ -37,4 +43,5 @@ try {
     $env:ARE_CLI=$oldCli
     $env:ARE_HOSTED=$oldMode
     $env:PORT=$oldPort
+    $env:ARE_ANTIGRAVITY=$oldReader
 }

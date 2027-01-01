@@ -93,7 +93,7 @@ function Help({ close, study }: { close: () => void; study?: Study }) {
         </li>
         <li>
           <b>Choose a review.</b>{" "}
-          {study?.recorded && !study.gemini
+          {study?.recorded && !study.gemini && !study.antigravity
             ? "Inspect a recorded Gemini reading or review the study yourself. Opening the recording does not send a new model request."
             : study?.gemini || study?.local
               ? "Gemini can propose a concern or decline to flag one. The prompt gives it no suspected issue. You can also skip Gemini."
@@ -160,15 +160,18 @@ function Connect({ close, read }: { close: () => void; read: (key: string) => vo
 function Intro({
   study,
   read,
+  readLocal,
   manual,
   connect,
 }: {
   study: Study;
   read: () => void;
+  readLocal: () => void;
   manual: () => void;
   connect: () => void;
 }) {
-  const recorded = study.recorded && !study.gemini;
+  const cli = study.local && study.antigravity;
+  const recorded = study.recorded && !study.gemini && !cli;
   const reader = study.gemini || study.local;
   return (
     <>
@@ -185,12 +188,14 @@ function Intro({
       </p>
       {recorded || reader ? (
         <>
-          <button className="primary" onClick={read}>
+          <button className="primary" onClick={cli ? readLocal : read}>
             <Spark /> {recorded ? "View recorded Gemini review" : "Read with Gemini"}{" "}
             <ArrowRight20Regular />
           </button>
           <p className="caption">
-            {recorded
+            {cli
+              ? "Live via Antigravity CLI · Uses your local Gemini quota. Google receives the public article, code and data structure."
+              : recorded
               ? "Recorded reading · No live Gemini request"
               : study.gemini
                 ? "Google receives the public text, script and data structure. Individual records stay out of the request."
@@ -199,7 +204,12 @@ function Intro({
           <button className="link alt-action" onClick={manual}>
             Review without Gemini <ArrowRight20Regular />
           </button>
-          {recorded &&
+          {cli && (
+            <button className="link inspect-prompt" onClick={read}>
+              {study.gemini ? "Read using the Gemini API" : "View recorded Gemini review"}
+            </button>
+          )}
+          {(recorded || (cli && !study.gemini)) &&
             (study.local ? (
               <button className="link inspect-prompt" onClick={connect}>
                 Use a key for a new Gemini reading
@@ -612,6 +622,7 @@ export function Audit() {
   const [modal, show] = useState<Modal>(null);
   const [error, setError] = useState("");
   const active = useRef(0);
+  const reading = useRef<AbortController | null>(null);
   const focus = useRef<HTMLElement>(null);
   function move() {
     requestAnimationFrame(() => {
@@ -621,6 +632,7 @@ export function Audit() {
     });
   }
   function switchTo(next: Mode) {
+    reading.current?.abort();
     active.current++;
     setError("");
     setRequest(null);
@@ -649,20 +661,22 @@ export function Audit() {
   useEffect(() => {
     load();
     return () => {
+      reading.current?.abort();
       active.current++;
     };
   }, []);
-  async function run(action: "reading" | "running", key?: string) {
+  async function run(action: "reading" | "running", key?: string, viaCli = false) {
     if (!study || request) return;
     const id = ++active.current;
-    const recorded = action === "reading" && study.recorded && !study.gemini && !key;
+    const recorded = action === "reading" && study.recorded && !study.gemini && !key && !viaCli;
     setError("");
     show(null);
     setRequest(recorded ? "opening" : action);
     move();
     try {
       if (action === "reading") {
-        const answer = await readStudy(study, key);
+        reading.current = new AbortController();
+        const answer = await readStudy(study, key, viaCli, reading.current.signal);
         if (active.current !== id) return;
         setProposal(answer);
         setMode("proposal");
@@ -779,6 +793,7 @@ export function Audit() {
                 study={study}
                 manual={manual}
                 connect={() => show("key")}
+                readLocal={() => run("reading", undefined, true)}
                 read={() => (study.gemini || study.recorded ? run("reading") : show("key"))}
               />
             ) : (
