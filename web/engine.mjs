@@ -38,7 +38,7 @@ function checkRun(run, study, status) {
   );
 }
 
-function startEngine(cli, home, signal) {
+export function startEngine(cli, home, signal) {
   // No server credentials, user profile, CLI settings or model arguments cross this boundary.
   const env = { ARE_HOME: home, HOME: home, TMPDIR: home, TEMP: home, TMP: home };
   if (windows) {

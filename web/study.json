@@ -1,0 +1,33 @@
+{
+  "title": "The Influence of the ‘Trier Social Stress Test’ on Free Throw Performance in Basketball: An Interdisciplinary Study",
+  "doi": "10.1371/journal.pone.0157215",
+  "year": 2016,
+  "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0157215",
+  "code": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4911116.1/pone.0157215.s003.R",
+  "data": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4911116.1/pone.0157215.s002.csv",
+  "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4911116.1/PMC4911116.1.xml",
+  "hash": "148907bdcd8ba2f67e1763a9c665b5f12238fa2c4e6047f2e41b2e119d1b3abd",
+  "codeHash": "0a1d8f0a00823e843dbfa3862ecf7a29d3c61d1149b5ebb8036bed42648eff06",
+  "dataHash": "2a8b77b34e042de02f31245d5b7432eb018df9c90982ecdea657c5fb0d5a2fe2",
+  "rows": 3040,
+  "columns": [
+    "idx",
+    "subject",
+    "order",
+    "day",
+    "block",
+    "trial",
+    "Cortisol",
+    "STAI",
+    "scores",
+    "Sum_X",
+    "Sum_Y",
+    "PSHand",
+    "PSSacrum",
+    "JerkPHand",
+    "JerkPSacrum",
+    "timingHand_Forearm",
+    "timingForearm_Arm",
+    "timingArm_C7"
+  ]
+}

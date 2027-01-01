@@ -1,0 +1,22 @@
+{
+  "attempts": 3013,
+  "makes": 986,
+  "detected": 2,
+  "missed": 984,
+  "correct": 2025,
+  "accuracy": 0.6720876203119814,
+  "baseline": 0.6727514105542649,
+  "classification_error": 0.32791237968801856,
+  "brier": 0.219829056,
+  "playerAccuracy": 0.6717557251908397,
+  "playerBrier": 0.22462849824892134,
+  "run": "6171b22721eb4804",
+  "replay": "5a4e5b41b9944c80",
+  "hash": "0a91747337184947605b2ee7797372ae0dadddef47ac82dc7023ec04a09f00f0",
+  "snapshot": "c9e04868fdb989c5a0ee2e199872e039fe4b42cade36149f4e092c16ca60e257",
+  "summaryHash": "690224006d9be1ab2265571b7f2e678f1f2e4644da0a5fe87191a3b618bae14b",
+  "scriptHash": "76f39d6f560d9f49bc8da03c3b8eb784e1b17a12012d50a576adbaa988353599",
+  "sourceHash": "2a8b77b34e042de02f31245d5b7432eb018df9c90982ecdea657c5fb0d5a2fe2",
+  "reportHash": "cca632a78d1a4aa065fd989d2e14033394273b22b3dc1985770f17cc486a14a2",
+  "method": "Adaptive CLI · aggregate replay"
+}

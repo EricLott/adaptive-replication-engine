@@ -1,0 +1,69 @@
+{
+  "doi": "10.1371/journal.pone.0157215",
+  "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4911116.1/pone.0157215.s002.csv",
+  "sourceHash": "2a8b77b34e042de02f31245d5b7432eb018df9c90982ecdea657c5fb0d5a2fe2",
+  "observations": 3040,
+  "complete": 3013,
+  "participants": 19,
+  "likelihoodRatio": 32.635844639,
+  "shot": [
+    {
+      "upper": 0.3,
+      "count": 879,
+      "makes": 264,
+      "sumP2": 65.250896509,
+      "sumPOnMakes": 72.247259954
+    },
+    {
+      "upper": 0.4,
+      "count": 1954,
+      "makes": 651,
+      "sumP2": 232.003388301,
+      "sumPOnMakes": 224.464118269
+    },
+    {
+      "upper": 0.5,
+      "count": 174,
+      "makes": 69,
+      "sumP2": 30.805317021,
+      "sumPOnMakes": 28.961319135
+    },
+    {
+      "upper": 1,
+      "count": 6,
+      "makes": 2,
+      "sumP2": 1.961855111,
+      "sumPOnMakes": 1.165558249
+    }
+  ],
+  "player": [
+    {
+      "upper": 0.3,
+      "count": 813,
+      "makes": 276,
+      "sumP2": 55.977058578,
+      "sumPOnMakes": 71.53787768
+    },
+    {
+      "upper": 0.4,
+      "count": 1883,
+      "makes": 608,
+      "sumP2": 227.214499467,
+      "sumPOnMakes": 209.993735602
+    },
+    {
+      "upper": 0.5,
+      "count": 302,
+      "makes": 96,
+      "sumP2": 53.803565234,
+      "sumPOnMakes": 40.52626542
+    },
+    {
+      "upper": 1,
+      "count": 15,
+      "makes": 6,
+      "sumP2": 4.538266897,
+      "sumPOnMakes": 3.305983774
+    }
+  ]
+}
