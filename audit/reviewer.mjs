@@ -12,10 +12,10 @@ export const schema = {type:'object',required:['flags'],additionalProperties:fal
   flags:{type:'array',items:{type:'object',additionalProperties:false,properties:fields,required:Object.keys(fields)}}
 }};
 export const protocolHash=hash({instruction,schema});
-// Keep the original Antigravity benchmark protocol intact. State the actual
-// runner constraint to the API without disclosing a case or scoring target.
+// Leave the archived Antigravity protocol reproducible. The live reviewer sees
+// every supplied line, but no answer key, tolerance, approval rules or CSV rows.
 const apiInstruction=instruction.replace('Prefer changing one operand, operator or function.',
-  'The runner requires exactly one token substitution per patch. Replace a single identifier, number, function or arithmetic operator. Copy every other token unchanged. Never reorder terms or change the reporting convention. Check the edit before returning it. Abstain if no such correction is justified.');
+  'Change only the smallest necessary part of one expression. Keep its assignment target and reporting convention. You may change several tokens in that expression. Trace intermediate quantities and use only supplied names. The runner supports arithmetic, parentheses, mean, weighted.mean, sum and abs. Consider methods, labels, and evidence against your interpretation. If the code follows a disclosed definition, acknowledge it explicitly. When the wording supports a materially different calculation, describe the alternative as a sensitivity test and explain both readings. Do not flag a mere preference or assume facts about unseen data. Abstain when no clear discrepancy is supported.');
 const thinkingConfig={thinkingLevel:'MEDIUM'};
 // The response budget covers both reasoning and the final JSON.
 const maxOutputTokens=8192;

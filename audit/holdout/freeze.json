@@ -1,0 +1,8 @@
+{
+  "casesSHA256": "69e46366bb0671a25f1cc7249242baf37322475dca1dd7ca9ef18dbc5a0a0193",
+  "apiProtocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+  "model": "gemini-3.1-flash-lite",
+  "reasoning": "MEDIUM",
+  "outputLimit": 8192,
+  "attemptsPerCase": 1
+}
