@@ -29,6 +29,7 @@ PINS = {
     "LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
 }
 RANGES = [(337, 348), (453, 462)]
+LIVE_RANGES = [(337, 364), (453, 462)]
 PUBLICATION = "https://doi.org/10.1073/pnas.2320514120"
 QUOTE = (
     "During lockdown dates, ground-level NO₂ concentrations were, on average, "
@@ -119,7 +120,28 @@ def build(root):
         "inputStage": "Unrounded archived daily predictions and observations, grouped by country after saved lockdown dates.",
         "rowOrder": countries,
     }
-    return {"case.json": case, "provenance.json": provenance}
+    # Keep historical input bytes stable. The live excerpt includes the published
+    # axis definition, including the original R label, and the methods context.
+    live = {
+        "paper": "\n\n".join([
+            case["paper"],
+            "Original Methods, Air Pollution Anomalies (summary). The authors trained "
+            "country and pollutant models on pre-2020 weather and calendar data. They "
+            "predicted concentrations for lockdown dates under the weather observed.",
+            "Supplementary Figure S2 (summary). The lockdown difference is observed "
+            "concentration minus the model prediction for the same period.",
+            "Figure 3B, axis definition (transcribed). Relative change "
+            "[(obs. − benchmark)/obs.*100] (%).",
+        ]),
+        "code": "\n".join(
+            source[i-1] if any(lo <= i <= hi for lo, hi in LIVE_RANGES) else ""
+            for i in range(first, LIVE_RANGES[-1][1] + 1)
+        ),
+        "rangesInclusive": LIVE_RANGES,
+        "article": provenance["article"],
+        "supplement": "https://pmc.ncbi.nlm.nih.gov/articles/instance/7430997/bin/pnas.2006853117.sapp.pdf",
+    }
+    return {"case.json": case, "provenance.json": provenance, "context.json": live}
 
 
 def main():

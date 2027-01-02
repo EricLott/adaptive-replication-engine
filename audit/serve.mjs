@@ -3,8 +3,8 @@ import {randomUUID} from 'node:crypto';
 import {readFileSync,existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {assess,example,validateStudy} from './policy.mjs';
-import {verifyRecord} from './cli.mjs';
+import {assess,example,liveExample,validateStudy} from './policy.mjs';
+import {verifyRecord,rerunRecord} from './cli.mjs';
 import {review,apiReady,apiPayload,makeInput,reserve} from './reviewer.mjs';
 import {original,applyApproved} from './engine.mjs';
 
@@ -37,15 +37,16 @@ export function createApp({local=false,fast=false,quotaDir=process.env.ADAPTIVE_
   const cleanup=setInterval(expire,60000).unref();
   async function handle(req){
     const path=req.url;
-    if(req.method==='GET'&&path==='/api/status')return {provider,replay:!!replay,example};
-    if(req.method!=='POST'||!['/api/review','/api/original','/api/patch','/api/reject'].includes(path))stop(404,'Unknown route.');
+    if(req.method==='GET'&&path==='/api/status')return {provider,replay:!!replay,example:liveExample,
+      replayStudy:replay?example:null,replayProvider:replay?.review.provider};
+    if(req.method!=='POST'||!['/api/review','/api/original','/api/patch','/api/rerun','/api/reject'].includes(path))stop(404,'Unknown route.');
     const data=await body(req);
     expire();
     if(path==='/api/review'){
       const {mode}=data;
       if(!['live','replay'].includes(mode))stop(400,'Choose live or replay.');
       if(data.study!==undefined&&(mode!=='live'||provider!=='Gemini API'))stop(400,'Uploads require the live Gemini API.');
-      const study=data.study===undefined?example:validateStudy(data.study);
+      const study=data.study===undefined?(mode==='replay'?example:liveExample):validateStudy(data.study);
       let reading;
       if(mode==='replay'){
         if(!replay)stop(404,'No verified recording is available.');
@@ -78,8 +79,10 @@ export function createApp({local=false,fast=false,quotaDir=process.env.ADAPTIVE_
     const {id,index}=data, s=sessions.get(id)??recordings.get(id);
     if(!s)stop(404,'Review expired. Begin a new review.');
     if(path==='/api/reject'){sessions.delete(id);recordings.delete(id);return {closed:true};}
-    if(!Number.isInteger(index)||!s.result.eligible[index])stop(400,'This edit needs human review.');
     const saved=s.result.mode==='replay';
+    const clean=!saved&&s.result.flags.length===0&&index===null;
+    if(clean&&path==='/api/patch')stop(400,'No edit was proposed.');
+    if(!clean&&(!Number.isInteger(index)||!s.result.eligible[index]))stop(400,'This edit needs human review.');
     if(s.busy||(!saved&&running>=2))stop(429,'An execution is already in progress. Retry shortly.');
     s.busy=true;running++;
     try{
@@ -88,6 +91,19 @@ export function createApp({local=false,fast=false,quotaDir=process.env.ADAPTIVE_
         s.index=index;
         s.base??=saved?replay.base:await original(s.study);
         return {id,...s.base};
+      }
+      if(path==='/api/rerun'){
+        // Never run a script from a user's JSON. This route accepts only the
+        // existing session reference for an already approved, completed run.
+        if(saved||!s.base||s.base.verdict||s.index!==index||(!clean&&!Number.isFinite(s.report?.delta)))
+          stop(409,'Finish this live calculation before checking a download.');
+        if(s.rechecked)stop(409,'This session already ran its independent check. Use the CLI for further checks.');
+        s.rechecked=true;
+        const {id:session,...reading}=s.result;
+        try{
+          await rerunRecord({study:s.study,review:reading,index,baseline:s.base,report:s.report??null},s.study);
+        }catch{stop(409,'The fresh R run could not confirm these outputs. Inspect the logs and rerun with the CLI.');}
+        return {matched:true,calculations:clean?1:2};
       }
       if(!s.base||s.base.verdict||s.index!==index)stop(409,'The same proposal needs a matching original run first.');
       s.report??=saved?replay.report:await applyApproved(s.study,s.result.flags[index],s.base);

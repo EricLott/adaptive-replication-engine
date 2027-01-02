@@ -4,7 +4,7 @@ import {mkdtempSync,readFileSync,readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {makeInput,hash,review,apiReady,reserve} from './reviewer.mjs';
-import {assess,compile,example,proposal,validateStudy} from './policy.mjs';
+import {assess,compile,example,liveExample,proposal,validateStudy} from './policy.mjs';
 import {applyApproved,baseline,compare,original} from './engine.mjs';
 import {verifyRecord} from './cli.mjs';
 import {studies,labels} from './bench-cases.mjs';
@@ -37,13 +37,22 @@ test('blind input contains only manuscript, numbered code and CSV schema',()=>{
   assert.ok(!input.includes(flag.after));
   assert.equal(hash(input),saved.review.inputHash);
 });
-test('human review blocks unanchored quotes, extra changes, commands and unsupported lines',()=>{
+test('live review includes methods, alternative evidence and original line numbers',()=>{
+  const message=JSON.parse(makeInput(liveExample));
+  assert.match(message.paper,/Original Methods/);
+  assert.match(message.paper,/Supplementary Figure S2/);
+  assert.match(message.paper,/Figure 3B/);
+  assert.match(message.lines.find(l=>l.number===364).text,/benchmark\)\/obs/);
+  assert.equal(liveExample.csv,example.csv);
+  assert.equal(compile(liveExample).script,compile(example).script);
+});
+test('human review blocks unanchored quotes, commands and unsupported lines',()=>{
   for(const diff of [{claim:'Forged quote'},{file:'different.R'},{line:347},{before:'other'}, {after:flag.before},
-    {after:flag.after.replace('*100','*12')},{after:flag.after+'; source("bad")'},{after:flag.after+'\nprint(1)'}]){
+    {after:flag.after.replace('diffRel','different')},{after:flag.after+'; source("bad")'},{after:flag.after+'\nprint(1)'}]){
     const result=assess(example,{flags:[{...flag,...diff}]});
     assert.deepEqual(result.eligible,[false]);assert.equal(result.verdict,'Needs human review');
   }
-  assert.equal(assess(example,{flags:[]}).verdict,'Needs human review');
+  assert.equal(assess(example,{flags:[]}).verdict,null);
 });
 test('an upload cannot select the pinned adapter or execute arbitrary code',()=>{
   assert.throws(()=>validateStudy({...example,file:'file.R',firstLine:1}));
@@ -119,7 +128,7 @@ test('Gemini API transport shape and quota handling, offline HTTP stub only',asy
     assert.equal(opts.headers['x-goog-api-key'],'test-only');
     const q=JSON.parse(opts.body);
     assert.equal(q.tools,undefined);
-    assert.match(q.systemInstruction.parts[0].text,/exactly one token substitution/);
+    assert.match(q.systemInstruction.parts[0].text,/several tokens/);
     assert.doesNotMatch(q.systemInstruction.parts[0].text,/Venter|346|predic\b|denominator/i);
     assert.equal(q.generationConfig.responseMimeType,'application/json');
     assert.equal(q.generationConfig.thinkingConfig.thinkingLevel,'MEDIUM');
@@ -166,13 +175,52 @@ test('upload path uses real R after an offline API stub, then stops at the budge
   const reading=await (await post('review',{mode:'live',study})).json();
   assert.deepEqual(reading.eligible,[true]);
   const req={id:reading.id,index:0};
+  assert.equal((await post('rerun',req)).status,409);
   const {id,...baseline}=await (await post('original',req)).json();
   assert.equal(baseline.original.value,20);
   const {id:run,...report}=await (await post('patch',req)).json();
   assert.equal(run,id);
   assert.equal(verifyRecord({review:reading,study,index:0,baseline,report}).report.delta,-15);
+  assert.deepEqual(await (await post('rerun',req)).json(),{matched:true,calculations:2});
+  assert.equal((await post('rerun',req)).status,409);
   const over=await post('review',{mode:'live',study});
   assert.equal(over.status,429);assert.equal(stub.mock.callCount(),1);
+});
+test('no flags can run and independently recheck the baseline, never a patch',{skip:process.env.ADAPTIVE_TEST_R!=='1'},async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'adaptive-clean-'));
+  const old={...process.env};
+  t.after(()=>{for(const k of ['GEMINI_API_KEY','ADAPTIVE_FREE_TIER','ADAPTIVE_BUDGET_CENTS','ADAPTIVE_QUOTA_DIR']){
+    if(k in old)process.env[k]=old[k];else delete process.env[k];
+  }});
+  Object.assign(process.env,{GEMINI_API_KEY:'test-only',ADAPTIVE_BUDGET_CENTS:'6',ADAPTIVE_QUOTA_DIR:dir});
+  delete process.env.ADAPTIVE_FREE_TIER;
+  const request=globalThis.fetch;
+  const stub=t.mock.method(globalThis,'fetch',async()=>Response.json({
+    candidates:[{finishReason:'STOP',content:{parts:[{text:'{"flags":[]}'}]}}]}));
+  const server=createApp();
+  await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
+  t.after(()=>server.close());
+  const post=(path,payload)=>request('http://127.0.0.1:'+server.address().port+'/api/'+path,{
+    method:'POST',headers:{'Content-Type':'application/json','X-Adaptive':'review'},body:JSON.stringify(payload)});
+  for(const expected of [24,42]){
+    const study=validateStudy({...studies[1],expected});
+    const {id,...review}=await (await post('review',{mode:'live',study})).json();
+    assert.deepEqual(review.flags,[]);
+    assert.equal(review.verdict,null);
+    const req={id,index:null};
+    assert.equal((await post('original',{id,index:0})).status,400);
+    const {id:baseId,...baseline}=await (await post('original',req)).json();
+    assert.equal(baseId,id);
+    assert.equal(baseline.original.value,24);
+    assert.equal(baseline.verdict,expected===24?null:'Could not reproduce original');
+    assert.equal((await post('patch',req)).status,400);
+    assert.equal(verifyRecord({review,study,index:null,baseline,report:null}).base.original.value,24);
+    const confirmation=await post('rerun',req);
+    if(expected===24)assert.deepEqual(await confirmation.json(),{matched:true,calculations:1});
+    else assert.equal(confirmation.status,409);
+    assert.equal((await post('rerun',req)).status,409);
+  }
+  assert.equal(stub.mock.callCount(),2);
 });
 test('real R on all originals and reviewed reference changes',{skip:process.env.ADAPTIVE_TEST_R!=='1',timeout:210000},async()=>{
   for(const [i,s] of studies.entries()){

@@ -37,10 +37,13 @@ function link(label, href) {
 }
 function show(step, ...nodes) {
   error.hidden = true;
-  $("#steps").replaceChildren(...titles.map((title, n) => {
+  const clean=step>0 && state.review?.flags.length===0;
+  $("#steps").replaceChildren(...titles.flatMap((title, n) => {
+    if (clean && n===3) return [];
     const item = el("li", n < step ? "done" : "", el("span", "", n < step ? "✓" : String(n+1)), title);
     if (n === step) item.setAttribute("aria-current", "step");
-    return item;
+    if(clean&&n===4&&n>=step) item.querySelector("span").textContent="4";
+    return [item];
   }));
   main.replaceChildren(...nodes);
   main.focus({preventScroll:true});
@@ -61,14 +64,16 @@ async function api(endpoint, data) {
   return payload;
 }
 
+const pinned = (study) => study===state.status.example || study===state.status.replayStudy;
 function sources(study) {
   const lines = study.code.split("\n");
   const code = lines.map((line,i) => line.trim() ? String(study.firstLine+i).padStart(4)+"   "+line : "")
     .join("\n").replace(/\n{3,}/g,"\n    …\n");
-  const primary = study === state.status.example;
+  const primary = pinned(study);
   return div("sources",
-    details("Published text", el("blockquote","",study.paper), primary ? link("Open correction", "https://doi.org/10.1073/pnas.2320514120") : null),
-    details(study.file, pre(code), primary && study.source?.startsWith("https://github.com/") ? link("Open source file",study.source+"#L337-L348") : null),
+    details(primary ? "Claim and methods" : "Published text", ...study.paper.split("\n\n").map((part,i)=>i?p(part):el("blockquote","",part)),
+      primary ? p(link("Correction", "https://doi.org/10.1073/pnas.2320514120")," · ",link("Supplement, Fig. S2","https://pmc.ncbi.nlm.nih.gov/articles/instance/7430997/bin/pnas.2006853117.sapp.pdf")) : null),
+    details(study.file, pre(code), primary && study.source?.startsWith("https://github.com/") ? link("Open source file",study.source+"#L337-L364") : null),
     details("Input data · " + (study.csv.trim().split(/\r?\n/).length-1) + " rows",
       primary ? p("Adaptive prepared country means from 1,892 archived country-days and added population weights. The table uses saved lockdown dates and country codes. The original script joins by name.") : null, pre(study.csv)),
     details("Comparison rules", p(study.metric+" · published "+study.expected+" ± "+study.tolerance),
@@ -93,7 +98,7 @@ function home(message) {
     heading("Does the code support the claim?"),
     p("The corrected paper reports a 60% drop in nitrogen dioxide. ",staticReplay ?
       "Inspect Gemini’s recorded review, the proposed edit and both saved R outputs." :
-      "Ask Gemini to compare the claim with the authors’ code. Inspect its proposed edit, then test the effect in R."),
+      "Ask Gemini to compare the wording, methods, figure label and R code. It can propose an alternative calculation or leave the code unchanged."),
     small(staticReplay ? "The recorded test ran two R expressions on prepared country averages. It skipped the weather model and confidence intervals." :
       "This test runs two R expressions on prepared country averages. It skips the weather model and confidence intervals."),
     message ? p(message) : null);
@@ -101,7 +106,7 @@ function home(message) {
     small("Live via "+provider+" · You decide whether to run a patch."));
   if (replay) controls.append(btn("View recorded replay →",staticReplay ? openRecording : ()=>review("replay"),provider ? "plain" : "primary big"),
     small(staticReplay && state.record.review.recordedAt ? "Saved via "+state.record.review.provider+" on "+state.record.review.recordedAt.slice(0,10)+". " :
-      "Saved review and execution records. ","No new model call or R run."));
+      "Earlier "+state.status.replayProvider+" review with a shorter excerpt. ","No new model call or R run."));
   if (!provider && !replay) controls.append(p("No review provider or saved replay is configured. Check your server settings."));
   if (provider === "Gemini API") controls.append(btn("Upload your own study",upload,"secondary"));
   else if (!staticReplay) controls.append(small("Uploads require a server with the Gemini API enabled."));
@@ -133,7 +138,7 @@ function upload() {
 }
 
 const replaying = () => state.review?.mode === "replay";
-const mode = () => div("mode",replaying() ? "Recorded replay · no live calls" : "Live session · "+state.review.provider);
+const mode = () => div("mode",replaying() ? "Recorded replay · "+state.review.provider+" · earlier excerpt" : "Live session · "+state.review.provider);
 async function task(step, label, action, retry, recorded = replaying()) {
   if (busy) return;
   busy = true;
@@ -158,7 +163,8 @@ function review(mode, form) {
   const recorded = mode === "replay";
   task(1,recorded?"Opening saved review":"Gemini is reading the study",async()=>{
     state.review = await api("review",{mode,study:form ? state.study : undefined});
-    state.index=0;
+    if(recorded)state.study=state.status.replayStudy;
+    state.index=state.review.flags.length?0:null;
     inspect();
   },()=>form ? show(0,form) : home(),recorded);
 }
@@ -173,7 +179,9 @@ function patchDiff(before, after) {
 }
 function decision() {
   const r=state.review, flag=r.flags[state.index];
-  if(!flag) return div("proposal",sub("No change proposed"),p(r.reason || "No supported contradiction was returned. This does not establish that the analysis is correct."));
+  if(!flag) return div("proposal",kicker("Gemini review"),sub("No change proposed"),
+    p("Gemini found no clear discrepancy in the supplied material. This does not establish that the analysis is correct."),
+    small("The original calculation can still be checked against the reported value. No patch will run."));
   // The server restores the source indentation before compiling an eligible edit.
   const eligible = r.eligible[state.index];
   const before = eligible ? state.study.code.split(/\r?\n/)[flag.line-state.study.firstLine] : flag.before;
@@ -185,7 +193,7 @@ function decision() {
     patchDiff(before,after),
     small("Proposed metric · "+flag.metric),
     explanation,
-    state.study===state.status.example ? small("The authors disclose the observed denominator in the ",
+    pinned(state.study) ? small("The authors disclose the observed denominator in the ",
       link("plot label",state.study.source+"#L364"),". This test compares two definitions of percent change.") : null);
 }
 function reset() {
@@ -208,6 +216,8 @@ function inspect() {
   const {review:r,index,study,original} = state;
   const recorded=replaying(), eligible=r.eligible[index];
   const buttons=div("actions review-actions");
+  const clean=!recorded && r.flags.length===0;
+  if(clean)buttons.append(btn("Run original →",()=>run("original"),"primary"));
   if(eligible) buttons.append(btn(recorded?(original?"View saved comparison →":"View original record →"):
     (original?"Approve patch and run →":"Run original →"),()=>run(original?"patch":"original"),"primary"));
   buttons.append(btn(recorded?"Exit replay":r.flags.length?"Reject proposal":"Close review",reset),
@@ -220,7 +230,7 @@ function inspect() {
   });
   const note = recorded ? "Saved outputs only. You can inspect each recorded stage." :
     original ? "Approval runs the visible edit on a copy with the same data." : "Run the original first. The edit needs separate approval.";
-  const primary = study===state.status.example;
+  const primary = pinned(study);
   const baseline=original ? div("baseline",kicker("Original output"),sub(fmt(original.original?.value)+(primary ? "%" : "")),
     small("Within tolerance · published "+study.expected+(primary ? "%" : "")+" ± "+study.tolerance+(primary ? " percentage points." : ".")),
     runLog("Original",original.original)) : null;
@@ -231,7 +241,7 @@ function inspect() {
     primary ? small(recorded ? "R ran" : "R runs"," the country calculation at line 346 and the population-weighted mean at line 459.") : null,
     sources(study),
     small(r.model || r.provider, Number.isFinite(r.ms) ? " · Review "+(r.ms/1000).toFixed(1)+" s" : ""));
-  const title = original ? "Review the patch" : r.verdict || "Inspect Gemini’s proposal";
+  const title = clean ? "No discrepancy proposed" : original ? "Review the patch" : r.verdict || "Inspect Gemini’s proposal";
   show(original ? 3 : 1, div("section",mode(),heading(title),
     div("layout",div("box pad",choice,decision()),side)));
 }
@@ -246,6 +256,7 @@ function run(endpoint) {
   task(patch?3:2,replaying()?"Reading saved output":label,async()=>{
     const result=await api(endpoint,{id:state.review.id,index:state.index});
     if(!patch) state.original=result;
+    if(!patch && !state.review.flags.length) return evidence();
     if(!patch && !result.verdict && Number.isFinite(result.original?.value)) return inspect();
     state.report=result;
     evidence();
@@ -256,7 +267,7 @@ function fmt(n) {
   const rounded=Number(n.toPrecision(6));
   return String(rounded).replace(/^-/,"−");
 }
-function download() {
+function exportRecord() {
   // A session identifier authorizes requests. Keep it out of shared evidence
   // and retain the CLI's exact record format for offline verification.
   const stripSession = record => {
@@ -264,8 +275,11 @@ function download() {
     const {id,...evidence}=record;
     return evidence;
   };
-  const payload = {study:state.study,review:stripSession(state.review),index:state.index,
+  return {study:state.study,review:stripSession(state.review),index:state.index,
     baseline:stripSession(state.original),report:stripSession(state.report)};
+}
+function download() {
+  const payload=exportRecord();
   const a=el("a");
   a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
   a.download="adaptive-evidence.json";
@@ -310,29 +324,64 @@ function recheck(study,report) {
   },"secondary");
   return div("recheck",check,result);
 }
+function confirmDownload() {
+  const input=el("input");
+  input.type="file";
+  input.accept=".json,application/json";
+  const status=small();
+  status.setAttribute("role","status");
+  const check=btn("Run again in R",async()=>{
+    const file=input.files[0];
+    if(!file || file.size>4*1024*1024) {
+      status.textContent="Choose this session’s downloaded JSON, up to 4 MB.";return;
+    }
+    check.disabled=true;
+    const current=exportRecord(), id=state.review.id, index=state.index;
+    try {
+      // Only the session and chosen index leave this browser. Never execute
+      // a file's contents or send an unrelated file to the server.
+      let record;
+      try {record=JSON.parse(await file.text());} catch {throw Error("Choose a valid JSON evidence file.");}
+      if(JSON.stringify(record)!==JSON.stringify(current))
+        throw Error("This file differs from the current record. No code ran. For a different session use the CLI.");
+      status.textContent="Running the approved calculation again in a fresh R sandbox…";
+      const result=await api("rerun",{id,index});
+      if(!result.matched)throw Error("Unable to confirm these outputs.");
+      status.textContent=result.calculations===2?"Fresh R executions matched both outputs and the change.":"A fresh R execution matched the original output.";
+      input.disabled=true;
+    } catch(e) {status.textContent=e.message;check.disabled=false;}
+  },"secondary");
+  return details("Verify a download in R",
+    p("Choose the JSON downloaded from this session. Your file stays in this browser. Adaptive runs the reviewed calculation again on the server. One check per session."),
+    el("label","","Evidence file",input),div("actions",check),status);
+}
 function evidence() {
-  const {report:r,study}=state;
-  const isExample=study===state.status.example;
+  const {study}=state, clean=!state.review.flags.length;
+  const r=clean?state.original:state.report;
+  const isExample=pinned(study);
   const unit = isExample ? "%" : "";
   const measure=(name,n,suffix=unit)=>div("measure",kicker(name),sub((name==="Change"&&n>0?"+":"")+fmt(n)+(Number.isFinite(n)?suffix:"")));
   const panel=div("box pad", kicker(study.metric), p("Published · "+study.expected+unit+" ± "+study.tolerance+(isExample?" percentage points":"")),
     div("numbers",measure("Original",r.original?.value),
       Number.isFinite(r.delta) ? measure("Patched",r.patched?.value) : null,
       Number.isFinite(r.delta) ? measure("Change",r.delta,isExample?" pp":"") : null),
-    p(r.reason || "Check the execution logs and review the source before interpreting the result."),
-    small("Material threshold · "+study.material+(isExample?" percentage point. The result covers two point-estimate expressions on prepared country averages only. The figure axis discloses an observed denominator. No weather refit or interval calculation was run.":" in the metric’s units.")),
+    p(clean&&!r.verdict?"The original matches the reported value within tolerance. Gemini proposed no edit. Only the original ran.":
+      r.reason || "Check the execution logs and review the source before interpreting the result."),
+    clean ? null : small("Material threshold · "+study.material+(isExample?" percentage point. The result covers two point-estimate expressions on prepared country averages only. The figure axis discloses an observed denominator. No weather refit or interval calculation was run.":" in the metric’s units.")),
     div("actions",btn("Download evidence ↓",download,"primary"),btn("Start over",()=>home())));
   const trail=div("box pad",sub("Execution record"));
   for(const [name,entry] of [["Original",r.original],["Patched",r.patched]]) {
     if(entry) trail.append(runLog(name,entry));
   }
+  const repeatable=clean?!r.verdict:Number.isFinite(r.delta);
+  if(repeatable && !replaying())trail.append(confirmDownload());
   trail.append(details("Integrity fingerprints",
-    isExample && Number.isFinite(r.delta) ? p("To check this download from the project folder, run ",
-      el("code","","node audit/cli.mjs verify --review adaptive-evidence.json"),".") : null,
+    repeatable ? p("To repeat the calculation on a prepared local worker, run ",
+      el("code","","node audit/cli.mjs verify --review adaptive-evidence.json --rerun"),".") : null,
     pre(JSON.stringify(r.hashes ?? {},null,2))),
-    small("SHA-256 hashes identify matching content. They cannot establish correctness."),
+    small("The local check compares hashes and arithmetic only. It cannot prove that code ran or establish scientific correctness."),
     recheck(study,r),sources(study));
-  show(4,div("section",mode(),heading(r.verdict || "Needs human review"),div("layout",panel,trail),
+  show(4,div("section",mode(),heading(clean&&!r.verdict?"Original reproduced":r.verdict || "Needs human review"),div("layout",panel,trail),
     div("box pad",decision())));
 }
 async function init() {

@@ -14,7 +14,7 @@ From the repository root in Bash, run the command below. Transfer only the archi
 
 ```bash
 tar -czf adaptive-audit.tgz audit/{serve,cli,policy,engine,reviewer}.mjs \
-  audit/{worker.py,prepare.sh,replay.json} audit/venter/case.json \
+  audit/{worker.py,prepare.sh,replay.json} audit/venter/{case,context}.json \
   audit/public/{index.html,style.css,app.js} audit/deploy/{adaptive.service,Caddyfile,adaptive-bwrap}
 ```
 

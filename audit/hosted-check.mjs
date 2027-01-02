@@ -7,7 +7,7 @@ import {score} from './bench.mjs';
 import {labels,studies} from './bench-cases.mjs';
 import {apiProtocolHash,hash,makeInput} from './reviewer.mjs';
 import {verifyRecord} from './cli.mjs';
-import {example} from './policy.mjs';
+import {liveExample as example} from './policy.mjs';
 
 const url=new URL(process.env.ADAPTIVE_URL);
 if(url.protocol!=='https:'||!process.argv.includes('--live'))throw Error('Set ADAPTIVE_URL to the HTTPS server and explicitly select --live.');
@@ -28,7 +28,7 @@ const starts=[];
 for(const [i,caseIndex] of cases.entries()){
   // The server uses a rolling window, including the requests after trial five.
   if(i>=4)await wait(Math.max(0,63000-(Date.now()-starts[i-4])));
-  const study=studies[caseIndex], label=labels[caseIndex], now=Date.now();
+  const study=caseIndex?studies[caseIndex]:example, label=labels[caseIndex], now=Date.now();
   starts.push(now);
   const trial={trial:i+1,case:label.id,startedAt:new Date().toISOString()};
   let id;

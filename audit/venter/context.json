@@ -1,0 +1,16 @@
+{
+  "paper": "Venter et al., PNAS. Correction to p. 18986, first full paragraph (https://doi.org/10.1073/pnas.2320514120). “During lockdown dates, ground-level NO₂ concentrations were, on average, 60% (population-weighted mean with 95% CI: 48 to 72%) lower than those we would have expected…”\n\nOriginal Methods, Air Pollution Anomalies (summary). The authors trained country and pollutant models on pre-2020 weather and calendar data. They predicted concentrations for lockdown dates under the weather observed.\n\nSupplementary Figure S2 (summary). The lockdown difference is observed concentration minus the model prediction for the same period.\n\nFigure 3B, axis definition (transcribed). Relative change [(obs. − benchmark)/obs.*100] (%).",
+  "code": "tsAirDiff <- tsAir %>%\n  filter(dateRel > 0) %>%\n  filter(predVar == \"mean\")  %>%\n  group_by(country, param) %>%\n  drop_na() %>%\n  summarise_at(vars(r2:observed), mean) %>%\n  mutate(diff = observed-predic,\n         diffUpr=observed- predUpr, \n         diffLwr=observed-predLwr,\n         diffRel = (observed-predic)/observed*100,\n         diffUprRel = (observed-predUpr)/observed*100,\n         diffLwrRel = (observed-predLwr)/observed*100)\n\ncountSelect <- unique(tsAirDiff$country)\n\nlmResults %>%\n  filter(predVar == 'mean')  %>%\n  filter(country %in% countSelect) %>%\n  group_by(country, param) %>%\n  summarise_at(vars(r2, fstat, pval), mean) %>%\n  pivot_wider(names_from=param, values_from = c(r2,fstat,pval)) %>%\n  write_csv('./DATA/Output/regression_results.csv')\n\n### Make aggregate change plot -----------------------------------------------------\n\nLabP <-  expression(paste(\"Absolute change [obs. - benchmark]\",\" (\", mu, g, \"/\", m^3,\")\", sep=\"\"))\n\nLabP2 <-  expression(paste(\"Relative change [(obs. - benchmark)/obs.*100]\",\" (%)\", sep=\"\"))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ngetChangeStats <- function(){\n  \n  tsAirDiff %>%\n    left_join(countPop, by='country') %>%\n    gather(key, val, diff:diffLwrRel) %>%\n    group_by(param, key) %>%\n    summarise(val = weighted.mean(val, pop18)) %>%\n    pivot_wider(values_from = val, names_from = param)\n}\ngetChangeStats()",
+  "rangesInclusive": [
+    [
+      337,
+      364
+    ],
+    [
+      453,
+      462
+    ]
+  ],
+  "article": "https://doi.org/10.1073/pnas.2006853117",
+  "supplement": "https://pmc.ncbi.nlm.nih.gov/articles/instance/7430997/bin/pnas.2006853117.sapp.pdf"
+}

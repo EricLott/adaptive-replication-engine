@@ -72,7 +72,7 @@
       <label>Absolute tolerance (±)<input name="tolerance" type="number" required min="0" step="any" placeholder="0.05"></label>
       <label>Material change threshold<input name="material" type="number" required min="0" step="any" placeholder="1"></label>
     </div>
-    <p>Use UTF-8 text and one R assignment, such as <code>result &lt;- mean(rain)</code>. The CSV needs a header and up to 64 numeric columns with no missing values. Enter both thresholds in the same units as the metric.</p>
+    <p>Use UTF-8 and up to eight R assignments, one per line. End with <code>result &lt;- mean(rain)</code> or another scalar calculation. Use each intermediate value in a later step. The CSV needs a header and up to 64 numeric columns with no missing values. Enter both thresholds in the same units as the metric.</p>
     <p>Use arithmetic and these R functions only — <code>mean</code>, <code>sum</code>, <code>weighted.mean</code> or <code>abs</code>. No packages or Stata.</p>
     <div class="actions"><button class="primary">Review with Gemini →</button><button class="plain" type="button">Back to example</button></div>
   </form>
