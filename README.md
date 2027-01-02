@@ -1,6 +1,8 @@
 # Adaptive Replication Engine
 
-[Run a live review](https://35.206.109.101/) · [Open the recorded replay](https://ericlott.github.io/adaptive-replication-engine/audit/) · [Check the hosted trials](audit/hosted/README.md) · [Local benchmark](audit/benchmark.json)
+[Run a live review](https://35.206.109.101/) · [Open the recorded replay](https://ericlott.github.io/adaptive-replication-engine/audit/) · [Holdout evaluation (9/10)](audit/holdout/README.md) · [Coverage funnel (N=100)](audit/coverage/summary.md) · [Hosted trials](audit/hosted/README.md)
+
+> **Hackathon Submission (`audit/`):** Built during the Dec 31, 2026 – Jan 10, 2027 event window, the [`audit/`](audit/README.md) system is the active submission: a Node 22 + Gemini API (`gemini-3.1-flash-lite`) web reviewer paired with an offline Bubblewrap + seccomp native R 4.3.3 sandbox, independent `--rerun` verification, a frozen 10-case unseen holdout evaluation, and an `N = 100` empirical coverage funnel. The `0.1.1` desktop/CLI architecture and pre-event research concepts are documented separately under [Pre-event work and attribution](#pre-event-work-and-attribution).
 
 Adaptive compares a published claim with the code that produced it. Gemini proposes an edit. A reviewer can reject it. The engine first checks whether the original calculation reproduces the reported figure. Only then can the reviewer run the changed copy on the same inputs.
 
@@ -10,7 +12,7 @@ The [paired audit](audit/README.md) runs a narrow R calculation with an offline 
 
 The public demo uses the Gemini API and a separate native R worker. Use public, non-sensitive inputs only. The server has a shared quota and is scheduled to retire on January 16, 2027 at 08:00 UTC. The Pages link is a saved replay. The older Python desktop CLI and browser lab below use a different workflow.
 
-One fresh Chrome session completed both executions on the current medium reasoning setting. On the previous high setting, three of five hosted trials completed and two failed at review. Two separate Chrome attempts also failed at that setting. See the [hosted trials and limitations](audit/hosted/README.md) separately from the 21 local Antigravity trials. Repeated checks on one selected excerpt cannot establish performance on new studies.
+One fresh Chrome session completed both executions on the current medium reasoning setting, and a frozen 10-case unseen synthetic holdout suite scored **9/10** strict first-attempt accuracy (`5/5` planted hits, `4/5` clean abstentions, `9/9` R reruns matched, `~$0.0091` total; [holdout report](audit/holdout/README.md)). On a stratified `N = 100` sample of public papers, **34.0%** had runnable code and data and **0.0%** fit the current single-expression R+CSV grammar ([coverage funnel](audit/coverage/summary.md)). See the [hosted trials and limitations](audit/hosted/README.md) separately from the 21 local Antigravity trials.
 
 **0.1.1 is a working prototype for small public studies.** A numerical match establishes a result for one calculation and one set of inputs. Judging the study and the data remains a human task.
 

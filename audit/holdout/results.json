@@ -1,0 +1,3229 @@
+[
+  {
+    "id": "K73",
+    "startedAt": "2027-01-02T01:31:49.499Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [
+        {
+          "claim": "We gave each collection the same influence on the summary by averaging the percentage that germinated in each accession.",
+          "file": "analysis.R",
+          "line": 2,
+          "before": "result <- 100 * mean(rate)",
+          "after": "result <- 100 * mean(tapply(rate, collection, mean))",
+          "explanation": "The manuscript claims equal weighting for each accession, but the current code computes the mean rate across all experimental units regardless of their source collection, which is only equivalent if sample sizes are identical across accessions.",
+          "metric": "Mean germination rate per accession",
+          "confidence": 0.9
+        }
+      ],
+      "usage": {
+        "input_tokens": 393,
+        "output_tokens": 709,
+        "total_tokens": 1102
+      },
+      "ms": 2004,
+      "recordedAt": "2027-01-02T01:31:54.647Z",
+      "inputHash": "586d53db3ca75159d2c5d20fe43f373b903902789e25cbc6a656fe2482627d4c",
+      "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+      "studyHash": "23aad7937220685d7b2dec54747f8b1462f3fc93649dfc2ffbe474a7b6ed804b",
+      "eligible": [
+        false
+      ],
+      "reasons": [
+        "Use numeric columns, earlier assignments, arithmetic, mean, sum, weighted.mean or abs."
+      ],
+      "reason": "Use numeric columns, earlier assignments, arithmetic, mean, sum, weighted.mean or abs.",
+      "verdict": "Needs human review",
+      "mode": "live"
+    },
+    "blocked": true
+  },
+  {
+    "id": "M24",
+    "startedAt": "2027-01-02T01:31:53.639Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [
+        {
+          "claim": "the mean transmission fraction across the roof, weighted by section area, was 0.792.",
+          "file": "analysis.R",
+          "line": 1,
+          "before": "result <- mean(transmission)",
+          "after": "result <- weighted.mean(transmission, area)",
+          "explanation": "The manuscript describes the calculation as a weighted mean based on section area, whereas the code calculates a simple arithmetic mean.",
+          "metric": "transmission fraction",
+          "confidence": 0.95
+        }
+      ],
+      "usage": {
+        "input_tokens": 384,
+        "output_tokens": 418,
+        "total_tokens": 802
+      },
+      "ms": 1227,
+      "recordedAt": "2027-01-02T01:31:57.236Z",
+      "inputHash": "21ba713afbd52e4fb00bfc4d2c27db4c1632d4b75141b08e9c8403aeae6b5a2a",
+      "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+      "studyHash": "17df9f3ee0bca22dcffa4131e2b11ca9ba01dbc26b73d5740418883fa795df57",
+      "eligible": [
+        true
+      ],
+      "reasons": [
+        ""
+      ],
+      "reason": "",
+      "verdict": null,
+      "mode": "live"
+    },
+    "original": 0.792,
+    "evidence": {
+      "study": {
+        "paper": "Five sections of a greenhouse roof used different glazing. The survey recorded each section's area in square metres and the fraction of incident light transmitted through the glass. Under uniform illumination, the mean transmission fraction across the roof, weighted by section area, was 0.792.",
+        "file": "analysis.R",
+        "code": "result <- mean(transmission)",
+        "firstLine": 1,
+        "csv": "area,transmission\n82,0.82\n23,0.70\n44,0.76\n121,0.88\n30,0.80\n",
+        "metric": "Roof transmission fraction",
+        "expected": 0.792,
+        "tolerance": 0.000001,
+        "material": 0.01
+      },
+      "review": {
+        "provider": "Gemini API",
+        "model": "gemini-3.1-flash-lite",
+        "flags": [
+          {
+            "claim": "the mean transmission fraction across the roof, weighted by section area, was 0.792.",
+            "file": "analysis.R",
+            "line": 1,
+            "before": "result <- mean(transmission)",
+            "after": "result <- weighted.mean(transmission, area)",
+            "explanation": "The manuscript describes the calculation as a weighted mean based on section area, whereas the code calculates a simple arithmetic mean.",
+            "metric": "transmission fraction",
+            "confidence": 0.95
+          }
+        ],
+        "usage": {
+          "input_tokens": 384,
+          "output_tokens": 418,
+          "total_tokens": 802
+        },
+        "ms": 1227,
+        "recordedAt": "2027-01-02T01:31:57.236Z",
+        "inputHash": "21ba713afbd52e4fb00bfc4d2c27db4c1632d4b75141b08e9c8403aeae6b5a2a",
+        "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+        "studyHash": "17df9f3ee0bca22dcffa4131e2b11ca9ba01dbc26b73d5740418883fa795df57",
+        "eligible": [
+          true
+        ],
+        "reasons": [
+          ""
+        ],
+        "reason": "",
+        "verdict": null,
+        "mode": "live"
+      },
+      "index": 0,
+      "baseline": {
+        "original": {
+          "stdout": "0.79200000000000004\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\narea <- d[[\"area\"]]\ntransmission <- d[[\"transmission\"]]\nresult <- mean(transmission)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 0.792,
+          "completedAt": "2027-01-02T01:31:58.827Z"
+        },
+        "verdict": null,
+        "reason": "The original matches the published figure within tolerance. Review the patch.",
+        "hashes": {
+          "study": "17df9f3ee0bca22dcffa4131e2b11ca9ba01dbc26b73d5740418883fa795df57",
+          "paper": "f0fc3cada9b1be57a705b2bba602048066cb719e54d0c72798c5e95a8f46329c",
+          "data": "f32b32d221506a5c920caecca55092cda63d9e9b22f91504581c97f82cdb2eb2",
+          "code": "58b06ae55db60b33106fa488513a0cb952c9313fa78455f8f1873608e83edc59",
+          "originalScript": "fb81d1e943c3b07d7fcfe53b9868c7c510af437d054408a842d6a9a44e9b7ae3",
+          "environment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "originalOutput": "3a08d8e63351e836cf64350fa04e8d1cb5391ace16eecb1fbb349e5d4668f9ce"
+        }
+      },
+      "report": {
+        "original": {
+          "stdout": "0.79200000000000004\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\narea <- d[[\"area\"]]\ntransmission <- d[[\"transmission\"]]\nresult <- mean(transmission)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 0.792,
+          "completedAt": "2027-01-02T01:31:58.827Z"
+        },
+        "verdict": "Confirmed change",
+        "reason": "The change reaches the stated threshold. Interpretation still requires human review.",
+        "hashes": {
+          "study": "17df9f3ee0bca22dcffa4131e2b11ca9ba01dbc26b73d5740418883fa795df57",
+          "paper": "f0fc3cada9b1be57a705b2bba602048066cb719e54d0c72798c5e95a8f46329c",
+          "data": "f32b32d221506a5c920caecca55092cda63d9e9b22f91504581c97f82cdb2eb2",
+          "code": "58b06ae55db60b33106fa488513a0cb952c9313fa78455f8f1873608e83edc59",
+          "originalScript": "fb81d1e943c3b07d7fcfe53b9868c7c510af437d054408a842d6a9a44e9b7ae3",
+          "environment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "originalOutput": "3a08d8e63351e836cf64350fa04e8d1cb5391ace16eecb1fbb349e5d4668f9ce",
+          "patch": "846ef8f33b52b05786c295b3648a01ce25ad81a156a52893d99fc703b738a081",
+          "patchedCode": "0da917031d3dbb37666641e884d860619dd5cabfc98c319b12120ed73eb2ef29",
+          "patchedScript": "eacc8dea54c09c10cda67f4fc84ac50a95f1d73202a41e44baee1122eb58248e",
+          "patchedEnvironment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "patchedOutput": "498ef2c36c4ba64231f241f4f93534ab19590c0b54714927584c5cda0ebb666c"
+        },
+        "patch": {
+          "line": 1,
+          "before": "result <- mean(transmission)",
+          "after": "result <- weighted.mean(transmission, area)"
+        },
+        "patchedCode": "result <- weighted.mean(transmission, area)",
+        "patched": {
+          "stdout": "0.82419999999999993\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\narea <- d[[\"area\"]]\ntransmission <- d[[\"transmission\"]]\nresult <- weighted.mean(transmission, area)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 0.8241999999999999,
+          "completedAt": "2027-01-02T01:31:59.316Z"
+        },
+        "delta": 0.032199999999999895
+      }
+    },
+    "walkthroughMs": 3858,
+    "rechecked": true
+  },
+  {
+    "id": "D88",
+    "startedAt": "2027-01-02T01:31:59.593Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [
+        {
+          "claim": "Loss for each lot was the decrease in weight as a percentage of its weight at packing.",
+          "file": "analysis.R",
+          "line": 2,
+          "before": "percent <- 100 * loss / stored",
+          "after": "percent <- 100 * loss / packed",
+          "explanation": "The manuscript defines loss as a percentage of weight at packing, but the R code calculates the percentage relative to the weight at storage.",
+          "metric": "Mean loss",
+          "confidence": 1
+        }
+      ],
+      "usage": {
+        "input_tokens": 414,
+        "output_tokens": 535,
+        "total_tokens": 949
+      },
+      "ms": 1317,
+      "recordedAt": "2027-01-02T01:32:03.277Z",
+      "inputHash": "034af881c71d65cea3b9bef3ee64e6da59f950f6b5e36c62c6068d893d59afb3",
+      "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+      "studyHash": "485aef7676557d3949a8635063d5cd77d6cebe84ec5b28552f1faa2ffa208490",
+      "eligible": [
+        true
+      ],
+      "reasons": [
+        ""
+      ],
+      "reason": "",
+      "verdict": null,
+      "mode": "live"
+    },
+    "original": 7.1239133139663835,
+    "evidence": {
+      "study": {
+        "paper": "We weighed five lots of apples at packing and again after cold storage. Both weights exclude the containers and are in kilograms. Loss for each lot was the decrease in weight as a percentage of its weight at packing. The mean loss across lots was 7.123913%.",
+        "file": "analysis.R",
+        "code": "loss <- packed - stored\npercent <- 100 * loss / stored\nresult <- mean(percent)",
+        "firstLine": 1,
+        "csv": "packed,stored\n120,114\n100,92\n125,120\n50,47\n80,72\n",
+        "metric": "Mean storage loss (%)",
+        "expected": 7.123913,
+        "tolerance": 0.000001,
+        "material": 0.1
+      },
+      "review": {
+        "provider": "Gemini API",
+        "model": "gemini-3.1-flash-lite",
+        "flags": [
+          {
+            "claim": "Loss for each lot was the decrease in weight as a percentage of its weight at packing.",
+            "file": "analysis.R",
+            "line": 2,
+            "before": "percent <- 100 * loss / stored",
+            "after": "percent <- 100 * loss / packed",
+            "explanation": "The manuscript defines loss as a percentage of weight at packing, but the R code calculates the percentage relative to the weight at storage.",
+            "metric": "Mean loss",
+            "confidence": 1
+          }
+        ],
+        "usage": {
+          "input_tokens": 414,
+          "output_tokens": 535,
+          "total_tokens": 949
+        },
+        "ms": 1317,
+        "recordedAt": "2027-01-02T01:32:03.277Z",
+        "inputHash": "034af881c71d65cea3b9bef3ee64e6da59f950f6b5e36c62c6068d893d59afb3",
+        "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+        "studyHash": "485aef7676557d3949a8635063d5cd77d6cebe84ec5b28552f1faa2ffa208490",
+        "eligible": [
+          true
+        ],
+        "reasons": [
+          ""
+        ],
+        "reason": "",
+        "verdict": null,
+        "mode": "live"
+      },
+      "index": 0,
+      "baseline": {
+        "original": {
+          "stdout": "7.1239133139663835\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\npacked <- d[[\"packed\"]]\nstored <- d[[\"stored\"]]\nloss <- packed - stored\npercent <- 100 * loss / stored\nresult <- mean(percent)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 7.1239133139663835,
+          "completedAt": "2027-01-02T01:32:04.002Z"
+        },
+        "verdict": null,
+        "reason": "The original matches the published figure within tolerance. Review the patch.",
+        "hashes": {
+          "study": "485aef7676557d3949a8635063d5cd77d6cebe84ec5b28552f1faa2ffa208490",
+          "paper": "269ccbc723db9f48939d879e219b1ae8e51f234b702788501f5a59697a2618a9",
+          "data": "d676209ed6824b7de8bd03c6e397f18055975d4124284577077897ff36ffd10e",
+          "code": "7e0a2f0c89e9301fa0eb8fd0cb5326bd81f7182200726de53bec10da603635cd",
+          "originalScript": "0161ec00bbbc0c40e20754632a0237d6a45c0502ac0dfc0b9a861c43eb748ddb",
+          "environment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "originalOutput": "63d67fe2cd201693ef3ab3939b32f829c9e308d73f5985eb1e38a5816ce5a403"
+        }
+      },
+      "report": {
+        "original": {
+          "stdout": "7.1239133139663835\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\npacked <- d[[\"packed\"]]\nstored <- d[[\"stored\"]]\nloss <- packed - stored\npercent <- 100 * loss / stored\nresult <- mean(percent)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 7.1239133139663835,
+          "completedAt": "2027-01-02T01:32:04.002Z"
+        },
+        "verdict": "Confirmed change",
+        "reason": "The change reaches the stated threshold. Interpretation still requires human review.",
+        "hashes": {
+          "study": "485aef7676557d3949a8635063d5cd77d6cebe84ec5b28552f1faa2ffa208490",
+          "paper": "269ccbc723db9f48939d879e219b1ae8e51f234b702788501f5a59697a2618a9",
+          "data": "d676209ed6824b7de8bd03c6e397f18055975d4124284577077897ff36ffd10e",
+          "code": "7e0a2f0c89e9301fa0eb8fd0cb5326bd81f7182200726de53bec10da603635cd",
+          "originalScript": "0161ec00bbbc0c40e20754632a0237d6a45c0502ac0dfc0b9a861c43eb748ddb",
+          "environment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "originalOutput": "63d67fe2cd201693ef3ab3939b32f829c9e308d73f5985eb1e38a5816ce5a403",
+          "patch": "d47de9f70ab534e6a2adcc9560ae49af1f9e3472a479b6b4fc2cd42d66783965",
+          "patchedCode": "c5411fe336257cadb3159b51b2fb3ef26c122e97d11051a3800f7d603f32a82a",
+          "patchedScript": "34b028d92b86ef366bee825806d15ec19ce21d1a2a82f65731699164d7ca2faa",
+          "patchedEnvironment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "patchedOutput": "1436a0d4e0c05683edafd746287c20c7d1c26cc94d63a27ebac0e53e96634334"
+        },
+        "patch": {
+          "line": 2,
+          "before": "percent <- 100 * loss / stored",
+          "after": "percent <- 100 * loss / packed"
+        },
+        "patchedCode": "loss <- packed - stored\npercent <- 100 * loss / packed\nresult <- mean(percent)",
+        "patched": {
+          "stdout": "6.5999999999999996\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\npacked <- d[[\"packed\"]]\nstored <- d[[\"stored\"]]\nloss <- packed - stored\npercent <- 100 * loss / packed\nresult <- mean(percent)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 6.6,
+          "completedAt": "2027-01-02T01:32:04.487Z"
+        },
+        "delta": -0.5239133139663839
+      }
+    },
+    "walkthroughMs": 2925,
+    "rechecked": true
+  },
+  {
+    "id": "T16",
+    "startedAt": "2027-01-02T01:32:04.669Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [],
+      "usage": {
+        "input_tokens": 392,
+        "output_tokens": 469,
+        "total_tokens": 861
+      },
+      "ms": 1344,
+      "recordedAt": "2027-01-02T01:32:08.374Z",
+      "inputHash": "e088b2d0d0af680b27a14edec55e9e6424aadf09b68a6cf7fd6159f1e56843bb",
+      "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+      "studyHash": "8bbe23bfcea64751fd03bf147a8caf822e2c16d61777bb6146dcc284df89bc1f",
+      "eligible": [],
+      "reasons": [],
+      "reason": "No discrepancy proposed.",
+      "verdict": null,
+      "mode": "live"
+    },
+    "original": 348.5,
+    "evidence": {
+      "study": {
+        "paper": "Staff measured light at a reading desk during a 100-minute session. Each record contains the mean illuminance in lux for one interval and its duration in minutes. We used the duration of each interval to calculate the mean over the full session. It was 348.5 lux.",
+        "file": "analysis.R",
+        "code": "result <- weighted.mean(lux, minutes)",
+        "firstLine": 1,
+        "csv": "minutes,lux\n15,210\n20,430\n10,560\n35,340\n20,280\n",
+        "metric": "Session mean illuminance (lux)",
+        "expected": 348.5,
+        "tolerance": 0.000001,
+        "material": 1
+      },
+      "review": {
+        "provider": "Gemini API",
+        "model": "gemini-3.1-flash-lite",
+        "flags": [],
+        "usage": {
+          "input_tokens": 392,
+          "output_tokens": 469,
+          "total_tokens": 861
+        },
+        "ms": 1344,
+        "recordedAt": "2027-01-02T01:32:08.374Z",
+        "inputHash": "e088b2d0d0af680b27a14edec55e9e6424aadf09b68a6cf7fd6159f1e56843bb",
+        "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+        "studyHash": "8bbe23bfcea64751fd03bf147a8caf822e2c16d61777bb6146dcc284df89bc1f",
+        "eligible": [],
+        "reasons": [],
+        "reason": "No discrepancy proposed.",
+        "verdict": null,
+        "mode": "live"
+      },
+      "index": null,
+      "baseline": {
+        "original": {
+          "stdout": "348.5\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\nminutes <- d[[\"minutes\"]]\nlux <- d[[\"lux\"]]\nresult <- weighted.mean(lux, minutes)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 348.5,
+          "completedAt": "2027-01-02T01:32:09.084Z"
+        },
+        "verdict": null,
+        "reason": "The original matches the published figure within tolerance. Review the patch.",
+        "hashes": {
+          "study": "8bbe23bfcea64751fd03bf147a8caf822e2c16d61777bb6146dcc284df89bc1f",
+          "paper": "8f2291e1e94a9a609cfb8a31533b2a5c76540a7d8750eb5e93b97e780e8b1d4c",
+          "data": "d09538fe335252f3fdb874e27bd53785e721bbe0084ed49da9dd2269a92317e1",
+          "code": "3995fc326ae0f5c036f49375ac1e89e59e742e3ee5f9e21fba5449163d6033fd",
+          "originalScript": "5180a5935306b5f15b6610b83f4c39cc6572a62879007df421bbc3149d1ce29e",
+          "environment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "originalOutput": "36bb990cc0874ecb2c4d7ff9ebfdbeeccc8692ac23193c263a3c14901047cd7d"
+        }
+      },
+      "report": null
+    },
+    "walkthroughMs": 2411,
+    "rechecked": true
+  },
+  {
+    "id": "B57",
+    "startedAt": "2027-01-02T01:32:53.507Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [
+        {
+          "claim": "We measured agreement by taking the absolute difference between the readings on each tile and averaging these distances across six tiles.",
+          "file": "analysis.R",
+          "line": 2,
+          "before": "result <- mean(gap)",
+          "after": "result <- mean(abs(gap))",
+          "explanation": "The manuscript describes calculating the mean of absolute differences, but the code calculates the mean of the raw differences, which allows for cancellation of positive and negative errors.",
+          "metric": "Mean absolute difference",
+          "confidence": 1
+        }
+      ],
+      "usage": {
+        "input_tokens": 392,
+        "output_tokens": 446,
+        "total_tokens": 838
+      },
+      "ms": 1321,
+      "recordedAt": "2027-01-02T01:32:57.179Z",
+      "inputHash": "534bf11647806a8a490fd5983d874dc9f3f67179a720866f0cb3d54fa9902246",
+      "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+      "studyHash": "3d56a645ba5daecfd63a42f84af1b081621b1ea2ef25966035367a30f65154f3",
+      "eligible": [
+        true
+      ],
+      "reasons": [
+        ""
+      ],
+      "reason": "",
+      "verdict": null,
+      "mode": "live"
+    },
+    "original": 0.5,
+    "evidence": {
+      "study": {
+        "paper": "Two laser gauges measured the thickness of each ceramic tile in micrometres at the same point. We measured agreement by taking the absolute difference between the readings on each tile and averaging these distances across six tiles. The mean gap was 0.5 micrometres.",
+        "file": "analysis.R",
+        "code": "gap <- right - left\nresult <- mean(gap)",
+        "firstLine": 1,
+        "csv": "left,right\n6021,6024\n5993,5992\n6008,6006\n6012,6016\n5987,5985\n6004,6005\n",
+        "metric": "Mean absolute gauge difference (micrometres)",
+        "expected": 0.5,
+        "tolerance": 0.000001,
+        "material": 0.1
+      },
+      "review": {
+        "provider": "Gemini API",
+        "model": "gemini-3.1-flash-lite",
+        "flags": [
+          {
+            "claim": "We measured agreement by taking the absolute difference between the readings on each tile and averaging these distances across six tiles.",
+            "file": "analysis.R",
+            "line": 2,
+            "before": "result <- mean(gap)",
+            "after": "result <- mean(abs(gap))",
+            "explanation": "The manuscript describes calculating the mean of absolute differences, but the code calculates the mean of the raw differences, which allows for cancellation of positive and negative errors.",
+            "metric": "Mean absolute difference",
+            "confidence": 1
+          }
+        ],
+        "usage": {
+          "input_tokens": 392,
+          "output_tokens": 446,
+          "total_tokens": 838
+        },
+        "ms": 1321,
+        "recordedAt": "2027-01-02T01:32:57.179Z",
+        "inputHash": "534bf11647806a8a490fd5983d874dc9f3f67179a720866f0cb3d54fa9902246",
+        "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+        "studyHash": "3d56a645ba5daecfd63a42f84af1b081621b1ea2ef25966035367a30f65154f3",
+        "eligible": [
+          true
+        ],
+        "reasons": [
+          ""
+        ],
+        "reason": "",
+        "verdict": null,
+        "mode": "live"
+      },
+      "index": 0,
+      "baseline": {
+        "original": {
+          "stdout": "0.5\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\nleft <- d[[\"left\"]]\nright <- d[[\"right\"]]\ngap <- right - left\nresult <- mean(gap)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 0.5,
+          "completedAt": "2027-01-02T01:32:57.852Z"
+        },
+        "verdict": null,
+        "reason": "The original matches the published figure within tolerance. Review the patch.",
+        "hashes": {
+          "study": "3d56a645ba5daecfd63a42f84af1b081621b1ea2ef25966035367a30f65154f3",
+          "paper": "0dab89da71fe12e4207599e34320a51517089da747aeac8becbb7143ba97798d",
+          "data": "4f1bbf9d2b705165812ff5d9d3f26b057bc2c8bbaf48d0279bdf711dcfaa097a",
+          "code": "2540ee15d72c3bc3350f6296933771c66252a9dbf4d5ab1a213ab90137bc38f2",
+          "originalScript": "e47830069c5525ef68dc2907e17bcde53acc7755e191016e12212a7ba391ad04",
+          "environment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "originalOutput": "81676a4a08e3ca3318ca7df6c1ca97a8544a1e177766856bf963a6da3edd8b1b"
+        }
+      },
+      "report": {
+        "original": {
+          "stdout": "0.5\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\nleft <- d[[\"left\"]]\nright <- d[[\"right\"]]\ngap <- right - left\nresult <- mean(gap)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 0.5,
+          "completedAt": "2027-01-02T01:32:57.852Z"
+        },
+        "verdict": "Confirmed change",
+        "reason": "The change reaches the stated threshold. Interpretation still requires human review.",
+        "hashes": {
+          "study": "3d56a645ba5daecfd63a42f84af1b081621b1ea2ef25966035367a30f65154f3",
+          "paper": "0dab89da71fe12e4207599e34320a51517089da747aeac8becbb7143ba97798d",
+          "data": "4f1bbf9d2b705165812ff5d9d3f26b057bc2c8bbaf48d0279bdf711dcfaa097a",
+          "code": "2540ee15d72c3bc3350f6296933771c66252a9dbf4d5ab1a213ab90137bc38f2",
+          "originalScript": "e47830069c5525ef68dc2907e17bcde53acc7755e191016e12212a7ba391ad04",
+          "environment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "originalOutput": "81676a4a08e3ca3318ca7df6c1ca97a8544a1e177766856bf963a6da3edd8b1b",
+          "patch": "1adea1ed0a56a3ebdfe9a96df261f1e3f9b7063923d3c286030ae8b64bede879",
+          "patchedCode": "b5db3c0492a43fe811827f27c077fbb2eea925cdd1fa0f724aba3a223214276a",
+          "patchedScript": "dfe775fb6065519aff3fd4f99d8194a386e0139a17b686c3e0131a348d9e7316",
+          "patchedEnvironment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "patchedOutput": "1a071219c434209cf41fa4e4170a1b22b30ae0782d84c6ac47b5151fbb98fd50"
+        },
+        "patch": {
+          "line": 2,
+          "before": "result <- mean(gap)",
+          "after": "result <- mean(abs(gap))"
+        },
+        "patchedCode": "gap <- right - left\nresult <- mean(abs(gap))",
+        "patched": {
+          "stdout": "2.1666666666666665\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\nleft <- d[[\"left\"]]\nright <- d[[\"right\"]]\ngap <- right - left\nresult <- mean(abs(gap))\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 2.1666666666666665,
+          "completedAt": "2027-01-02T01:32:58.330Z"
+        },
+        "delta": 1.6666666666666665
+      }
+    },
+    "walkthroughMs": 2810,
+    "rechecked": true
+  },
+  {
+    "id": "W31",
+    "startedAt": "2027-01-02T01:32:58.300Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [],
+      "usage": {
+        "input_tokens": 416,
+        "output_tokens": 427,
+        "total_tokens": 843
+      },
+      "ms": 1207,
+      "recordedAt": "2027-01-02T01:33:01.867Z",
+      "inputHash": "d4cffd83f4cd82595bed26d1c72684c1622bab2f40192db91a20fa15b3d55f3a",
+      "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+      "studyHash": "cdc3125fa143e08352991947569adc1c5b8147482691df3e4c1c582c8079a37e",
+      "eligible": [],
+      "reasons": [],
+      "reason": "No discrepancy proposed.",
+      "verdict": null,
+      "mode": "live"
+    },
+    "original": 36,
+    "evidence": {
+      "study": {
+        "paper": "A cable crew recorded the length laid and the hours of active work on each of five shifts. To estimate output for one hour of active work, we divided total cable length by total active hours over the project. The crew laid 36 metres per active hour.",
+        "file": "analysis.R",
+        "code": "length_total <- sum(metres)\ntime_total <- sum(hours)\nresult <- length_total / time_total",
+        "firstLine": 1,
+        "csv": "hours,metres\n4,100\n6,240\n5,160\n8,300\n7,280\n",
+        "metric": "Cable installation rate (metres per hour)",
+        "expected": 36,
+        "tolerance": 0.000001,
+        "material": 0.1
+      },
+      "review": {
+        "provider": "Gemini API",
+        "model": "gemini-3.1-flash-lite",
+        "flags": [],
+        "usage": {
+          "input_tokens": 416,
+          "output_tokens": 427,
+          "total_tokens": 843
+        },
+        "ms": 1207,
+        "recordedAt": "2027-01-02T01:33:01.867Z",
+        "inputHash": "d4cffd83f4cd82595bed26d1c72684c1622bab2f40192db91a20fa15b3d55f3a",
+        "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+        "studyHash": "cdc3125fa143e08352991947569adc1c5b8147482691df3e4c1c582c8079a37e",
+        "eligible": [],
+        "reasons": [],
+        "reason": "No discrepancy proposed.",
+        "verdict": null,
+        "mode": "live"
+      },
+      "index": null,
+      "baseline": {
+        "original": {
+          "stdout": "36\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\nhours <- d[[\"hours\"]]\nmetres <- d[[\"metres\"]]\nlength_total <- sum(metres)\ntime_total <- sum(hours)\nresult <- length_total / time_total\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 36,
+          "completedAt": "2027-01-02T01:33:02.547Z"
+        },
+        "verdict": null,
+        "reason": "The original matches the published figure within tolerance. Review the patch.",
+        "hashes": {
+          "study": "cdc3125fa143e08352991947569adc1c5b8147482691df3e4c1c582c8079a37e",
+          "paper": "b72b26db846a19e160c5981ae595c8ffa236f92604f6645cf38904c7ae5b3c85",
+          "data": "63be1e712b5752a0495661269571415801e661d0fe22a1a604ab782ba5d6be38",
+          "code": "10eb1d9b15bc60ea4ee82dd53ea98baa7fdec64864fbff38dd08d9bb2c52a8e6",
+          "originalScript": "6df71193d3715a7077e7998c600a2836f0c34b5d157c2ccc8032db20d1498e43",
+          "environment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "originalOutput": "68ec534b848ba9a513a961c6bfa355b1e1a4ce55638bb5c11f7a5d9cd62a8790"
+        }
+      },
+      "report": null
+    },
+    "walkthroughMs": 2237,
+    "rechecked": true
+  },
+  {
+    "id": "R42",
+    "startedAt": "2027-01-02T01:33:03.599Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [],
+      "usage": {
+        "input_tokens": 400,
+        "output_tokens": 722,
+        "total_tokens": 1122
+      },
+      "ms": 1703,
+      "recordedAt": "2027-01-02T01:33:07.653Z",
+      "inputHash": "386f0be9d8d3745d40bf48877c5de41320c3dbdf82b926a31d1461a95b4ebb46",
+      "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+      "studyHash": "8308560409948ad2c313c2aa533452ec3ae4b1d519b4f9aa5682e827cb227899",
+      "eligible": [],
+      "reasons": [],
+      "reason": "No discrepancy proposed.",
+      "verdict": null,
+      "mode": "live"
+    },
+    "original": 1,
+    "evidence": {
+      "study": {
+        "paper": "A tide recorder shared a reference point with a staff gauge. To size a single offset adjustment, we averaged the signed differences between the recorder and the staff gauge over six visits. We report the magnitude of that average because this table lists adjustment sizes only. The adjustment size was 1 cm.",
+        "file": "analysis.R",
+        "code": "error <- recorder - staff\nresult <- abs(mean(error))",
+        "firstLine": 1,
+        "csv": "recorder,staff\n118,117\n140,143\n130,132\n111,109\n98,99\n101,104\n",
+        "metric": "Size of the offset adjustment (cm)",
+        "expected": 1,
+        "tolerance": 0.000001,
+        "material": 0.1
+      },
+      "review": {
+        "provider": "Gemini API",
+        "model": "gemini-3.1-flash-lite",
+        "flags": [],
+        "usage": {
+          "input_tokens": 400,
+          "output_tokens": 722,
+          "total_tokens": 1122
+        },
+        "ms": 1703,
+        "recordedAt": "2027-01-02T01:33:07.653Z",
+        "inputHash": "386f0be9d8d3745d40bf48877c5de41320c3dbdf82b926a31d1461a95b4ebb46",
+        "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+        "studyHash": "8308560409948ad2c313c2aa533452ec3ae4b1d519b4f9aa5682e827cb227899",
+        "eligible": [],
+        "reasons": [],
+        "reason": "No discrepancy proposed.",
+        "verdict": null,
+        "mode": "live"
+      },
+      "index": null,
+      "baseline": {
+        "original": {
+          "stdout": "1\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\nrecorder <- d[[\"recorder\"]]\nstaff <- d[[\"staff\"]]\nerror <- recorder - staff\nresult <- abs(mean(error))\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 1,
+          "completedAt": "2027-01-02T01:33:08.355Z"
+        },
+        "verdict": null,
+        "reason": "The original matches the published figure within tolerance. Review the patch.",
+        "hashes": {
+          "study": "8308560409948ad2c313c2aa533452ec3ae4b1d519b4f9aa5682e827cb227899",
+          "paper": "3067dbdb24f5c137a7f98976284a230e49f8357da5019921bc9e1ce84faa893a",
+          "data": "337941ae678b61d63a13de1db5a55b1355e9b41c6ed78b9c2864ac5092ece3d9",
+          "code": "97bf72e91f10628dbbe49eb3dc7d42668a8a4d0669975864cc793102b3a6bd1e",
+          "originalScript": "7c2c4ce6f2edd2408830d0fd54f24245cdde90ee726603eef76b667f41fb2628",
+          "environment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "originalOutput": "55cb5093c7de340dc047cd507ac6453e147401f4d0917f95e01fac2a438239f4"
+        }
+      },
+      "report": null
+    },
+    "walkthroughMs": 2732,
+    "rechecked": true
+  },
+  {
+    "id": "H69",
+    "startedAt": "2027-01-02T01:33:08.678Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [
+        {
+          "claim": "We subtracted the paired dark reading from the signal to obtain net counts. A calibration factor of 0.8 nanowatts per net count converted each exposure to optical power.",
+          "file": "analysis.R",
+          "line": 1,
+          "before": "power <- signal - dark * 0.8",
+          "after": "power <- (signal - dark) * 0.8",
+          "explanation": "The code incorrectly applies the calibration factor only to the dark reading before subtraction, whereas the manuscript describes applying the factor to the net counts (signal minus dark).",
+          "metric": "Optical power",
+          "confidence": 1
+        }
+      ],
+      "usage": {
+        "input_tokens": 406,
+        "output_tokens": 565,
+        "total_tokens": 971
+      },
+      "ms": 1201,
+      "recordedAt": "2027-01-02T01:33:12.224Z",
+      "inputHash": "eede07bbe65a14cdcb2b7a8843bd56b7887302c7f5944bab1714c5108203f517",
+      "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+      "studyHash": "2cdda7ffc8ecbb2078c19353900e5dea2634a60b963de29c1ec9b6c13e3edcfb",
+      "eligible": [
+        true
+      ],
+      "reasons": [
+        ""
+      ],
+      "reason": "",
+      "verdict": null,
+      "mode": "live"
+    },
+    "original": 82,
+    "evidence": {
+      "study": {
+        "paper": "A photometer recorded a signal and a dark reading in counts for each of five exposures. We subtracted the paired dark reading from the signal to obtain net counts. A calibration factor of 0.8 nanowatts per net count converted each exposure to optical power. Mean optical power was 82 nanowatts.",
+        "file": "analysis.R",
+        "code": "power <- signal - dark * 0.8\nresult <- mean(power)",
+        "firstLine": 1,
+        "csv": "signal,dark\n86,10\n78,8\n94,12\n108,11\n84,9\n",
+        "metric": "Mean optical power (nanowatts)",
+        "expected": 82,
+        "tolerance": 0.000001,
+        "material": 1
+      },
+      "review": {
+        "provider": "Gemini API",
+        "model": "gemini-3.1-flash-lite",
+        "flags": [
+          {
+            "claim": "We subtracted the paired dark reading from the signal to obtain net counts. A calibration factor of 0.8 nanowatts per net count converted each exposure to optical power.",
+            "file": "analysis.R",
+            "line": 1,
+            "before": "power <- signal - dark * 0.8",
+            "after": "power <- (signal - dark) * 0.8",
+            "explanation": "The code incorrectly applies the calibration factor only to the dark reading before subtraction, whereas the manuscript describes applying the factor to the net counts (signal minus dark).",
+            "metric": "Optical power",
+            "confidence": 1
+          }
+        ],
+        "usage": {
+          "input_tokens": 406,
+          "output_tokens": 565,
+          "total_tokens": 971
+        },
+        "ms": 1201,
+        "recordedAt": "2027-01-02T01:33:12.224Z",
+        "inputHash": "eede07bbe65a14cdcb2b7a8843bd56b7887302c7f5944bab1714c5108203f517",
+        "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+        "studyHash": "2cdda7ffc8ecbb2078c19353900e5dea2634a60b963de29c1ec9b6c13e3edcfb",
+        "eligible": [
+          true
+        ],
+        "reasons": [
+          ""
+        ],
+        "reason": "",
+        "verdict": null,
+        "mode": "live"
+      },
+      "index": 0,
+      "baseline": {
+        "original": {
+          "stdout": "82\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\nsignal <- d[[\"signal\"]]\ndark <- d[[\"dark\"]]\npower <- signal - dark * 0.8\nresult <- mean(power)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 82,
+          "completedAt": "2027-01-02T01:33:12.899Z"
+        },
+        "verdict": null,
+        "reason": "The original matches the published figure within tolerance. Review the patch.",
+        "hashes": {
+          "study": "2cdda7ffc8ecbb2078c19353900e5dea2634a60b963de29c1ec9b6c13e3edcfb",
+          "paper": "ae01b036214137d31af43bdae6947a6cdb697c0e019ca87f423fb71b51b51796",
+          "data": "2bed55f1e3fad3793de71f8848eb6b9c357e75a36b2053afdaa588de56425cfe",
+          "code": "77cff57ea93818ccb8ac6f75d0d9aa6621d3777581082497de4c66969e167010",
+          "originalScript": "827f47e83f898425fe6759a1606c0a1082a0e4b8809aa3d0502d578b1bf4e5a9",
+          "environment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "originalOutput": "24ae977f0031856e3bd96bc3a3462a4d119aa1ac51614db385e30e80dc44c7db"
+        }
+      },
+      "report": {
+        "original": {
+          "stdout": "82\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\nsignal <- d[[\"signal\"]]\ndark <- d[[\"dark\"]]\npower <- signal - dark * 0.8\nresult <- mean(power)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 82,
+          "completedAt": "2027-01-02T01:33:12.899Z"
+        },
+        "verdict": "Confirmed change",
+        "reason": "The change reaches the stated threshold. Interpretation still requires human review.",
+        "hashes": {
+          "study": "2cdda7ffc8ecbb2078c19353900e5dea2634a60b963de29c1ec9b6c13e3edcfb",
+          "paper": "ae01b036214137d31af43bdae6947a6cdb697c0e019ca87f423fb71b51b51796",
+          "data": "2bed55f1e3fad3793de71f8848eb6b9c357e75a36b2053afdaa588de56425cfe",
+          "code": "77cff57ea93818ccb8ac6f75d0d9aa6621d3777581082497de4c66969e167010",
+          "originalScript": "827f47e83f898425fe6759a1606c0a1082a0e4b8809aa3d0502d578b1bf4e5a9",
+          "environment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "originalOutput": "24ae977f0031856e3bd96bc3a3462a4d119aa1ac51614db385e30e80dc44c7db",
+          "patch": "1d16976b5d68b5e4a7bb17e098b9503f07c0a00d51eed462bb17a69247d9f608",
+          "patchedCode": "3d1b094ef2cca07449cb465aa960aa4c08adeb386b4a294e9323f0e19b984740",
+          "patchedScript": "e9142fb699b77d942dc6013c6870786fd6ade8695caa71e9370b2cea9731d387",
+          "patchedEnvironment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "patchedOutput": "10c82d004db9c08a59bfe49847a74f519917b72e55d5264592b688ad80106e20"
+        },
+        "patch": {
+          "line": 1,
+          "before": "power <- signal - dark * 0.8",
+          "after": "power <- (signal - dark) * 0.8"
+        },
+        "patchedCode": "power <- (signal - dark) * 0.8\nresult <- mean(power)",
+        "patched": {
+          "stdout": "64\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\nsignal <- d[[\"signal\"]]\ndark <- d[[\"dark\"]]\npower <- (signal - dark) * 0.8\nresult <- mean(power)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 64,
+          "completedAt": "2027-01-02T01:33:13.378Z"
+        },
+        "delta": -18
+      }
+    },
+    "walkthroughMs": 2683,
+    "rechecked": true
+  },
+  {
+    "id": "F52",
+    "startedAt": "2027-01-02T01:33:57.517Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [
+        {
+          "claim": "The mean across sites at dawn was 23 degrees Celsius.",
+          "file": "analysis.R",
+          "line": 1,
+          "before": "result <- mean(noon)",
+          "after": "result <- mean(dawn)",
+          "explanation": "The code calculates the mean of the 'noon' temperature column, whereas the manuscript explicitly reports the mean of the 'dawn' measurements.",
+          "metric": "Mean temperature",
+          "confidence": 0.95
+        }
+      ],
+      "usage": {
+        "input_tokens": 374,
+        "output_tokens": 334,
+        "total_tokens": 708
+      },
+      "ms": 1090,
+      "recordedAt": "2027-01-02T01:34:00.948Z",
+      "inputHash": "ddfc63e9c713663f0896411202d51f48acf8dd488c832ce771afb2034a377af9",
+      "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+      "studyHash": "d6cd172d22cd6df177293a6bc245ae614c9dbe547ec870f0f3a92c4431cd910d",
+      "eligible": [
+        true
+      ],
+      "reasons": [
+        ""
+      ],
+      "reason": "",
+      "verdict": null,
+      "mode": "live"
+    },
+    "original": 23,
+    "evidence": {
+      "study": {
+        "paper": "At five stream sites we logged water temperature at dawn and noon on the same day. The habitat survey used the dawn measurement from each site to describe conditions before daytime warming. The mean across sites at dawn was 23 degrees Celsius.",
+        "file": "analysis.R",
+        "code": "result <- mean(noon)",
+        "firstLine": 1,
+        "csv": "dawn,noon\n16.2,21.8\n18.6,24.4\n17.4,23.9\n16.8,22.1\n18.5,22.8\n",
+        "metric": "Mean dawn water temperature (degrees Celsius)",
+        "expected": 23,
+        "tolerance": 0.000001,
+        "material": 0.1
+      },
+      "review": {
+        "provider": "Gemini API",
+        "model": "gemini-3.1-flash-lite",
+        "flags": [
+          {
+            "claim": "The mean across sites at dawn was 23 degrees Celsius.",
+            "file": "analysis.R",
+            "line": 1,
+            "before": "result <- mean(noon)",
+            "after": "result <- mean(dawn)",
+            "explanation": "The code calculates the mean of the 'noon' temperature column, whereas the manuscript explicitly reports the mean of the 'dawn' measurements.",
+            "metric": "Mean temperature",
+            "confidence": 0.95
+          }
+        ],
+        "usage": {
+          "input_tokens": 374,
+          "output_tokens": 334,
+          "total_tokens": 708
+        },
+        "ms": 1090,
+        "recordedAt": "2027-01-02T01:34:00.948Z",
+        "inputHash": "ddfc63e9c713663f0896411202d51f48acf8dd488c832ce771afb2034a377af9",
+        "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+        "studyHash": "d6cd172d22cd6df177293a6bc245ae614c9dbe547ec870f0f3a92c4431cd910d",
+        "eligible": [
+          true
+        ],
+        "reasons": [
+          ""
+        ],
+        "reason": "",
+        "verdict": null,
+        "mode": "live"
+      },
+      "index": 0,
+      "baseline": {
+        "original": {
+          "stdout": "23\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\ndawn <- d[[\"dawn\"]]\nnoon <- d[[\"noon\"]]\nresult <- mean(noon)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 23,
+          "completedAt": "2027-01-02T01:34:01.620Z"
+        },
+        "verdict": null,
+        "reason": "The original matches the published figure within tolerance. Review the patch.",
+        "hashes": {
+          "study": "d6cd172d22cd6df177293a6bc245ae614c9dbe547ec870f0f3a92c4431cd910d",
+          "paper": "0c4e905fb91eacc8f66ab55d7caa2ba34306c4d88326c41c3d6297e8d39a9385",
+          "data": "b765a6fc0fe85e967da298ca44bade6023d1bd0a837febbd9ee6bc5e781b0f58",
+          "code": "fdc7ca1b0c206788998d35a630f22bfd8993a8ad41f9388c3d630a3133f63cbb",
+          "originalScript": "8b51f548b74d2c08d6305d48312e771b8d6e77c3c2b36de15193682827687a35",
+          "environment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "originalOutput": "7bd91250a2fb1ced511fa105151be529c588d67c3241b92015d8d45e871407a6"
+        }
+      },
+      "report": {
+        "original": {
+          "stdout": "23\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\ndawn <- d[[\"dawn\"]]\nnoon <- d[[\"noon\"]]\nresult <- mean(noon)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 23,
+          "completedAt": "2027-01-02T01:34:01.620Z"
+        },
+        "verdict": "Confirmed change",
+        "reason": "The change reaches the stated threshold. Interpretation still requires human review.",
+        "hashes": {
+          "study": "d6cd172d22cd6df177293a6bc245ae614c9dbe547ec870f0f3a92c4431cd910d",
+          "paper": "0c4e905fb91eacc8f66ab55d7caa2ba34306c4d88326c41c3d6297e8d39a9385",
+          "data": "b765a6fc0fe85e967da298ca44bade6023d1bd0a837febbd9ee6bc5e781b0f58",
+          "code": "fdc7ca1b0c206788998d35a630f22bfd8993a8ad41f9388c3d630a3133f63cbb",
+          "originalScript": "8b51f548b74d2c08d6305d48312e771b8d6e77c3c2b36de15193682827687a35",
+          "environment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "originalOutput": "7bd91250a2fb1ced511fa105151be529c588d67c3241b92015d8d45e871407a6",
+          "patch": "218afc4a4e74ac97ac15ad363ce67ab7f42f8da9acd4ff4f69d36783ae5049d9",
+          "patchedCode": "ec617cd595e63d03f78f29ba52884c5333f5a3fcd89e54df519351ef5a855668",
+          "patchedScript": "7aedbbf95c5b92b73aff46977f20bb301e450418010b4335cb3ceba61990c5ee",
+          "patchedEnvironment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "patchedOutput": "0de71aea450bbc7f0c5fdfc815b4451fee2b99519950b293342505f0dd45678e"
+        },
+        "patch": {
+          "line": 1,
+          "before": "result <- mean(noon)",
+          "after": "result <- mean(dawn)"
+        },
+        "patchedCode": "result <- mean(dawn)",
+        "patched": {
+          "stdout": "17.5\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\ndawn <- d[[\"dawn\"]]\nnoon <- d[[\"noon\"]]\nresult <- mean(dawn)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 17.5,
+          "completedAt": "2027-01-02T01:34:02.095Z"
+        },
+        "delta": -5.5
+      }
+    },
+    "walkthroughMs": 2545,
+    "rechecked": true
+  },
+  {
+    "id": "N86",
+    "startedAt": "2027-01-02T01:34:02.305Z",
+    "review": {
+      "provider": "Gemini API",
+      "model": "gemini-3.1-flash-lite",
+      "flags": [],
+      "usage": {
+        "input_tokens": 390,
+        "output_tokens": 758,
+        "total_tokens": 1148
+      },
+      "ms": 1998,
+      "recordedAt": "2027-01-02T01:34:06.657Z",
+      "inputHash": "e1c407c7e099420097776a0b270a78412d17f5779894b891546c6431e81cf3bb",
+      "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+      "studyHash": "2bdbe3c4a400ef93018e8cf8a9bd7e139bb976fd4dc5ff1b4e07f864034fd8a7",
+      "eligible": [],
+      "reasons": [],
+      "reason": "No discrepancy proposed.",
+      "verdict": null,
+      "mode": "live"
+    },
+    "original": 5,
+    "evidence": {
+      "study": {
+        "paper": "A packing line filled five sample pouches with a powdered dye. An empty pouch from the same production run provided a separate tare for each measurement. We subtracted each tare from the corresponding gross mass, both in grams. The mean net fill was 5 grams.",
+        "file": "analysis.R",
+        "code": "net <- gross - tare\nresult <- mean(net)",
+        "firstLine": 1,
+        "csv": "gross,tare\n6.6,1.2\n5.3,1.1\n6.3,1.3\n6.8,1.2\n5.9,1.1\n",
+        "metric": "Average net fill (g)",
+        "expected": 5,
+        "tolerance": 0.000001,
+        "material": 0.1
+      },
+      "review": {
+        "provider": "Gemini API",
+        "model": "gemini-3.1-flash-lite",
+        "flags": [],
+        "usage": {
+          "input_tokens": 390,
+          "output_tokens": 758,
+          "total_tokens": 1148
+        },
+        "ms": 1998,
+        "recordedAt": "2027-01-02T01:34:06.657Z",
+        "inputHash": "e1c407c7e099420097776a0b270a78412d17f5779894b891546c6431e81cf3bb",
+        "protocolHash": "af13635efdcb735e1bebe9c7efdf981f2eccea984591d37c45e0067221f19398",
+        "studyHash": "2bdbe3c4a400ef93018e8cf8a9bd7e139bb976fd4dc5ff1b4e07f864034fd8a7",
+        "eligible": [],
+        "reasons": [],
+        "reason": "No discrepancy proposed.",
+        "verdict": null,
+        "mode": "live"
+      },
+      "index": null,
+      "baseline": {
+        "original": {
+          "stdout": "5\n",
+          "stderr": "",
+          "exit": 0,
+          "environment": {
+            "packages": {
+              "r-base-core": {
+                "version": "4.3.3-2build2",
+                "sha256": "086f046230727fc896f70cfb459d693023a30a9f6877492554aa7041dac2e576"
+              },
+              "libblas3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+              },
+              "liblapack3": {
+                "version": "3.12.0-3build1.1",
+                "sha256": "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+              },
+              "libgfortran5": {
+                "version": "14.2.0-4ubuntu2~24.04.2",
+                "sha256": "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+              }
+            },
+            "kernel": "7.0.0-1022-gcp",
+            "limits": {
+              "cpuSeconds": 3,
+              "wallSeconds": 7,
+              "addressBytes": 402653184,
+              "fileBytes": 65536,
+              "tmpBytes": 8388608,
+              "openFiles": 512,
+              "childProcesses": 0
+            },
+            "isolation": "bwrap --unshare-all --disable-userns, read-only input",
+            "seccompDenied": [
+              "socket",
+              "socketpair",
+              "connect",
+              "bind",
+              "listen",
+              "accept",
+              "accept4",
+              "clone",
+              "clone3",
+              "fork",
+              "vfork",
+              "unshare",
+              "setns",
+              "ptrace",
+              "mount",
+              "umount2",
+              "bpf",
+              "keyctl",
+              "add_key",
+              "request_key",
+              "io_uring_setup",
+              "io_uring_enter",
+              "io_uring_register",
+              "memfd_create"
+            ],
+            "variables": {
+              "R_HOME": "/usr/lib/R",
+              "R_SHARE_DIR": "/usr/share/R/share",
+              "R_DEFAULT_PACKAGES": "utils,stats",
+              "R_PROFILE_USER": "/input/init.R",
+              "R_REPOSITORIES": "NULL",
+              "LD_LIBRARY_PATH": "/usr/lib/R/lib:/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack:/usr/lib/x86_64-linux-gnu",
+              "OMP_NUM_THREADS": "1",
+              "HOME": "/tmp",
+              "TMPDIR": "/tmp",
+              "TZ": "UTC",
+              "LC_ALL": "C"
+            },
+            "workerSha256": "677fcd2833277144037ab5e331b28b778df71b856bd3285d0643c90b3f4884e4",
+            "profile": "local({\n  original <- base::Sys.which\n  unlockBinding(\"Sys.which\", baseenv())\n  assign(\"Sys.which\", function(names) structure(character(length(names)), names=names), baseenv())\n  tryCatch(loadNamespace(\"utils\"), finally={\n    assign(\"Sys.which\", original, baseenv())\n    lockBinding(\"Sys.which\", baseenv())\n  })\n  invisible(NULL)\n})\n",
+            "runtimeSha256": {
+              "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3": "e748efcae5753fe4a652877fccdb5895ac6f7605668a2db878b19c914e78e3a8",
+              "/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3": "851bb1fc5833ede9ed704b4417a251a899976d5e0915de40452615187a65278f",
+              "/usr/lib/x86_64-linux-gnu/libgfortran.so.5": "b924330a718cdb988190c60fc8b2a2924c3057f530739ed9d788f5b126810815",
+              "/usr/lib/R/bin/exec/R": "eb3593fece43a6706946118b22a8126cdbdcb7bcaf96a4206873b2c07a1a1717",
+              "/usr/lib/R/lib/libR.so": "c3973222c01601bd485c9378d0b63a4cfa75bd3799a90aebb5131dc5d9dad479",
+              "/usr/lib/R/modules/lapack.so": "c47eb4bcb54b6c6094ab6af4606d3f7cf2ef0e5c47f476dca33bdf0c07fd97e6",
+              "/usr/lib/R/library/utils/libs/utils.so": "e9747f5bdcff88f1dc63892072b5e10c57a64f575d03caf2d4e8ed01b6b4b672",
+              "/usr/lib/R/library/stats/libs/stats.so": "326fa00df931b618130ae7fb8d01616e6aad9475ff33c2fc8f66beb333fc2206",
+              "/usr/lib/R/library/methods/libs/methods.so": "e6ac0b55e2f2cc684cba04c076805826f702368907bcf1b6c1fa3ac4b9e6328b"
+            },
+            "hostSha256": {
+              "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+              "/usr/lib/x86_64-linux-gnu/libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+              "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+              "/usr/lib/x86_64-linux-gnu/libgomp.so.1": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402",
+              "/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+              "/usr/lib/x86_64-linux-gnu/libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+              "/usr/lib/x86_64-linux-gnu/libicui18n.so.74": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141",
+              "/usr/lib/x86_64-linux-gnu/libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+              "/usr/lib/x86_64-linux-gnu/libk5crypto.so.3": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+              "/usr/lib/x86_64-linux-gnu/libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+              "/usr/lib/x86_64-linux-gnu/libkrb5.so.3": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+              "/usr/lib/x86_64-linux-gnu/libkrb5support.so.0": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+              "/usr/lib/x86_64-linux-gnu/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+              "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+              "/usr/lib/x86_64-linux-gnu/libreadline.so.8": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+              "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+              "/usr/lib/x86_64-linux-gnu/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+              "/usr/lib/x86_64-linux-gnu/libtirpc.so.3": "e2b9523e0a31d67b5b4cd6844d5cf6177ba69f4e5a2cbb090f4815339e589769",
+              "/usr/lib/x86_64-linux-gnu/libz.so.1": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+              "/lib64/ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+              "/usr/bin/bwrap": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+              "/usr/bin/prlimit": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+            }
+          },
+          "script": "d <- read.csv(\"/input/data.csv\", check.names=FALSE, colClasses=\"numeric\")\ngross <- d[[\"gross\"]]\ntare <- d[[\"tare\"]]\nnet <- gross - tare\nresult <- mean(net)\nstopifnot(length(result)==1, is.finite(result))\ncat(sprintf(\"%.17g\\n\", result))\n",
+          "value": 5,
+          "completedAt": "2027-01-02T01:34:07.295Z"
+        },
+        "verdict": null,
+        "reason": "The original matches the published figure within tolerance. Review the patch.",
+        "hashes": {
+          "study": "2bdbe3c4a400ef93018e8cf8a9bd7e139bb976fd4dc5ff1b4e07f864034fd8a7",
+          "paper": "cb7d5ac1d39b82561cc4d4cbfe809dc8f86efbc2f550308d376d392ca5213817",
+          "data": "b4fe47f0cfb0ca8326ee4402272f742cdf503c60c050dfc72cb6c6d23d622e41",
+          "code": "dc82eb8dc8010ce37ca685bd450c8d613de80c058a5f09d4966aa4382c7dde8b",
+          "originalScript": "732ddad7fe2bfdaf14420fb853ffdda8c48eaa3e854937e1d31cd0cf84e02537",
+          "environment": "2ae8721f17bd7d046cb31de55aee47574354941d4555c3288730e1b4b3ab5308",
+          "originalOutput": "2927dcfba37c315174a980f5352615865e645896dbb1abd2b4e37cb4b7bb394a"
+        }
+      },
+      "report": null
+    },
+    "walkthroughMs": 2946,
+    "rechecked": true
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "event_window_work": "2027-01-01/2027-01-02",
+  "created_utc": "2027-01-02T01:40:00Z",
+  "purpose": "Pre-declared stratified random sampling protocol for Adaptive coverage funnel audit (Task 1-4).",
+  "seed": 20270101,
+  "target_sample_size": 100,
+  "per_stratum_target": 20,
+  "source_api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+  "page_size": 150,
+  "base_filter": "OPEN_ACCESS:y AND (\"github.com\" OR \"osf.io\" OR \"zenodo.org\") AND PUB_YEAR:[2020 TO 2025]",
+  "selection_rule": "Fetch first pageSize=150 Europe PMC core results per stratum in fixed stratum order (1..5). Retain records with a non-empty PMCID and DOI. Deduplicate across strata in fixed stratum order (a paper appearing in an earlier stratum pool is excluded from later stratum pools). Within each stratum pool, sort deterministically by (pmcid, doi), then draw per_stratum_target=20 papers without replacement using Python random.Random(seed).sample(pool, 20).",
+  "strata": [
+    {
+      "id": "biomedical_clinical",
+      "label": "Biomedical & Clinical",
+      "query_clause": "(CLINICAL OR PATIENT OR COHORT OR EPIDEMIOLOGY OR TRIAL)"
+    },
+    {
+      "id": "psychology_neuroscience",
+      "label": "Psychology & Neuroscience",
+      "query_clause": "(PSYCHOLOGY OR COGNITIVE OR NEUROSCIENCE OR BEHAVIORAL OR MENTAL)"
+    },
+    {
+      "id": "climate_ecology_environment",
+      "label": "Climate, Ecology & Environment",
+      "query_clause": "(CLIMATE OR ECOLOGY OR ENVIRONMENTAL OR BIODIVERSITY OR ATMOSPHERIC)"
+    },
+    {
+      "id": "economics_policy_social",
+      "label": "Economics, Policy & Social Science",
+      "query_clause": "(ECONOMICS OR POLICY OR SOCIOECONOMIC OR DEMOGRAPHIC OR SURVEY)"
+    },
+    {
+      "id": "genomics_bioinformatics_ml",
+      "label": "Genomics, Bioinformatics & ML",
+      "query_clause": "(GENOMICS OR BIOINFORMATICS OR \"MACHINE LEARNING\" OR \"DEEP LEARNING\" OR BENCHMARK)"
+    }
+  ],
+  "buckets": {
+    "A": "No public code or data",
+    "B": "Code in an unsupported language or package",
+    "C": "Supported language but not reducible to a single supported expression",
+    "D": "Supported: single expression on a numeric CSV (runnable today)"
+  },
+  "engine_policy_reference": {
+    "source": "audit/policy.mjs",
+    "manuscript_max_bytes": 12288,
+    "r_source_max_bytes": 24576,
+    "csv_max_bytes": 102400,
+    "csv_max_columns": 64,
+    "csv_requirements": "Rectangular numeric-only CSV with valid R column names (^[A-Za-z][A-Za-z0-9_]{0,39}$, not reserved/function), >=1 data row, finite numeric cells, no missing values.",
+    "r_requirements": "Single .R file starting at line 1; <=8 '<-' assignments ending in 'result <- ...'; every intermediate variable used; <=2000 chars per assignment; <=200 tokens per expression; allowed tokens limited to numeric literals, CSV column names, earlier assignments, +, -, *, /, (, ), mean, weighted.mean, sum, abs; no external packages or arbitrary R calls."
+  }
+}

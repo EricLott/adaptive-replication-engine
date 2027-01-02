@@ -1,0 +1,3171 @@
+{
+  "event_window_work": "2027-01-01/2027-01-02",
+  "generated_utc": "2027-01-02T01:45:26Z",
+  "protocol_sha256": "b6d3a72f7cfe229348ea779ecdb84782beaf754534eba63c30271c96df1508b2",
+  "sample_sha256": "5fc49a08d76e51b9318ad1e0ca7e6e166400e3f6864ede49659653e6518afff7",
+  "seed": 20270101,
+  "n_sampled": 100,
+  "buckets": {
+    "A": {
+      "label": "No public code or data",
+      "count": 66,
+      "n": 100,
+      "percent": 66.0,
+      "wilson_95ci_pct": [
+        56.28,
+        74.54
+      ],
+      "clopper_pearson_95ci_pct": [
+        55.85,
+        75.18
+      ]
+    },
+    "B": {
+      "label": "Code in an unsupported language or package",
+      "count": 34,
+      "n": 100,
+      "percent": 34.0,
+      "wilson_95ci_pct": [
+        25.46,
+        43.72
+      ],
+      "clopper_pearson_95ci_pct": [
+        24.82,
+        44.15
+      ]
+    },
+    "C": {
+      "label": "Supported language but not reducible to a single supported expression",
+      "count": 0,
+      "n": 100,
+      "percent": 0.0,
+      "wilson_95ci_pct": [
+        0.0,
+        3.7
+      ],
+      "clopper_pearson_95ci_pct": [
+        0.0,
+        3.62
+      ]
+    },
+    "D": {
+      "label": "Supported: single expression on a numeric CSV (runnable today)",
+      "count": 0,
+      "n": 100,
+      "percent": 0.0,
+      "wilson_95ci_pct": [
+        0.0,
+        3.7
+      ],
+      "clopper_pearson_95ci_pct": [
+        0.0,
+        3.62
+      ]
+    }
+  },
+  "headline_rates": {
+    "X_runnable_code_and_data": {
+      "count": 34,
+      "n": 100,
+      "percent": 34.0,
+      "wilson_95ci_pct": [
+        25.46,
+        43.72
+      ],
+      "clopper_pearson_95ci_pct": [
+        24.82,
+        44.15
+      ]
+    },
+    "Y_fit_current_engine_bucket_D": {
+      "count": 0,
+      "n": 100,
+      "percent": 0.0,
+      "wilson_95ci_pct": [
+        0.0,
+        3.7
+      ],
+      "clopper_pearson_95ci_pct": [
+        0.0,
+        3.62
+      ]
+    },
+    "Z_reviewable_proposal": {
+      "count": 0,
+      "n": 100,
+      "percent": 0.0,
+      "wilson_95ci_pct": [
+        0.0,
+        3.7
+      ],
+      "clopper_pearson_95ci_pct": [
+        0.0,
+        3.62
+      ]
+    }
+  },
+  "headline_sentence": "Of 100 sampled public papers, 34.0% had runnable code, 0.0% fit the current engine, 0% produced a reviewable proposal.",
+  "strata_breakdown": {
+    "biomedical_clinical": {
+      "n": 20,
+      "A": {
+        "count": 11,
+        "n": 20,
+        "percent": 55.0,
+        "wilson_95ci_pct": [
+          34.21,
+          74.18
+        ],
+        "clopper_pearson_95ci_pct": [
+          31.53,
+          76.94
+        ]
+      },
+      "B": {
+        "count": 9,
+        "n": 20,
+        "percent": 45.0,
+        "wilson_95ci_pct": [
+          25.82,
+          65.79
+        ],
+        "clopper_pearson_95ci_pct": [
+          23.06,
+          68.47
+        ]
+      },
+      "C": {
+        "count": 0,
+        "n": 20,
+        "percent": 0.0,
+        "wilson_95ci_pct": [
+          0.0,
+          16.11
+        ],
+        "clopper_pearson_95ci_pct": [
+          0.0,
+          16.84
+        ]
+      },
+      "D": {
+        "count": 0,
+        "n": 20,
+        "percent": 0.0,
+        "wilson_95ci_pct": [
+          0.0,
+          16.11
+        ],
+        "clopper_pearson_95ci_pct": [
+          0.0,
+          16.84
+        ]
+      }
+    },
+    "psychology_neuroscience": {
+      "n": 20,
+      "A": {
+        "count": 17,
+        "n": 20,
+        "percent": 85.0,
+        "wilson_95ci_pct": [
+          63.96,
+          94.76
+        ],
+        "clopper_pearson_95ci_pct": [
+          62.11,
+          96.79
+        ]
+      },
+      "B": {
+        "count": 3,
+        "n": 20,
+        "percent": 15.0,
+        "wilson_95ci_pct": [
+          5.24,
+          36.04
+        ],
+        "clopper_pearson_95ci_pct": [
+          3.21,
+          37.89
+        ]
+      },
+      "C": {
+        "count": 0,
+        "n": 20,
+        "percent": 0.0,
+        "wilson_95ci_pct": [
+          0.0,
+          16.11
+        ],
+        "clopper_pearson_95ci_pct": [
+          0.0,
+          16.84
+        ]
+      },
+      "D": {
+        "count": 0,
+        "n": 20,
+        "percent": 0.0,
+        "wilson_95ci_pct": [
+          0.0,
+          16.11
+        ],
+        "clopper_pearson_95ci_pct": [
+          0.0,
+          16.84
+        ]
+      }
+    },
+    "climate_ecology_environment": {
+      "n": 20,
+      "A": {
+        "count": 11,
+        "n": 20,
+        "percent": 55.0,
+        "wilson_95ci_pct": [
+          34.21,
+          74.18
+        ],
+        "clopper_pearson_95ci_pct": [
+          31.53,
+          76.94
+        ]
+      },
+      "B": {
+        "count": 9,
+        "n": 20,
+        "percent": 45.0,
+        "wilson_95ci_pct": [
+          25.82,
+          65.79
+        ],
+        "clopper_pearson_95ci_pct": [
+          23.06,
+          68.47
+        ]
+      },
+      "C": {
+        "count": 0,
+        "n": 20,
+        "percent": 0.0,
+        "wilson_95ci_pct": [
+          0.0,
+          16.11
+        ],
+        "clopper_pearson_95ci_pct": [
+          0.0,
+          16.84
+        ]
+      },
+      "D": {
+        "count": 0,
+        "n": 20,
+        "percent": 0.0,
+        "wilson_95ci_pct": [
+          0.0,
+          16.11
+        ],
+        "clopper_pearson_95ci_pct": [
+          0.0,
+          16.84
+        ]
+      }
+    },
+    "economics_policy_social": {
+      "n": 20,
+      "A": {
+        "count": 17,
+        "n": 20,
+        "percent": 85.0,
+        "wilson_95ci_pct": [
+          63.96,
+          94.76
+        ],
+        "clopper_pearson_95ci_pct": [
+          62.11,
+          96.79
+        ]
+      },
+      "B": {
+        "count": 3,
+        "n": 20,
+        "percent": 15.0,
+        "wilson_95ci_pct": [
+          5.24,
+          36.04
+        ],
+        "clopper_pearson_95ci_pct": [
+          3.21,
+          37.89
+        ]
+      },
+      "C": {
+        "count": 0,
+        "n": 20,
+        "percent": 0.0,
+        "wilson_95ci_pct": [
+          0.0,
+          16.11
+        ],
+        "clopper_pearson_95ci_pct": [
+          0.0,
+          16.84
+        ]
+      },
+      "D": {
+        "count": 0,
+        "n": 20,
+        "percent": 0.0,
+        "wilson_95ci_pct": [
+          0.0,
+          16.11
+        ],
+        "clopper_pearson_95ci_pct": [
+          0.0,
+          16.84
+        ]
+      }
+    },
+    "genomics_bioinformatics_ml": {
+      "n": 20,
+      "A": {
+        "count": 10,
+        "n": 20,
+        "percent": 50.0,
+        "wilson_95ci_pct": [
+          29.93,
+          70.07
+        ],
+        "clopper_pearson_95ci_pct": [
+          27.2,
+          72.8
+        ]
+      },
+      "B": {
+        "count": 10,
+        "n": 20,
+        "percent": 50.0,
+        "wilson_95ci_pct": [
+          29.93,
+          70.07
+        ],
+        "clopper_pearson_95ci_pct": [
+          27.2,
+          72.8
+        ]
+      },
+      "C": {
+        "count": 0,
+        "n": 20,
+        "percent": 0.0,
+        "wilson_95ci_pct": [
+          0.0,
+          16.11
+        ],
+        "clopper_pearson_95ci_pct": [
+          0.0,
+          16.84
+        ]
+      },
+      "D": {
+        "count": 0,
+        "n": 20,
+        "percent": 0.0,
+        "wilson_95ci_pct": [
+          0.0,
+          16.11
+        ],
+        "clopper_pearson_95ci_pct": [
+          0.0,
+          16.84
+        ]
+      }
+    }
+  },
+  "histograms": {
+    "reason_codes": {
+      "no_code_files_in_repo": 30,
+      "code_only_no_data_files": 16,
+      "no_repo_link_in_xml": 11,
+      "unsupported_language:Python": 10,
+      "r_requires_external_packages": 9,
+      "repo_unreachable:osf_api_fail:http_404": 6,
+      "unsupported_language:MATLAB/Octave": 4,
+      "repo_unreachable:osf_api_fail:http_401": 2,
+      "unsupported_language:Python+Shell": 2,
+      "r_without_csv_data": 2,
+      "mixed_with_unsupported_language:Python": 1,
+      "unsupported_language:C/C+++MATLAB/Octave+Python": 1,
+      "mixed_with_unsupported_language:Shell": 1,
+      "repo_unreachable:not_found_404": 1,
+      "unsupported_language:C/C+++Python": 1,
+      "mixed_with_unsupported_language:Python+TypeScript": 1,
+      "mixed_with_unsupported_language:C/C+++Perl+Shell": 1,
+      "unsupported_language:Stata": 1
+    },
+    "languages_in_repos": {
+      "Python": 27,
+      "R": 20,
+      "MATLAB/Octave": 7,
+      "Shell": 5,
+      "C/C++": 3,
+      "Stata": 2,
+      "TypeScript": 1,
+      "Perl": 1
+    },
+    "r_packages_detected": {
+      "ggplot2": 11,
+      "dplyr": 8,
+      "data.table": 5,
+      "tidyverse": 5,
+      "tidyr": 4,
+      "shiny": 3,
+      "ggpubr": 3,
+      "haven": 3,
+      "psych": 3,
+      "stringr": 3,
+      "readr": 3,
+      "lme4": 3,
+      "raster": 3,
+      "shinythemes": 2,
+      "lubridate": 2,
+      "mice": 2,
+      "tidyselect": 2,
+      "cobalt": 2,
+      "performance": 2,
+      "MASS": 2,
+      "forcats": 2,
+      "tibble": 2,
+      "readxl": 2,
+      "reticulate": 2,
+      "caret": 2
+    },
+    "data_formats_detected": {
+      "unknown_large_repo": 17,
+      ".txt": 16,
+      ".csv": 16,
+      ".xlsx": 8,
+      ".mat": 4,
+      ".json": 4,
+      ".rda": 2,
+      ".rds": 2,
+      ".zip": 2,
+      ".dta": 2,
+      ".gz": 1,
+      ".sav": 1,
+      ".xls": 1,
+      ".tif": 1,
+      ".tsv": 1
+    },
+    "redistribution_status": {
+      "repo_unspecified_paper_cc_by": 33,
+      "permissive_osi_or_cc": 24,
+      "unavailable": 20,
+      "unspecified": 15,
+      "copyleft": 5,
+      "repo_unspecified_paper_cc_by-nc": 2,
+      "custom_license": 1
+    }
+  },
+  "extension_counterfactuals": {
+    "largest_unsupported_bucket": "B",
+    "bucket_B_with_python": 16,
+    "bucket_B_r_with_packages": 9,
+    "bucket_C_multi_step_base_r": 0
+  },
+  "gemini_reviewer_stage": {
+    "executed": false,
+    "reason": "No Bucket D papers found (0/100); 0 Gemini API calls made.",
+    "calls_attempted": 0,
+    "flags": 0,
+    "abstentions": 0,
+    "rejected_proposals": 0,
+    "reviewable_proposals": 0,
+    "http_errors": 0,
+    "total_tokens": 0,
+    "estimated_cost_usd": 0.0
+  },
+  "records": [
+    {
+      "sample_id": "P001",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC13127260",
+      "doi": "10.1088/1741-2552/ae2955",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/michaeljensen42/Feasibility_stereo_EEG_BCI",
+        "https://github.com/vistalab/vistasoft",
+        "https://osf.io/kxqvw/"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:MATLAB/Octave",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok",
+      "languages": {
+        "MATLAB/Octave": 26
+      },
+      "r_packages": {},
+      "data_formats": {
+        ".mat": 1
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P002",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12533097",
+      "doi": "10.1038/s41746-025-01983-7",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/ecg-net/PreOpNet",
+        "https://github.com/arnaudMLchamp/ecg_preprocessing",
+        "https://github.com/ecg-net/scd-oregon"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "unspecified",
+      "fetch_status": "ok_html_large_repo",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        "unknown_large_repo": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P003",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12790592",
+      "doi": "10.1016/j.ebiom.2025.105993",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/cacof1/DigitalPathologyAI",
+        "https://zenodo.org/records/1214456",
+        "https://zenodo.org/records/11073373",
+        "https://zenodo.org/records/14246170"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:Python",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_html_large_repo",
+      "languages": {
+        "Python": 1
+      },
+      "r_packages": {},
+      "data_formats": {
+        "unknown_large_repo": 1
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P004",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC11754430",
+      "doi": "10.1038/s41597-025-04381-6",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/MahnoorNGondal/scRNA-seq-ICB-cohorts",
+        "https://github.com/jlaffy/infercna",
+        "https://zenodo.org/records/10407126",
+        "https://zenodo.org/records/14511579"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "mixed_with_unsupported_language:Python",
+      "repo_license": "mit",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 2,
+        "R": 17
+      },
+      "r_packages": {
+        "shiny": 2,
+        "ggplot2": 2,
+        "shinythemes": 2,
+        "arrow": 2,
+        "shinyFiles": 2,
+        "ggpubr": 2,
+        "rsconnect": 2,
+        "googledrive": 2,
+        "data.table": 25
+      },
+      "data_formats": {
+        ".txt": 1,
+        ".csv": 1
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P005",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12525036",
+      "doi": "10.3390/jcm14196854",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_repo_link_in_xml",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "no_link",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P006",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12673543",
+      "doi": "10.1136/bmjment-2025-302124",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/NaomiLaunders/Repurposing-statins-in-SMI",
+        "https://osf.io/hck8n/"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "r_requires_external_packages",
+      "repo_license": "mit",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok",
+      "languages": {
+        "R": 46
+      },
+      "r_packages": {
+        "tidyverse": 42,
+        "lubridate": 38,
+        "haven": 34,
+        "psych": 29,
+        "tableone": 38,
+        "stringr": 10,
+        "dplyr": 11,
+        "chlorpromazineR": 8,
+        "mice": 14,
+        "survival": 14,
+        "survminer": 13,
+        "tidyselect": 13,
+        "tidyr": 13,
+        "miceadds": 13,
+        "cobalt": 3,
+        "MatchThem": 3,
+        "forestplot": 1,
+        "performance": 3,
+        "MASS": 3,
+        "mitools": 1,
+        "sandwich": 1
+      },
+      "data_formats": {
+        ".txt": 33
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P007",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12352156",
+      "doi": "10.1136/bmjopen-2025-100965",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc",
+      "candidate_repo_urls": [
+        "https://osf.io/ua8z9/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "repo_unreachable:osf_api_fail:http_404",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "osf_api_fail:http_404",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P008",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12545885",
+      "doi": "10.1016/j.ekir.2025.07.041",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/SGLT2-Trialists-Consortium/egfr-slope",
+        "https://osf.io/d7qrw/"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "r_requires_external_packages",
+      "repo_license": "unspecified",
+      "redistribution_status": "unspecified",
+      "fetch_status": "ok",
+      "languages": {
+        "R": 3
+      },
+      "r_packages": {
+        "glue": 3,
+        "nlme": 6,
+        "multcomp": 12,
+        "tidyverse": 1,
+        "rstudioapi": 1,
+        "readr": 2,
+        "dplyr": 69,
+        "lme4": 6,
+        "forcats": 1,
+        "tibble": 4,
+        "stringr": 6,
+        "tidyselect": 1,
+        "crayon": 6,
+        "simstudy": 8,
+        "tidyr": 2
+      },
+      "data_formats": {
+        ".csv": 2
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P009",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12804190",
+      "doi": "10.1038/s41467-025-67180-y",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/opentargets/timeseries",
+        "https://zenodo.org/records/15922783"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "code_only_no_data_files",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 7
+      },
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P010",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12780017",
+      "doi": "10.1038/s41467-025-66889-0",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/cszn/KAIR",
+        "https://github.com/PathfinderLab/AdaSlide_demo",
+        "https://github.com/PathfinderLab/AdaSlide",
+        "https://github.com/vqdang/hover_net",
+        "https://github.com/XPixelGroup/BasicSR",
+        "https://github.com/rosinality/vq-vae-2-pytorch",
+        "https://github.com/CompVis/latent-diffusion",
+        "https://github.com/mahmoodlab/CLAM",
+        "https://zenodo.org/records/1214456",
+        "https://zenodo.org/records/10020633",
+        "https://zenodo.org/records/6633721",
+        "https://zenodo.org/records/15665900",
+        "https://zenodo.org/records/11069591"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:C/C+++MATLAB/Octave+Python",
+      "repo_license": "mit",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 116,
+        "MATLAB/Octave": 11,
+        "C/C++": 5
+      },
+      "r_packages": {},
+      "data_formats": {
+        ".txt": 11,
+        ".mat": 4,
+        ".json": 35
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P011",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12765825",
+      "doi": "10.1016/j.xcrm.2025.102476",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/baiyang4/Meta-EyeFM",
+        "https://github.com/smilell/AG-CNN",
+        "https://github.com/deepdrdoc/DeepDRiD",
+        "https://github.com/rmaphoh/RETFound_MAE",
+        "https://github.com/microsoft/LoRA",
+        "https://github.com/haotian-liu/LLaVA",
+        "https://github.com/Sudhandar/ResNet-50-model",
+        "https://zenodo.org/records/4891308"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "unspecified",
+      "fetch_status": "ok",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P012",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12770840",
+      "doi": "10.3399/bjgp.2025.0092",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/flozoemartin/Miscarriage",
+        "https://github.com/flozoemartin/codelists"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "code_only_no_data_files",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok",
+      "languages": {
+        "Stata": 25,
+        "R": 1
+      },
+      "r_packages": {
+        "haven": 1,
+        "MatchIt": 1,
+        "cobalt": 1,
+        "twang": 1,
+        "ggplot2": 1,
+        "WeightIt": 1,
+        "randomForest": 2
+      },
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P013",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12490218",
+      "doi": "10.1016/j.xcrm.2025.102316",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/broadinstitute/picard",
+        "https://github.com/VanLoo-lab/ascat",
+        "https://github.com/alexdobin/STAR",
+        "https://github.com/BostonGene/Kassandra",
+        "https://github.com/PapenfussLab/gridss",
+        "https://github.com/hartwigmedical/hmftools",
+        "https://github.com/labsyspharm/ashlar",
+        "https://github.com/farkkilab/tribus",
+        "https://github.com/jokergoo/ComplexHeatmap",
+        "https://github.com/kassambara/survminer",
+        "https://github.com/chris-mcginnis-ucsf/DoubletFinder",
+        "https://github.com/mwaskom/seaborn",
+        "https://github.com/matplotlib/matplotlib",
+        "https://github.com/scverse/scanpy",
+        "https://github.com/saezlab/decoupler-py",
+        "https://github.com/owkin/PyDESeq2",
+        "https://github.com/zqfang/GSEApy",
+        "https://github.com/dynverse/anndata",
+        "https://github.com/statsmodels/statsmodels",
+        "https://github.com/labsyspharm/scimap",
+        "https://github.com/farkkilab/image_processing"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "mit",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok_html_large_repo",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        "unknown_large_repo": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P014",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12475152",
+      "doi": "10.1038/s41467-025-63324-2",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/Federica-Giardina/Talisman"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "r_requires_external_packages",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok",
+      "languages": {
+        "R": 10
+      },
+      "r_packages": {
+        "rjags": 5,
+        "tidyverse": 5,
+        "caTools": 5,
+        "ggplot2": 9,
+        "dplyr": 1,
+        "lme4": 1,
+        "flextable": 5,
+        "broom.mixed": 1,
+        "officer": 5,
+        "readxl": 7,
+        "splines": 3,
+        "writexl": 5
+      },
+      "data_formats": {
+        ".csv": 4,
+        ".xlsx": 7
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P015",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12402801",
+      "doi": "10.1158/1078-0432.ccr-24-3882",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/CilloLaboratory/sarc028_ewing",
+        "https://zenodo.org/records/15022777"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "code_only_no_data_files",
+      "repo_license": "mit",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok",
+      "languages": {
+        "R": 10
+      },
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P016",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12619402",
+      "doi": "10.1186/s13073-025-01568-9",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/pavillos/PDACMOC",
+        "https://github.com/califano-lab/ADVOCATE",
+        "https://zenodo.org/records/17161373"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "mixed_with_unsupported_language:Shell",
+      "repo_license": "cc_by",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok",
+      "languages": {
+        "R": 25,
+        "Shell": 1
+      },
+      "r_packages": {
+        "reticulate": 3,
+        "shiny": 17,
+        "htmltools": 2,
+        "shinyjs": 19,
+        "bslib": 76,
+        "footer": 1,
+        "PDACMOC": 3
+      },
+      "data_formats": {
+        ".csv": 10,
+        ".gz": 1,
+        ".rda": 1
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P017",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12857066",
+      "doi": "10.1186/s12877-025-06833-5",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/IfGF-UUlm/SA"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "repo_unreachable:not_found_404",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "not_found_404",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P018",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12215962",
+      "doi": "10.1038/s41598-025-06308-y",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://osf.io/xh9ac/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_osf_api",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        ".sav": 1,
+        ".xlsx": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P019",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12765840",
+      "doi": "10.1016/j.xcrm.2025.102461",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc",
+      "candidate_repo_urls": [
+        "https://github.com/aubioinfo/aza_ven_aml",
+        "https://zenodo.org/records/7274740"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "r_requires_external_packages",
+      "repo_license": "mit",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok",
+      "languages": {
+        "R": 10
+      },
+      "r_packages": {
+        "DESeq2": 3,
+        "shiny": 1,
+        "caret": 1,
+        "shinythemes": 1,
+        "ggplot2": 1,
+        "ggrepel": 2,
+        "gridExtra": 1,
+        "RColorBrewer": 1,
+        "ggrastr": 2
+      },
+      "data_formats": {
+        ".rds": 1
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P020",
+      "stratum_id": "biomedical_clinical",
+      "pmcid": "PMC12502540",
+      "doi": "10.1186/s12916-025-04385-4",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://zenodo.org/records/17050975"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "cc_by",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok_zenodo_api",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        ".xlsx": 2
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P021",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12680323",
+      "doi": "10.1371/journal.pbio.3003546",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/denisonlab/dstn",
+        "https://osf.io/qy9pa/"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:MATLAB/Octave",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok",
+      "languages": {
+        "MATLAB/Octave": 33
+      },
+      "r_packages": {},
+      "data_formats": {
+        ".txt": 1
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P022",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12779945",
+      "doi": "10.1038/s41746-025-02194-w",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_repo_link_in_xml",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "no_link",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P023",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12464013",
+      "doi": "10.3758/s13415-025-01293-1",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://osf.io/bmzda/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "repo_unreachable:osf_api_fail:http_404",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "osf_api_fail:http_404",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P024",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12250563",
+      "doi": "10.1371/journal.pone.0327725",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://osf.io/caqyj/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "repo_unreachable:osf_api_fail:http_401",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "osf_api_fail:http_401",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P025",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC11928570",
+      "doi": "10.1038/s41597-025-04740-3",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/SoCoDeN/Simulation"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "mit",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok_html_large_repo",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        "unknown_large_repo": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P026",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC13092993",
+      "doi": "10.1017/s0033291725102833",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://osf.io/35xtf/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "repo_unreachable:osf_api_fail:http_404",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "osf_api_fail:http_404",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P027",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12642695",
+      "doi": "10.1093/cercor/bhaf318",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://osf.io/ecsqa/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "code_only_no_data_files",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_osf_api",
+      "languages": {
+        "R": 1
+      },
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P028",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12533924",
+      "doi": "10.1371/journal.pone.0334065",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://osf.io/4rsmq/",
+        "https://osf.io/4rsmg/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_osf_api",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P029",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12361588",
+      "doi": "10.1111/bjhp.70015",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/HumanBehaviourChangeProject/ontologies",
+        "https://osf.io/pkq4e/",
+        "https://osf.io/6gzuk/",
+        "https://osf.io/pd9fc/",
+        "https://osf.io/mt6vw/",
+        "https://osf.io/qt5ay/",
+        "https://osf.io/ebazx/",
+        "https://osf.io/xdgy9/"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:Python+Shell",
+      "repo_license": "cc0",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 9,
+        "Shell": 2
+      },
+      "r_packages": {},
+      "data_formats": {
+        ".xlsx": 38,
+        ".csv": 4,
+        ".txt": 1
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P030",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12755835",
+      "doi": "10.1371/journal.pone.0338742",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://osf.io/wgu6p/"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "r_without_csv_data",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_osf_api",
+      "languages": {
+        "R": 4
+      },
+      "r_packages": {},
+      "data_formats": {
+        ".rds": 4,
+        ".csv": 1
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P031",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12730861",
+      "doi": "10.3390/brainsci15121253",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_repo_link_in_xml",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "no_link",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P032",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12500154",
+      "doi": "10.1371/journal.pbio.3003418",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://zenodo.org/records/17106015",
+        "https://osf.io/v3ct7/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "cc_by",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok_zenodo_zip",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        ".csv": 48
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P033",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12454403",
+      "doi": "10.3389/fnins.2025.1618804",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_repo_link_in_xml",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "no_link",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P034",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12716232",
+      "doi": "10.2196/76812",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_repo_link_in_xml",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "no_link",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P035",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12367188",
+      "doi": "10.1371/journal.pone.0316060",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_repo_link_in_xml",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "no_link",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P036",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12643320",
+      "doi": "10.1371/journal.pcbi.1013696",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://osf.io/jupbz/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_osf_api",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        ".csv": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P037",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12793793",
+      "doi": "10.1016/j.dcn.2025.101642",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/alicja444/ThetaActivity",
+        "https://osf.io/63ena/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "code_only_no_data_files",
+      "repo_license": "cc0",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok",
+      "languages": {
+        "MATLAB/Octave": 1,
+        "R": 1
+      },
+      "r_packages": {
+        "readxl": 1,
+        "lme4": 1,
+        "lmerTest": 1,
+        "emmeans": 1,
+        "MuMIn": 1,
+        "dplyr": 1,
+        "ggplot2": 1,
+        "ggdist": 1,
+        "ggridges": 1,
+        "ggsignif": 1,
+        "tidyverse": 1,
+        "broom": 1,
+        "mice": 1,
+        "car": 1,
+        "psych": 1,
+        "irr": 1,
+        "MASS": 1,
+        "boot": 1,
+        "lm.beta": 1,
+        "parameters": 1,
+        "gghalves": 1
+      },
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P038",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12622839",
+      "doi": "10.1371/journal.pone.0334878",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://osf.io/vs2gu/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "code_only_no_data_files",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_osf_api",
+      "languages": {
+        "MATLAB/Octave": 9
+      },
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P039",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12481093",
+      "doi": "10.1016/j.isci.2025.113441",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/gllancia/Separable-cognitive-and-motor-decline"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "code_only_no_data_files",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 11
+      },
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P040",
+      "stratum_id": "psychology_neuroscience",
+      "pmcid": "PMC12753052",
+      "doi": "10.1371/journal.pone.0338738",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_repo_link_in_xml",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "no_link",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P041",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12239957",
+      "doi": "10.1126/sciadv.adw0562",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/tengyang0311/code-for-macaca-thibetana",
+        "https://zenodo.org/records/15238877"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "code_only_no_data_files",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok",
+      "languages": {
+        "Shell": 6,
+        "R": 7,
+        "Python": 2
+      },
+      "r_packages": {
+        "devtools": 2,
+        "ENMwizard": 1,
+        "biomod2": 1,
+        "rgdal": 1,
+        "raster": 4,
+        "gradientForest": 1,
+        "data.table": 1,
+        "plotrix": 1,
+        "LEA": 1,
+        "qvalue": 1,
+        "vegan": 1,
+        "ggplot2": 1,
+        "RZooRoH": 1,
+        "geosphere": 1,
+        "gdm": 1,
+        "foreach": 1,
+        "parallel": 1,
+        "doParallel": 1
+      },
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P042",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12550507",
+      "doi": "10.3897/bdj.13.e168221",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://osf.io/stzuc/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "repo_unreachable:osf_api_fail:http_404",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "osf_api_fail:http_404",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P043",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12701356",
+      "doi": "10.3897/mycokeys.126.169230",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/dannyhaelewaters/haelewaters-group"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        ".txt": 2
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P044",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12622866",
+      "doi": "10.1111/ele.70254",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/kgawecka/recovery_foodweb_experiment",
+        "https://zenodo.org/records/17404568"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "r_requires_external_packages",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok",
+      "languages": {
+        "R": 3
+      },
+      "r_packages": {
+        "dplyr": 23,
+        "ggplot2": 3,
+        "tidyr": 2,
+        "performance": 4,
+        "marginaleffects": 7,
+        "ggpubr": 3,
+        "lubridate": 2,
+        "igraph": 1,
+        "data.table": 1,
+        "forcats": 1,
+        "spatstat.geom": 1
+      },
+      "data_formats": {
+        ".csv": 14,
+        ".txt": 2
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P045",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12747369",
+      "doi": "10.1371/journal.pone.0339562",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://zenodo.org/records/4678327",
+        "https://osf.io/wvbd3/"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "r_requires_external_packages",
+      "repo_license": "other_license_file",
+      "redistribution_status": "custom_license",
+      "fetch_status": "ok_zenodo_zip",
+      "languages": {
+        "R": 7
+      },
+      "r_packages": {
+        "ggplot2": 2,
+        "hexbin": 1,
+        "viridisLite": 6,
+        "maps": 1,
+        "scales": 1,
+        "patchwork": 1,
+        "usethis": 1,
+        "testthat": 1
+      },
+      "data_formats": {
+        ".csv": 9
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P046",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12535940",
+      "doi": "10.1007/s10661-025-14669-0",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/chiararik/GPNP-habitat-mapping"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "r_without_csv_data",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_html_large_repo",
+      "languages": {
+        "R": 1
+      },
+      "r_packages": {},
+      "data_formats": {
+        "unknown_large_repo": 1
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P047",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12780212",
+      "doi": "10.1038/s41597-025-06301-0",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/joluaros/National_Human_Footprint_maps",
+        "https://zenodo.org/records/17842350"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "code_only_no_data_files",
+      "repo_license": "mit",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 8
+      },
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P048",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12148083",
+      "doi": "10.1371/journal.pone.0325693",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/cocoemily/ab-lcp-dispersals"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "mit",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok_html_large_repo",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        "unknown_large_repo": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P049",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12508517",
+      "doi": "10.1002/ece3.72265",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://zenodo.org/records/16785488"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "cc_by",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok_zenodo_api",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        ".xlsx": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P050",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12484973",
+      "doi": "10.1038/s41467-025-63727-1",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/NorESMhub/NorESM",
+        "https://zenodo.org/records/16909285"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:C/C+++Python",
+      "repo_license": "mit",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok",
+      "languages": {
+        "C/C++": 6,
+        "Python": 20
+      },
+      "r_packages": {},
+      "data_formats": {
+        ".txt": 6
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P051",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12783809",
+      "doi": "10.1038/s41598-025-30651-9",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/viralemergence/clover",
+        "https://github.com/sarahhayes/avian_flu_sdm",
+        "https://zenodo.org/records/15344899"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_html_large_repo",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        "unknown_large_repo": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P052",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12541087",
+      "doi": "10.1038/s41598-025-20695-2",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/Jafarighm/Climate-Change-Impacts-Aethionema-spinosum-Brassicaceae-Retreating-to-High-Elevation-Refugia",
+        "https://github.com/rspatial/raster"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "r_requires_external_packages",
+      "repo_license": "unspecified",
+      "redistribution_status": "unspecified",
+      "fetch_status": "ok",
+      "languages": {
+        "R": 1
+      },
+      "r_packages": {
+        "devtools": 1,
+        "sp": 1,
+        "raster": 7,
+        "ENMeval": 1,
+        "dplyr": 2,
+        "rasterVis": 1,
+        "terra": 3,
+        "ENMTools": 1,
+        "dismo": 2,
+        "geodata": 1,
+        "kuenm": 1,
+        "rgdal": 1,
+        "FactoMineR": 1,
+        "factoextra": 1,
+        "corrplot": 1,
+        "usdm": 1,
+        "combinat": 1,
+        "plyr": 1,
+        "readr": 1,
+        "sf": 7,
+        "ggplot2": 1
+      },
+      "data_formats": {
+        ".csv": 6
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P053",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12491607",
+      "doi": "10.1038/s41598-025-17240-6",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/Vansnoden/hBeePlantForage",
+        "https://github.com/geopandas/geopandas"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "mixed_with_unsupported_language:Python+TypeScript",
+      "repo_license": "unspecified",
+      "redistribution_status": "unspecified",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 28,
+        "R": 1,
+        "TypeScript": 13
+      },
+      "r_packages": {
+        "tidyverse": 1,
+        "ggplot2": 1,
+        "sp": 1,
+        "rworldmap": 1,
+        "OSMscale": 1,
+        "treemap": 1,
+        "viridis": 1,
+        "hrbrthemes": 1,
+        "ggstats": 1,
+        "scales": 4,
+        "data.table": 2,
+        "dplyr": 1,
+        "plotly": 2,
+        "pheatmap": 1,
+        "highcharter": 1,
+        "ggmap": 1
+      },
+      "data_formats": {
+        ".json": 183,
+        ".txt": 1
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P054",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12647212",
+      "doi": "10.1038/s41598-025-25942-0",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/ggming1990/Body-mass-ratio-modulates-the-effects-of-temperature-on-biodiversity-and-bipartite-network-structure"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:MATLAB/Octave",
+      "repo_license": "unspecified",
+      "redistribution_status": "unspecified",
+      "fetch_status": "ok",
+      "languages": {
+        "MATLAB/Octave": 4
+      },
+      "r_packages": {},
+      "data_formats": {
+        ".mat": 1,
+        ".xls": 2,
+        ".txt": 3
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P055",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12748598",
+      "doi": "10.1038/s41598-025-29597-9",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://zenodo.org/records/11181638"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_zenodo_api",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        ".zip": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P056",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12222686",
+      "doi": "10.1038/s41467-025-59196-1",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/GeorgKindermann/g4m"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "mixed_with_unsupported_language:C/C+++Perl+Shell",
+      "repo_license": "gpl_copyleft",
+      "redistribution_status": "copyleft",
+      "fetch_status": "ok",
+      "languages": {
+        "R": 39,
+        "Perl": 5,
+        "Shell": 32,
+        "C/C++": 28
+      },
+      "r_packages": {
+        "minpack.lm": 39,
+        "Rcpp": 23,
+        "raster": 1
+      },
+      "data_formats": {
+        ".txt": 8,
+        ".tif": 45
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P057",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12852654",
+      "doi": "10.1038/s41597-025-06432-4",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/zhaianddou/code",
+        "https://zenodo.org/records/15049594",
+        "https://zenodo.org/records/15086466",
+        "https://zenodo.org/records/15093104",
+        "https://zenodo.org/records/15054704"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "code_only_no_data_files",
+      "repo_license": "unspecified",
+      "redistribution_status": "unspecified",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 1
+      },
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P058",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12478149",
+      "doi": "10.1073/pnas.2419319122",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/NOAA-EMC/WW3",
+        "https://github.com/Leonel-Romero/WW3-Lambda",
+        "https://github.com/paridhirustogi10/D25_windwavebubble",
+        "https://zenodo.org/records/14961862"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_html_large_repo",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        "unknown_large_repo": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P059",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12716759",
+      "doi": "10.1371/journal.pone.0338809",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/gjx2017/gee"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "code_only_no_data_files",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 1
+      },
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P060",
+      "stratum_id": "climate_ecology_environment",
+      "pmcid": "PMC12095058",
+      "doi": "10.1038/s41586-025-08928-w",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/imagepbl/planetary_boundaries"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:Python",
+      "repo_license": "gpl_copyleft",
+      "redistribution_status": "copyleft",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 2
+      },
+      "r_packages": {},
+      "data_formats": {
+        ".xlsx": 4,
+        ".csv": 6
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P061",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC11890562",
+      "doi": "10.1038/s41467-025-57561-8",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/Gao2025/Coal-power-phaseout-impacts"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:Stata",
+      "repo_license": "unspecified",
+      "redistribution_status": "unspecified",
+      "fetch_status": "ok",
+      "languages": {
+        "Stata": 1
+      },
+      "r_packages": {},
+      "data_formats": {
+        ".dta": 3
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P062",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12827621",
+      "doi": "10.3389/frph.2025.1702378",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_repo_link_in_xml",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "no_link",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P063",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12789361",
+      "doi": "10.1007/s10680-025-09758-2",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_repo_link_in_xml",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "no_link",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P064",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12883130",
+      "doi": "10.25259/ijmr_1834_2025",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-sa",
+      "candidate_repo_urls": [],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_repo_link_in_xml",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "no_link",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P065",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12539808",
+      "doi": "10.1371/journal.pbio.3003422",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/gabrielhoc/PCI",
+        "https://zenodo.org/records/17080841"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "r_requires_external_packages",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok",
+      "languages": {
+        "R": 4
+      },
+      "r_packages": {
+        "caret": 1
+      },
+      "data_formats": {
+        ".rda": 1
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P066",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12331892",
+      "doi": "10.1038/s43856-025-00997-2",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://osf.io/zshpy/",
+        "https://osf.io/sm4cd/",
+        "https://osf.io/j2rh6/",
+        "https://osf.io/y3t6m/",
+        "https://osf.io/k2s7u/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "unspecified",
+      "fetch_status": "ok_osf_api",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        ".csv": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P067",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12532936",
+      "doi": "10.1186/s12963-025-00423-8",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/Shekoofeh31/Novel-DALY-Based-Indices-for-Assessing-Productivity-Loss-and-Resource-Allocation-for-Liver-Cancer"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "code_only_no_data_files",
+      "repo_license": "unspecified",
+      "redistribution_status": "unspecified",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 2
+      },
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P068",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12504534",
+      "doi": "10.1038/s44271-025-00324-4",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://osf.io/sh4rb/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_osf_api",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P069",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12748761",
+      "doi": "10.1038/s41598-025-29022-1",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/casasglobal-org/pascal-pbdm-cassava",
+        "https://github.com/casasglobal-org/casas-gis",
+        "https://zenodo.org/records/17559583",
+        "https://zenodo.org/records/17551910"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "gpl_copyleft",
+      "redistribution_status": "copyleft",
+      "fetch_status": "ok",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        ".txt": 8
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P070",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12687347",
+      "doi": "10.1093/pnasnexus/pgaf356",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/gassergalalali/DER-TVA"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_html_large_repo",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        "unknown_large_repo": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P071",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12663140",
+      "doi": "10.1038/s41597-025-06153-8",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://osf.io/bfqgu/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "unspecified",
+      "fetch_status": "ok_osf_api",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P072",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12188184",
+      "doi": "10.3310/nihropenres.13857.2",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://osf.io/8ywps/",
+        "https://osf.io/cjyrd/",
+        "https://osf.io/uxaw4/",
+        "https://osf.io/gq9s8/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "repo_unreachable:osf_api_fail:http_404",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "osf_api_fail:http_404",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P073",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12783758",
+      "doi": "10.1038/s41467-025-66945-9",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/aileenlam28/FTT-Transport",
+        "https://github.com/jbuxt/EV_EWS",
+        "https://zenodo.org/records/17508909"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:MATLAB/Octave",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok",
+      "languages": {
+        "MATLAB/Octave": 10
+      },
+      "r_packages": {},
+      "data_formats": {
+        ".mat": 1
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P074",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12274141",
+      "doi": "10.3758/s13428-025-02751-x",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://osf.io/t2r87/",
+        "https://osf.io/kc8jt/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_osf_api",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        ".csv": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P075",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12465520",
+      "doi": "10.1186/s13643-025-02922-z",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://osf.io/h9p83/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_osf_api",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P076",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12581430",
+      "doi": "10.1186/s12889-025-24897-1",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://osf.io/2da39/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "repo_unreachable:osf_api_fail:http_404",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "osf_api_fail:http_404",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P077",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC11754955",
+      "doi": "10.12688/openreseurope.17577.2",
+      "pub_year": "2024",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_repo_link_in_xml",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "no_link",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P078",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12707472",
+      "doi": "10.1093/eurpub/ckaf132",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://osf.io/gx9kq/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_osf_api",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P079",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12664142",
+      "doi": "10.1186/s40359-025-03661-5",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://osf.io/cjtfe/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "repo_unreachable:osf_api_fail:http_401",
+      "repo_license": "unavailable",
+      "redistribution_status": "unavailable",
+      "fetch_status": "osf_api_fail:http_401",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P080",
+      "stratum_id": "economics_policy_social",
+      "pmcid": "PMC12652596",
+      "doi": "10.3390/ijerph22111719",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://osf.io/tdgsv/"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_osf_api",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        ".xlsx": 2
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P081",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12819519",
+      "doi": "10.1038/s41598-025-32366-3",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/google-research/weatherbench2",
+        "https://zenodo.org/records/11439011"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:Python",
+      "repo_license": "apache_2",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 53
+      },
+      "r_packages": {},
+      "data_formats": {
+        ".txt": 2
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P082",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12661943",
+      "doi": "10.1093/bib/bbaf616",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc",
+      "candidate_repo_urls": [
+        "https://github.com/metalcycling/openstructure",
+        "https://github.com/bjornwallner/DockQ",
+        "https://github.com/mmagnus/rna-tools",
+        "https://github.com/google-deepmind/alphafold",
+        "https://github.com/google-deepmind/alphafold3",
+        "https://github.com/uw-ipd/RoseTTAFold2NA",
+        "https://github.com/ml4bio/RhoFold",
+        "https://github.com/kiharalab/NuFold",
+        "https://zenodo.org/records/15502855"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "gpl_copyleft",
+      "redistribution_status": "copyleft",
+      "fetch_status": "ok_html_large_repo",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        "unknown_large_repo": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P083",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12606132",
+      "doi": "10.1038/s41467-025-64870-5",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/Nesvilab/MSBooster",
+        "https://github.com/ProteoWizard/pwiz",
+        "https://github.com/wilhelm-lab/oktoberfest",
+        "https://zenodo.org/records/16754391",
+        "https://zenodo.org/records/16800964"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "apache_2",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok_html_large_repo",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        "unknown_large_repo": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P084",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12202205",
+      "doi": "10.1093/bioinformatics/btaf317",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/pfizer-opensource/perturb_seq"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:Python+Shell",
+      "repo_license": "mit",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 41,
+        "Shell": 2
+      },
+      "r_packages": {},
+      "data_formats": {
+        ".json": 3
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P085",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12198494",
+      "doi": "10.1093/bioinformatics/btaf310",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/chiaraco/HABiC",
+        "https://github.com/cran/CONOR",
+        "https://zenodo.org/records/15091117"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok_html_large_repo",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        "unknown_large_repo": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P086",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12002463",
+      "doi": "10.1371/journal.pone.0319329",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/jingry/autoBioSeqpy",
+        "https://zenodo.org/records/5844993"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:Python",
+      "repo_license": "gpl_copyleft",
+      "redistribution_status": "copyleft",
+      "fetch_status": "ok_html_large_repo",
+      "languages": {
+        "Python": 1
+      },
+      "r_packages": {},
+      "data_formats": {
+        "unknown_large_repo": 1
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P087",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12223181",
+      "doi": "10.1038/s41598-025-05394-2",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/XAI4GEO/Tree_Classification",
+        "https://github.com/NetFlora/Netflora",
+        "https://zenodo.org/records/13833791"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "code_only_no_data_files",
+      "repo_license": "apache_2",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 16
+      },
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P088",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12266960",
+      "doi": "10.1093/bib/bbaf346",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc",
+      "candidate_repo_urls": [
+        "https://github.com/hyx-1/scRNA-clustering"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by-nc",
+      "fetch_status": "ok",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        ".zip": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P089",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12751563",
+      "doi": "10.1186/s13321-025-01115-z",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/IBM/PeptideGeneralizationBenchmarks",
+        "https://github.com/zhangruochi/pepland"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:Python",
+      "repo_license": "apache_2",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok_html_large_repo",
+      "languages": {
+        "Python": 1
+      },
+      "r_packages": {},
+      "data_formats": {
+        "unknown_large_repo": 1
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P090",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12229686",
+      "doi": "10.1038/s44271-025-00274-x",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/tobiaswolfram/llm_paper"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "r_requires_external_packages",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok",
+      "languages": {
+        "R": 6
+      },
+      "r_packages": {
+        "magrittr": 2,
+        "targets": 4,
+        "ggplot2": 1,
+        "latex2exp": 1,
+        "ggpubr": 1,
+        "SuperLearner": 3,
+        "data.table": 1,
+        "ggsci": 1,
+        "tibble": 5,
+        "dplyr": 421,
+        "stringr": 27,
+        "purrr": 20,
+        "haven": 11,
+        "tidyr": 9,
+        "readtext": 1,
+        "sjlabelled": 2,
+        "plyr": 3,
+        "psych": 1,
+        "janitor": 1,
+        "readr": 10,
+        "reticulate": 2,
+        "parallel": 7,
+        "openai": 1,
+        "tarchetypes": 1,
+        "future": 1
+      },
+      "data_formats": {
+        ".dta": 3,
+        ".xlsx": 2
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P091",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12261448",
+      "doi": "10.1093/bioinformatics/btaf233",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/katarinagresova/miRBench",
+        "https://github.com/ML-Bioinfo-CEITEC/HybriDetector",
+        "https://github.com/enasequence/enaBrowserTools",
+        "https://github.com/ML-Bioinfo-CEITEC/miRBind",
+        "https://github.com/BioGeMT/miRBench_paper",
+        "https://zenodo.org/records/14501607",
+        "https://zenodo.org/records/15084661"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "code_only_no_data_files",
+      "repo_license": "mit",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 5
+      },
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P092",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12693543",
+      "doi": "10.1093/nargab/lqaf165",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc",
+      "candidate_repo_urls": [
+        "https://github.com/andrejw27/genomic-data-representations-for-hgt-detection",
+        "https://github.com/FriedbergLab/GenomicIslandPrediction"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by-nc",
+      "fetch_status": "ok_html_large_repo",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {
+        "unknown_large_repo": 1
+      },
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P093",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12820273",
+      "doi": "10.1038/s41598-025-32359-2",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/NWUJiePan/MVPHI"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "code_only_no_data_files",
+      "repo_license": "unspecified",
+      "redistribution_status": "unspecified",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 9
+      },
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P094",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12733015",
+      "doi": "10.3390/ijms262411854",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/wuqiansibai/plantMiRP2",
+        "https://github.com/cma2015/miRLocator",
+        "https://github.com/cyones/mirDNN",
+        "https://github.com/KristianHoden/smartPARE"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "no_code_files_in_repo",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok",
+      "languages": {},
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P095",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12729056",
+      "doi": "10.1186/s13073-025-01584-9",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/hanjunwei-lab/PathHDNN"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:Python",
+      "repo_license": "unspecified",
+      "redistribution_status": "unspecified",
+      "fetch_status": "ok_html_large_repo",
+      "languages": {
+        "Python": 1
+      },
+      "r_packages": {},
+      "data_formats": {
+        "unknown_large_repo": 1
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P096",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12581603",
+      "doi": "10.1186/s12915-025-02432-3",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/lftxd1/ProGraphTrans",
+        "https://zenodo.org/records/17239118"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:Python",
+      "repo_license": "mit",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 15
+      },
+      "r_packages": {},
+      "data_formats": {
+        ".txt": 5,
+        ".csv": 3,
+        ".tsv": 4
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P097",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12247420",
+      "doi": "10.1186/s12859-025-06197-y",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/cskyan/RMDNet",
+        "https://github.com/mstrazar/iONMF",
+        "https://zenodo.org/records/14949530"
+      ],
+      "bucket": "A",
+      "bucket_label": "A_no_public_code_or_data",
+      "reason_code": "code_only_no_data_files",
+      "repo_license": "apache_2",
+      "redistribution_status": "permissive_osi_or_cc",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 4
+      },
+      "r_packages": {},
+      "data_formats": {},
+      "has_runnable_code": false
+    },
+    {
+      "sample_id": "P098",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12582366",
+      "doi": "10.1093/bioinformatics/btaf469",
+      "pub_year": "2025",
+      "paper_license": "cc by",
+      "candidate_repo_urls": [
+        "https://github.com/ericcombiolab/TRAFICA",
+        "https://zenodo.org/records/15781226"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:Python",
+      "repo_license": "unspecified",
+      "redistribution_status": "repo_unspecified_paper_cc_by",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 14
+      },
+      "r_packages": {},
+      "data_formats": {
+        ".csv": 3,
+        ".json": 18,
+        ".txt": 12
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P099",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC12745690",
+      "doi": "10.1073/pnas.2525347122",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/bioinf-mcb/dynamo",
+        "https://github.com/Zheng-Meng/Meta-learning-Ecosystems"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:Python",
+      "repo_license": "unspecified",
+      "redistribution_status": "unspecified",
+      "fetch_status": "ok_html_large_repo",
+      "languages": {
+        "Python": 1
+      },
+      "r_packages": {},
+      "data_formats": {
+        "unknown_large_repo": 1
+      },
+      "has_runnable_code": true
+    },
+    {
+      "sample_id": "P100",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "pmcid": "PMC11929993",
+      "doi": "10.1186/s12859-025-06101-8",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd",
+      "candidate_repo_urls": [
+        "https://github.com/salman-khan-mrd/Deep-ProBind"
+      ],
+      "bucket": "B",
+      "bucket_label": "B_unsupported_language_or_package",
+      "reason_code": "unsupported_language:Python",
+      "repo_license": "unspecified",
+      "redistribution_status": "unspecified",
+      "fetch_status": "ok",
+      "languages": {
+        "Python": 6
+      },
+      "r_packages": {},
+      "data_formats": {
+        ".txt": 2
+      },
+      "has_runnable_code": true
+    }
+  ]
+}

@@ -1,0 +1,946 @@
+{
+  "event_window_work": "2027-01-01/2027-01-02",
+  "generated_utc": "2027-01-02T01:40:37Z",
+  "protocol_sha256": "b6d3a72f7cfe229348ea779ecdb84782beaf754534eba63c30271c96df1508b2",
+  "seed": 20270101,
+  "total_sampled": 100,
+  "strata_summary": {
+    "biomedical_clinical": {
+      "label": "Biomedical & Clinical",
+      "epmc_total_hits": 158070,
+      "fetched_candidates": 150,
+      "eligible_deduped_pool": 139,
+      "sampled": 20
+    },
+    "psychology_neuroscience": {
+      "label": "Psychology & Neuroscience",
+      "epmc_total_hits": 93915,
+      "fetched_candidates": 150,
+      "eligible_deduped_pool": 142,
+      "sampled": 20
+    },
+    "climate_ecology_environment": {
+      "label": "Climate, Ecology & Environment",
+      "epmc_total_hits": 95159,
+      "fetched_candidates": 150,
+      "eligible_deduped_pool": 147,
+      "sampled": 20
+    },
+    "economics_policy_social": {
+      "label": "Economics, Policy & Social Science",
+      "epmc_total_hits": 99432,
+      "fetched_candidates": 150,
+      "eligible_deduped_pool": 147,
+      "sampled": 20
+    },
+    "genomics_bioinformatics_ml": {
+      "label": "Genomics, Bioinformatics & ML",
+      "epmc_total_hits": 138771,
+      "fetched_candidates": 150,
+      "eligible_deduped_pool": 147,
+      "sampled": 20
+    }
+  },
+  "records": [
+    {
+      "sample_id": "P001",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC13127260",
+      "doi": "10.1088/1741-2552/ae2955",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P002",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12533097",
+      "doi": "10.1038/s41746-025-01983-7",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P003",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12790592",
+      "doi": "10.1016/j.ebiom.2025.105993",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P004",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC11754430",
+      "doi": "10.1038/s41597-025-04381-6",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P005",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12525036",
+      "doi": "10.3390/jcm14196854",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P006",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12673543",
+      "doi": "10.1136/bmjment-2025-302124",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P007",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12352156",
+      "doi": "10.1136/bmjopen-2025-100965",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc"
+    },
+    {
+      "sample_id": "P008",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12545885",
+      "doi": "10.1016/j.ekir.2025.07.041",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P009",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12804190",
+      "doi": "10.1038/s41467-025-67180-y",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P010",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12780017",
+      "doi": "10.1038/s41467-025-66889-0",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P011",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12765825",
+      "doi": "10.1016/j.xcrm.2025.102476",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P012",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12770840",
+      "doi": "10.3399/bjgp.2025.0092",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P013",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12490218",
+      "doi": "10.1016/j.xcrm.2025.102316",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P014",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12475152",
+      "doi": "10.1038/s41467-025-63324-2",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P015",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12402801",
+      "doi": "10.1158/1078-0432.ccr-24-3882",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P016",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12619402",
+      "doi": "10.1186/s13073-025-01568-9",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P017",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12857066",
+      "doi": "10.1186/s12877-025-06833-5",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P018",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12215962",
+      "doi": "10.1038/s41598-025-06308-y",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P019",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12765840",
+      "doi": "10.1016/j.xcrm.2025.102461",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc"
+    },
+    {
+      "sample_id": "P020",
+      "stratum_id": "biomedical_clinical",
+      "stratum_label": "Biomedical & Clinical",
+      "pmcid": "PMC12502540",
+      "doi": "10.1186/s12916-025-04385-4",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P021",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12680323",
+      "doi": "10.1371/journal.pbio.3003546",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P022",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12779945",
+      "doi": "10.1038/s41746-025-02194-w",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P023",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12464013",
+      "doi": "10.3758/s13415-025-01293-1",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P024",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12250563",
+      "doi": "10.1371/journal.pone.0327725",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P025",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC11928570",
+      "doi": "10.1038/s41597-025-04740-3",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P026",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC13092993",
+      "doi": "10.1017/s0033291725102833",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P027",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12642695",
+      "doi": "10.1093/cercor/bhaf318",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P028",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12533924",
+      "doi": "10.1371/journal.pone.0334065",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P029",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12361588",
+      "doi": "10.1111/bjhp.70015",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P030",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12755835",
+      "doi": "10.1371/journal.pone.0338742",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P031",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12730861",
+      "doi": "10.3390/brainsci15121253",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P032",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12500154",
+      "doi": "10.1371/journal.pbio.3003418",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P033",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12454403",
+      "doi": "10.3389/fnins.2025.1618804",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P034",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12716232",
+      "doi": "10.2196/76812",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P035",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12367188",
+      "doi": "10.1371/journal.pone.0316060",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P036",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12643320",
+      "doi": "10.1371/journal.pcbi.1013696",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P037",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12793793",
+      "doi": "10.1016/j.dcn.2025.101642",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P038",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12622839",
+      "doi": "10.1371/journal.pone.0334878",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P039",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12481093",
+      "doi": "10.1016/j.isci.2025.113441",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P040",
+      "stratum_id": "psychology_neuroscience",
+      "stratum_label": "Psychology & Neuroscience",
+      "pmcid": "PMC12753052",
+      "doi": "10.1371/journal.pone.0338738",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P041",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12239957",
+      "doi": "10.1126/sciadv.adw0562",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P042",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12550507",
+      "doi": "10.3897/bdj.13.e168221",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P043",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12701356",
+      "doi": "10.3897/mycokeys.126.169230",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P044",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12622866",
+      "doi": "10.1111/ele.70254",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P045",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12747369",
+      "doi": "10.1371/journal.pone.0339562",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P046",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12535940",
+      "doi": "10.1007/s10661-025-14669-0",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P047",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12780212",
+      "doi": "10.1038/s41597-025-06301-0",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P048",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12148083",
+      "doi": "10.1371/journal.pone.0325693",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P049",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12508517",
+      "doi": "10.1002/ece3.72265",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P050",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12484973",
+      "doi": "10.1038/s41467-025-63727-1",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P051",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12783809",
+      "doi": "10.1038/s41598-025-30651-9",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P052",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12541087",
+      "doi": "10.1038/s41598-025-20695-2",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P053",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12491607",
+      "doi": "10.1038/s41598-025-17240-6",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P054",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12647212",
+      "doi": "10.1038/s41598-025-25942-0",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P055",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12748598",
+      "doi": "10.1038/s41598-025-29597-9",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P056",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12222686",
+      "doi": "10.1038/s41467-025-59196-1",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P057",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12852654",
+      "doi": "10.1038/s41597-025-06432-4",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P058",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12478149",
+      "doi": "10.1073/pnas.2419319122",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P059",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12716759",
+      "doi": "10.1371/journal.pone.0338809",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P060",
+      "stratum_id": "climate_ecology_environment",
+      "stratum_label": "Climate, Ecology & Environment",
+      "pmcid": "PMC12095058",
+      "doi": "10.1038/s41586-025-08928-w",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P061",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC11890562",
+      "doi": "10.1038/s41467-025-57561-8",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P062",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12827621",
+      "doi": "10.3389/frph.2025.1702378",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P063",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12789361",
+      "doi": "10.1007/s10680-025-09758-2",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P064",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12883130",
+      "doi": "10.25259/ijmr_1834_2025",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-sa"
+    },
+    {
+      "sample_id": "P065",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12539808",
+      "doi": "10.1371/journal.pbio.3003422",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P066",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12331892",
+      "doi": "10.1038/s43856-025-00997-2",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P067",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12532936",
+      "doi": "10.1186/s12963-025-00423-8",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P068",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12504534",
+      "doi": "10.1038/s44271-025-00324-4",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P069",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12748761",
+      "doi": "10.1038/s41598-025-29022-1",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P070",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12687347",
+      "doi": "10.1093/pnasnexus/pgaf356",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P071",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12663140",
+      "doi": "10.1038/s41597-025-06153-8",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P072",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12188184",
+      "doi": "10.3310/nihropenres.13857.2",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P073",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12783758",
+      "doi": "10.1038/s41467-025-66945-9",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P074",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12274141",
+      "doi": "10.3758/s13428-025-02751-x",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P075",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12465520",
+      "doi": "10.1186/s13643-025-02922-z",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P076",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12581430",
+      "doi": "10.1186/s12889-025-24897-1",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P077",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC11754955",
+      "doi": "10.12688/openreseurope.17577.2",
+      "pub_year": "2024",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P078",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12707472",
+      "doi": "10.1093/eurpub/ckaf132",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P079",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12664142",
+      "doi": "10.1186/s40359-025-03661-5",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P080",
+      "stratum_id": "economics_policy_social",
+      "stratum_label": "Economics, Policy & Social Science",
+      "pmcid": "PMC12652596",
+      "doi": "10.3390/ijerph22111719",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P081",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12819519",
+      "doi": "10.1038/s41598-025-32366-3",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P082",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12661943",
+      "doi": "10.1093/bib/bbaf616",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc"
+    },
+    {
+      "sample_id": "P083",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12606132",
+      "doi": "10.1038/s41467-025-64870-5",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P084",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12202205",
+      "doi": "10.1093/bioinformatics/btaf317",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P085",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12198494",
+      "doi": "10.1093/bioinformatics/btaf310",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P086",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12002463",
+      "doi": "10.1371/journal.pone.0319329",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P087",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12223181",
+      "doi": "10.1038/s41598-025-05394-2",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P088",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12266960",
+      "doi": "10.1093/bib/bbaf346",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc"
+    },
+    {
+      "sample_id": "P089",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12751563",
+      "doi": "10.1186/s13321-025-01115-z",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P090",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12229686",
+      "doi": "10.1038/s44271-025-00274-x",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P091",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12261448",
+      "doi": "10.1093/bioinformatics/btaf233",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P092",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12693543",
+      "doi": "10.1093/nargab/lqaf165",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc"
+    },
+    {
+      "sample_id": "P093",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12820273",
+      "doi": "10.1038/s41598-025-32359-2",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P094",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12733015",
+      "doi": "10.3390/ijms262411854",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P095",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12729056",
+      "doi": "10.1186/s13073-025-01584-9",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P096",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12581603",
+      "doi": "10.1186/s12915-025-02432-3",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P097",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12247420",
+      "doi": "10.1186/s12859-025-06197-y",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P098",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12582366",
+      "doi": "10.1093/bioinformatics/btaf469",
+      "pub_year": "2025",
+      "paper_license": "cc by"
+    },
+    {
+      "sample_id": "P099",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC12745690",
+      "doi": "10.1073/pnas.2525347122",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    },
+    {
+      "sample_id": "P100",
+      "stratum_id": "genomics_bioinformatics_ml",
+      "stratum_label": "Genomics, Bioinformatics & ML",
+      "pmcid": "PMC11929993",
+      "doi": "10.1186/s12859-025-06101-8",
+      "pub_year": "2025",
+      "paper_license": "cc by-nc-nd"
+    }
+  ]
+}

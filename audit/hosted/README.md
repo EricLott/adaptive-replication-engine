@@ -25,6 +25,12 @@ Each row used the same selected Venter excerpt five times. Each request was fres
 - The rate limit blocked a control after the fifth trial. The original checker waited only before trial five. The checker now spaces requests across the rolling minute. A [separate control check](controls.json) at the same high setting got a clear result and a hit. Across the three completed checks per script there was one false alarm and three planted hits. These are repeated readings of two simple scripts. Only the selected paper ran both calculations here.
 - The [local 21-trial benchmark](../benchmark.json) used a different model through Antigravity. Keep its scores separate. The hosted trial files omit session IDs. For the first two configurations the protocol hash omitted the token ceiling. The current protocol includes it.
 
+## Unseen 10-case holdout & synthetic yield checks (January 1–2, 2027)
+
+After deploying commit `4a4c949` (`context.json` full relevant context, bounded multi-line R programs, and `/api/rerun` verification), we ran the frozen 10-case unseen synthetic holdout suite ([../holdout/README.md](../holdout/README.md)) once per case against `https://35.206.109.101/`:
+- **9/10 strict first-attempt score:** `5/5` exact planted hits (`M24`, `D88`, `B57`, `H69`, `F52`), `4/5` clean abstentions (`T16`, `W31`, `R42`, `N86`), `1/5` false alarm (`K73`, safely blocked by `policy.mjs` before execution), `9/9` `/api/rerun` fresh R verifications matched, `1,319 ms` median Gemini latency, `~$0.0091` total token cost, `0` HTTP errors.
+- Separate live custom-upload checks on two synthetic yield scripts returned `20 -> 25` (`2,181 ms`) on the denominator-mismatch case and `0` flags / `Needs human review` (`1,857 ms`) on the clean control.
+
 ## Check the evidence
 
 From the repository root with Node 22.15 or later in the 22 series, run these offline checks.
